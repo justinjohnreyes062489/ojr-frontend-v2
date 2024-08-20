@@ -1,6 +1,6 @@
-'use client'
+"use client";
 
-import React from 'react'
+import React from "react";
 import {
   Card,
   CardHeader,
@@ -11,43 +11,88 @@ import {
   Checkbox,
   Button,
 } from "@material-tailwind/react";
+import { useForm } from "react-hook-form";
+import AuthService from "@/services/auth";
+import { useRouter } from "next/navigation";
 
 const Login = () => {
-  return (
-   <>
-   <main className="flex min-h-screen flex-col justify-center items-center p-24">
-    <Card className="min-w-96 h-full  bg-blue-gray-700/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-70 border shadow-md border-gray-100/20
-">
+  const router = useRouter();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
 
-      <CardBody className="flex flex-col gap-4">
-        <Typography className='font-sans text-3xl font-semibold text-white antialiased' > Login</Typography>
-      <Input variant="standard" label="Email" placeholder="" color='white'/>
-      <Input variant="standard" label="Password" placeholder="" color='white'/>
-        {/* <div className="-ml-2.5">
+
+ const onSubmit = async (params) => {
+  console.log(params)
+    try {
+      await AuthService.login(params)
+      router.push('/user-dashboard')
+    } catch (error) {
+      console.log(error);
+      if (
+        error?.response?.status === 401 &&
+        error?.response?.statusText === "Unauthorized"
+      ) {
+        setSubmitStatus("unauthorized");
+      } else {
+        setSubmitStatus("unknown");
+      }
+    }
+    // Perform any further actions with the combined data
+
+
+ }
+
+  return (
+    <>
+      <main className="flex min-h-screen flex-col justify-center items-center p-24">
+        <Card
+          className="min-w-[27rem] h-full  bg-blue-gray-700/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-70 border shadow-md border-gray-100/20
+"
+        >
+          <CardBody className="flex flex-col gap-3">
+            <Typography className="font-sans text-3xl font-semibold text-white antialiased">
+              {" "}
+              Login
+            </Typography>
+            <form onSubmit={handleSubmit(onSubmit)} >
+              <div className="flex flex-col gap-6">
+                <div class="relative h-11 w-full min-w-[200px]">
+                  <input
+                    placeholder=""
+                    {...register("email", { required: true })}
+                    class="peer h-full w-full border-b border-blue-gray-200 bg-transparent pt-4 pb-1.5 font-sans text-sm font-normal text-blue-gray-100 outline outline-0 transition-all placeholder-shown:border-blue-gray-200 focus:border-gray-500 focus:outline-0 disabled:border-0 disabled:bg-blue-gray-50 placeholder:opacity-0 focus:placeholder:opacity-100"
+                  />
+                  <label class="after:content[''] pointer-events-none absolute left-0  -top-1.5 flex h-full w-full select-none !overflow-visible truncate text-[11px] font-normal leading-tight text-gray-400 transition-all after:absolute after:-bottom-1.5 after:block after:w-full after:scale-x-0 after:border-b-2 after:border-gray-500 after:transition-transform after:duration-300 peer-placeholder-shown:text-sm peer-placeholder-shown:leading-[4.25] peer-placeholder-shown:text-blue-gray-500 peer-focus:text-[13px] peer-focus:leading-tight peer-focus:text-gray-50 peer-focus:after:scale-x-100 peer-focus:after:border-gray-50 peer-disabled:text-transparent peer-disabled:peer-placeholder-shown:text-blue-gray-500">
+                    Email
+                  </label>
+                </div>
+
+                <div class="relative h-11 w-full min-w-[200px]">
+                  <input
+                    placeholder=""
+                    {...register("password", { required: true })}
+                    class="peer h-full w-full border-b border-blue-gray-200 bg-transparent pt-4 pb-1.5 font-sans text-sm font-normal text-blue-gray-100 outline outline-0 transition-all placeholder-shown:border-blue-gray-200 focus:border-gray-500 focus:outline-0 disabled:border-0 disabled:bg-blue-gray-50 placeholder:opacity-0 focus:placeholder:opacity-100"
+                  />
+                  <label class="after:content[''] pointer-events-none absolute left-0  -top-1.5 flex h-full w-full select-none !overflow-visible truncate text-[11px] font-normal leading-tight text-gray-400 transition-all after:absolute after:-bottom-1.5 after:block after:w-full after:scale-x-0 after:border-b-2 after:border-gray-500 after:transition-transform after:duration-300 peer-placeholder-shown:text-sm peer-placeholder-shown:leading-[4.25] peer-placeholder-shown:text-blue-gray-500 peer-focus:text-[13px] peer-focus:leading-tight peer-focus:text-gray-50 peer-focus:after:scale-x-100 peer-focus:after:border-gray-50 peer-disabled:text-transparent peer-disabled:peer-placeholder-shown:text-blue-gray-500">
+                    Password
+                  </label>
+                </div>
+                <Button type="submit" className="rounded-none  bg-black" fullWidth>
+                  Sign In
+                </Button>
+              </div>
+            </form>
+            {/* <div className="-ml-2.5">
           <Checkbox label="Remember Me" />
         </div> */}
-      </CardBody>
-      <CardFooter className="pt-0">
-        <Button  className='rounded-none  bg-black' fullWidth>
-          Sign In
-        </Button>
-        {/* <Typography variant="small" className="mt-6 flex justify-center">
-          Don&apos;t have an account?
-          <Typography
-            as="a"
-            href="#signup"
-            variant="small"
-            color="blue-gray"
-            className="ml-1 font-bold"
-          >
-            Sign up
-          </Typography>
-        </Typography> */}
-      </CardFooter>
-    </Card>
-   </main>
-   </>
-  )
-}
+          </CardBody>
+        </Card>
+      </main>
+    </>
+  );
+};
 
-export default Login
+export default Login;
