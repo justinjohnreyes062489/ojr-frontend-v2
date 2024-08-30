@@ -44,3 +44,7 @@ p {
     text-wrap: balance;
   }
 }
+
+.Toastify__toast {
+  border-radius: 0px !important;
+}

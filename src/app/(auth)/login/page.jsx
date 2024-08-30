@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
   Card,
   CardHeader,
@@ -14,8 +14,14 @@ import {
 import { useForm } from "react-hook-form";
 import AuthService from "@/services/auth";
 import { useRouter } from "next/navigation";
+import useAuthStore from "@/store/authStore";
+import Roles from "@/enums/roles";
+import { Flip, ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const Login = () => {
+  const [submitStatus, setSubmitStatus] = useState(null);
+  const { token, decodedToken, setToken, removeToken } = useAuthStore();
   const router = useRouter();
   const {
     register,
@@ -23,31 +29,61 @@ const Login = () => {
     formState: { errors },
   } = useForm();
 
+  const toastSettings = {
+    position: "bottom-right",
+    autoClose: 2000,
+    hideProgressBar: false,
+    theme: "dark",
+    pauseOnHover: false,
+    closeOnClick: true,
+    transition: Flip,
+  };
 
- const onSubmit = async (params) => {
-  console.log(params)
+  const onSubmit = async (params) => {
+    console.log(params);
+    const id = toast.loading("Loading!", toastSettings);
     try {
-      await AuthService.login(params)
-      router.push('/user-dashboard')
+      await AuthService.login(params);
+      if (decodedToken?.role === Roles.USER) {
+        toast.update(id, {
+          render: "Login Success!",
+          type: "success",
+          isLoading: false,
+          ...toastSettings,
+          onClose: () => {
+            console.log("Toast closed!");
+            router.push("/user-dashboard");
+          },
+        });
+      }
     } catch (error) {
       console.log(error);
       if (
         error?.response?.status === 401 &&
         error?.response?.statusText === "Unauthorized"
       ) {
-        setSubmitStatus("unauthorized");
+        toast.update(id, {
+          render: "Unauthorized !",
+          type: "error",
+          isLoading: false,
+          ...toastSettings,
+          onClose: () => {
+            console.log("Toast closed!");
+            // Perform actions here after the toast closes
+          },
+        });
+        console.log("aww");
       } else {
         setSubmitStatus("unknown");
       }
     }
     // Perform any further actions with the combined data
-
-
- }
+  };
 
   return (
     <>
       <main className="flex min-h-screen flex-col justify-center items-center p-24">
+        <ToastContainer />
         <Card
           className="min-w-[27rem] h-full  bg-blue-gray-700/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-70 border shadow-md border-gray-100/20
 "
@@ -57,7 +93,7 @@ const Login = () => {
               {" "}
               Login
             </Typography>
-            <form onSubmit={handleSubmit(onSubmit)} >
+            <form onSubmit={handleSubmit(onSubmit)}>
               <div className="flex flex-col gap-6">
                 <div class="relative h-11 w-full min-w-[200px]">
                   <input
@@ -80,7 +116,11 @@ const Login = () => {
                     Password
                   </label>
                 </div>
-                <Button type="submit" className="rounded-none  bg-black" fullWidth>
+                <Button
+                  type="submit"
+                  className="rounded-none  bg-black"
+                  fullWidth
+                >
                   Sign In
                 </Button>
               </div>
