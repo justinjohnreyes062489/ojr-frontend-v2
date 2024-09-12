@@ -12,14 +12,39 @@ import {
   Button,
   Select,
   Option,
+  Alert,
+  Breadcrumbs,
+  Spinner,
+  select,
 } from "@material-tailwind/react";
 import UserService from "@/services/user.services";
 import useSWR from "swr";
 import { useForm } from "react-hook-form";
+import { Bounce, Flip, toast, ToastContainer } from "react-toastify";
+import { useRouter } from "next/navigation";
+import "react-toastify/dist/ReactToastify.css";
+import { ArrowLongRightIcon } from "@heroicons/react/24/outline";
+import Link from "next/link";
+import { OptionType } from "@/enums/roles";
 
 const AddTicket = () => {
+  const router = useRouter();
   const [selectedType, setSelectedType] = useState(null);
   const [subtypes, setSubtypes] = useState([]);
+  const [showAlert, setShowAlert] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null);
+  const [otherField, setOtherField] = useState(false);
+
+  const toastSettings = {
+    position: "bottom-right",
+    autoClose: 1800,
+    hideProgressBar: false,
+    theme: "dark",
+    pauseOnHover: false,
+    closeOnClick: true,
+    transition: Flip,
+  };
+
   const {
     handleSubmit,
     register,
@@ -41,6 +66,12 @@ const AddTicket = () => {
   const handleRequestTypeChange = (e) => {
     console.log(e);
     setValue("request_type", e);
+    if (e === OptionType.OTHER) {
+      setOtherField(true);
+      setValue("other_input", null);
+    } else {
+      setOtherField(false);
+    }
     const selectedData = data.find((item) => item.name === e);
     console.log(selectedData.request_subtype);
     setSelectedType(selectedData);
@@ -49,118 +80,244 @@ const AddTicket = () => {
 
   const handleRequestSubTypeChange = (e) => {
     console.log(e);
+    if (e === OptionType.OTHER) {
+      setOtherField(true);
+      setValue("other_input", null);
+    } else {
+      setOtherField(false);
+    }
     setValue("request_subtype", e);
   };
 
-  const onSubmit = (data) => {
+  const onSubmit = async (data) => {
+    data.postfile = data.postfile[0];
     console.log(data);
+    if (data.request_type === OptionType.OTHER) {
+      data.request_subtype = "N/A";
+      data.request_type = `Other: ${data.other_input}`;
+      delete data.other_input;
+    } else if (data.request_subtype === OptionType.OTHER) {
+      data.request_subtype = `Other: ${data.other_input}`;
+      delete data.other_input;
+    } else {
+      delete data.other_input;
+    }
+
+    if (
+      data.hasOwnProperty("request_type") &&
+      data.hasOwnProperty("request_subtype") &&
+      data.hasOwnProperty("subtype_description")
+    ) {
+      if (
+        (data.request_type === OptionType.OTHER && !data.other_input) ||
+        (data.request_subtype === OptionType.OTHER && !data.other_input)
+      ) {
+        setShowAlert(true);
+        return;
+      }
+      setSubmitStatus("loading");
+      try {
+        const response = await UserService.userAddTicket(data);
+        console.log(response);
+        setSubmitStatus("success");
+        toast("Ticket Submitted Succesfully!", {
+          type: "success",
+          isLoading: false,
+          ...toastSettings,
+          onClose: () => {
+            console.log("Toast closed!");
+            router.push("/user-dashboard");
+          },
+        });
+      } catch (error) {}
+      console.log(error);
+    } else {
+      setShowAlert(true);
+      return;
+    }
   };
+
+  console.log(selectedType);
   return (
     <>
-      <main className="flex min-h-screen flex-col justify-center items-center">
-        <Card
-          className="flex flex-col gap-2 justify-center w-[min(95vw,50rem)] p-5  h-full  bg-blue-gray-500/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 border shadow-md border-gray-100/20
-"
-        >
-          <Typography color="white" variant="lead" className="drop-shadow-sm">
-            Add Ticket
-          </Typography>
-          <form
-            onSubmit={handleSubmit(onSubmit)}
-            className="flex gap-5 flex-col [&_label]:!text-blue-gray-100 [&_span]:!text-blue-gray-100  [&_ul_li]:!text-black [&_ul]:backdrop-blur-lg [&_ul]:backdrop-filter [&_ul]:bg-opacity-85"
+      <main className="flex relative min-h-screen flex-col justify-center items-center">
+        <div className="relative">
+          <Breadcrumbs
+            separator={
+              <ArrowLongRightIcon
+                className="h-4 w-4 text-white"
+                strokeWidth={2.5}
+              />
+            }
+            className="mb-1 px-1 py-0 drop-shadow-md bg-transparent [&>li]:cursor-none  "
           >
-            {data ? (
-              <Select
-                color="blue-gray"
-                variant="standard"
-                size="lg"
-                label="Type of Request"
-                onChange={handleRequestTypeChange}
-              >
-                {data?.map((item, index) => (
-                  <Option key={index} value={item.name}>
-                    {item?.name}
-                  </Option>
-                ))}
-              </Select>
-            ) : (
-              <Select
-                color="blue-gray"
-                variant="standard"
-                size="lg"
-                label="Type of Request"
-              >
-                <Option></Option>
-              </Select>
-            )}
+            <Link href={"/user-dashboard"} className=" text-white">
+              Dashboard
+            </Link>
+            <p className="opacity-60 text-white  cursor-default">Add Ticket</p>
+          </Breadcrumbs>
+
+          <ToastContainer />
+          <Card className="flex flex-col gap-2 justify-center w-[min(95vw,50rem)] p-5  h-full  bg-blue-gray-500/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 border shadow-md border-gray-100/20">
+            <Typography color="white" variant="lead" className="drop-shadow-sm">
+              Add Ticket
+            </Typography>
 
             <div
               className={`${
-                !selectedType || selectedType?.name === "Other"
-                  ? "pointer-events-none cursor-none [&_*]:opacity-50"
-                  : null
-              }`}
+                !showAlert ? "grid grid-rows-[0fr] " : "grid grid-rows-[1fr]  "
+              } transition-all duration-200 ease-in mb-2`}
             >
-              <Select
-                color="blue-gray"
-                variant="standard"
-                size="lg"
-                label="Kind of Request Type"
-                className=" "
-                onChange={handleRequestSubTypeChange}
-              >
-                {subtypes?.map((item, index) => (
-                  <Option key={index} value={item.id}>
-                    {item?.name}
-                  </Option>
-                ))}
-              </Select>
-            </div>
-
-            <div class="">
-              <div class="relative w-full min-w-[200px]">
-                <textarea
-                  class="peer h-full min-h-[100px] w-full resize-none rounded-none border border-blue-gray-200 border-t-transparent bg-transparent px-3 py-2.5 font-sans text-sm font-normal text-blue-gray-100 outline outline-0 transition-all placeholder-shown:border placeholder-shown:border-blue-gray-200 placeholder-shown:border-t-blue-gray-200 focus:border-1 focus:border-white focus:border-t-transparent focus:outline-0 disabled:resize-none disabled:border-0 disabled:bg-blue-gray-50"
-                  placeholder=" "
-                  {...register("subtype_description ", { required: true })}
-                  required
-                ></textarea>
-                <label class="before:content[' '] after:content[' '] pointer-events-none absolute left-0 -top-1.5 flex h-full w-full select-none text-[11px] font-normal leading-tight text-white transition-all before:pointer-events-none before:mt-[6.5px] before:mr-1 before:box-border before:block before:h-1.5 before:w-2.5 before:rounded-none before:border-t before:border-l before:border-blue-gray-200 before:transition-all after:pointer-events-none after:mt-[6.5px] after:ml-1 after:box-border after:block after:h-1.5 after:w-2.5 after:flex-grow after:rounded-none after:border-t after:border-r after:border-blue-gray-200 after:transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:leading-[3.75] peer-placeholder-shown:text-blue-gray-500 peer-placeholder-shown:before:border-transparent peer-placeholder-shown:after:border-transparent peer-focus:text-[11px] peer-focus:leading-tight peer-focus:text-white peer-focus:before:border-t-1 peer-focus:before:border-l-1 peer-focus:before:border-white peer-focus:after:border-t-1 peer-focus:after:border-r-1 peer-focus:after:border-white peer-disabled:text-transparent peer-disabled:before:border-transparent peer-disabled:after:border-transparent peer-disabled:peer-placeholder-shown:text-white">
-                  Request Details
-                </label>
+              <div className="overflow-hidden">
+                <Alert
+                  color="red"
+                  className={`rounded-none 
+           `}
+                  onClose={() => setShowAlert(false)}
+                >
+                  Please fill out the neccesary fields!
+                </Alert>
               </div>
             </div>
-
-            <div>
-              <label
-                className="block  mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                for="file_input"
-              >
-                Upload file
-              </label>
-              <input
-                className="file:h-8 file:border rounded-sm file:shadow-sm file:border-none file:bg-black file:text-md file:text-white block w-full text-sm text-blue-gray-100 border border-gray-300  cursor-pointer bg-white/10 backdrop-filter backdrop-blur-md bg-opacity-10 dark:text-gray-400 focus:outline-none"
-                aria-describedby="file_input_help"
-                id="file_input"
-                type="file"
-              />
-              <p
-                class="mt-1 text-sm text-gray-500 dark:text-gray-300"
-                id="file_input_help"
-              >
-                SVG, PNG, JPG or GIF (MAX. 800x400px).
-              </p>
-            </div>
-
-            <Button
-              type="submit"
-              color="black"
-              className="rounded-none bg-black"
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              className="flex gap-3 flex-col [&_label]:!text-blue-gray-100 [&_span]:!text-blue-gray-100  [&_ul_li]:!text-black [&_ul]:backdrop-blur-lg [&_ul]:backdrop-filter [&_ul]:bg-opacity-85"
             >
-              Submit
-            </Button>
-          </form>
-        </Card>
+              {data ? (
+                <Select
+                  color="blue-gray"
+                  variant="standard"
+                  size="lg"
+                  label="Type of Request"
+                  onChange={handleRequestTypeChange}
+                >
+                  {data?.map((item, index) => (
+                    <Option key={index} value={item.name}>
+                      {item?.name}
+                    </Option>
+                  ))}
+                </Select>
+              ) : (
+                <Select
+                  color="blue-gray"
+                  variant="standard"
+                  size="lg"
+                  label="Type of Request"
+                  value="N/A"
+                >
+                  <Option></Option>
+                </Select>
+              )}
+
+              <div
+                className={`${
+                  selectedType?.name === "Other"
+                    ? "grid grid-rows-[0fr] -my-2"
+                    : "grid grid-rows-[1fr]  "
+                } transition-all duration-200 ease-in `}
+              >
+                <div
+                  className={` ${
+                    !selectedType
+                      ? "pointer-events-none cursor-none [&_*]:opacity-50"
+                      : selectedType?.name === "Other"
+                      ? "overflow-hidden "
+                      : null
+                  } `}
+                >
+                  <Select
+                    color="blue-gray"
+                    variant="standard"
+                    size="lg"
+                    label="Kind of Request Type"
+                    className=" "
+                    value={selectedType?.name === "Other" && null}
+                    onChange={handleRequestSubTypeChange}
+                    required
+                  >
+                    {subtypes?.map((item, index) => (
+                      <Option key={index} value={item.name}>
+                        {item?.name}
+                      </Option>
+                    ))}
+                  </Select>
+                </div>
+              </div>
+
+              <div
+                className={`${
+                  !otherField
+                    ? "grid grid-rows-[0fr] -my-2"
+                    : "grid grid-rows-[1fr]  "
+                } transition-all duration-200 ease-in  `}
+              >
+                <div
+                  className={` [&_input]:!text-blue-gray-100 overflow-hidden ${
+                    otherField && "py-1"
+                  }   `}
+                >
+                  <Input
+                    variant="standard"
+                    label="Input for Other"
+                    placeholder=""
+                    color="white"
+                    className=""
+                    {...register("other_input")}
+                  />
+                </div>
+              </div>
+
+              <div class="">
+                <div class="relative w-full min-w-[200px]">
+                  <textarea
+                    class="peer h-full min-h-[100px] w-full resize-none rounded-none border border-blue-gray-200 border-t-transparent bg-transparent px-3 py-2.5 font-sans text-sm font-normal text-blue-gray-100 outline outline-0 transition-all placeholder-shown:border placeholder-shown:border-blue-gray-200 placeholder-shown:border-t-blue-gray-200 focus:border-1 focus:border-white focus:border-t-transparent focus:outline-0 disabled:resize-none disabled:border-0 disabled:bg-blue-gray-50"
+                    placeholder=""
+                    {...register("subtype_description", { required: true })}
+                    required
+                  ></textarea>
+                  <label class="before:content[' '] after:content[' '] pointer-events-none absolute left-0 -top-1.5 flex h-full w-full select-none text-[11px] font-normal leading-tight text-white transition-all before:pointer-events-none before:mt-[6.5px] before:mr-1 before:box-border before:block before:h-1.5 before:w-2.5 before:rounded-none before:border-t before:border-l before:border-blue-gray-200 before:transition-all after:pointer-events-none after:mt-[6.5px] after:ml-1 after:box-border after:block after:h-1.5 after:w-2.5 after:flex-grow after:rounded-none after:border-t after:border-r after:border-blue-gray-200 after:transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:leading-[3.75] peer-placeholder-shown:text-blue-gray-500 peer-placeholder-shown:before:border-transparent peer-placeholder-shown:after:border-transparent peer-focus:text-[11px] peer-focus:leading-tight peer-focus:text-white peer-focus:before:border-t-1 peer-focus:before:border-l-1 peer-focus:before:border-white peer-focus:after:border-t-1 peer-focus:after:border-r-1 peer-focus:after:border-white peer-disabled:text-transparent peer-disabled:before:border-transparent peer-disabled:after:border-transparent peer-disabled:peer-placeholder-shown:text-white">
+                    Request Details
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label
+                  className="block  mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                  for="file_input"
+                >
+                  Upload file (Optional)
+                </label>
+                <input
+                  className="file:h-8 file:border rounded-sm file:shadow-sm file:border-none file:bg-black file:text-md file:text-white block w-full text-sm text-blue-gray-100 border border-gray-300  cursor-pointer bg-white/10 backdrop-filter backdrop-blur-md bg-opacity-10 dark:text-gray-400 focus:outline-none"
+                  aria-describedby="file_input_help"
+                  id="file_input"
+                  type="file"
+                  {...register("postfile")}
+                />
+                <p
+                  class="mt-1 text-sm text-gray-500 dark:text-gray-300"
+                  id="file_input_help"
+                >
+                  SVG, PNG, JPG or GIF (MAX. 800x400px).
+                </p>
+              </div>
+
+              <Button
+                type="submit"
+                color="black"
+                className="rounded-none bg-black flex justify-center gap-2 transition-all duration-300"
+                disabled={["loading", "success"].includes(submitStatus)}
+              >
+                {submitStatus === "loading" ? (
+                  <Spinner className="h-4 w-4" />
+                ) : (
+                  "Submit"
+                )}
+              </Button>
+            </form>
+          </Card>
+        </div>
       </main>
     </>
   );

@@ -1,3 +1,4 @@
+import UserService from "@/services/user.services";
 import { MagnifyingGlassIcon, TicketIcon } from "@heroicons/react/24/outline";
 import { PencilIcon, UserPlusIcon } from "@heroicons/react/24/solid";
 import {
@@ -16,7 +17,10 @@ import {
   IconButton,
   Tooltip,
 } from "@material-tailwind/react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import Moment from "react-moment";
+import useSWR from "swr";
 
 const TABS = [
   {
@@ -37,21 +41,34 @@ const TABS = [
   },
 ];
 
-const TABLE_HEAD = [
-  "Request",
-  "Description",
-  "Status",
-  "Assigned To",
-  "Created Date",
-];
+const TABLE_HEAD = ["Request", "Status", "Assigned To", "Created Date"];
 
 const TABLE_ROWS = [];
 
 export default function UserTicketsTable() {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState("all");
+
+  const getUserTickets = async () => {
+    const response = await UserService.getUserTickets();
+    return response.data;
+  };
+
+  const {
+    data: tickets,
+    isLoading,
+    error,
+    mutate,
+    isValidating,
+  } = useSWR("userTicket", getUserTickets);
   console.log(activeTab);
+  console.log(tickets);
+
+  const handleOnclick = () => {
+    console.log("aw");
+  };
   return (
-    <Card className="h-full w-full min-w-[40dvw] bg-transparent shadow-none rounded-none">
+    <Card className="h-full w-full min-w-[50dvw] bg-transparent shadow-none rounded-none">
       <CardHeader
         floated={false}
         shadow={false}
@@ -64,8 +81,12 @@ export default function UserTicketsTable() {
             </Typography>
           </div>
           <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
-            <Button className="flex items-center gap-3" size="sm">
-              <TicketIcon strokeWidth={2} className="h-4 w-4" /> Request Ticket
+            <Button
+              className="flex items-center gap-3"
+              size="sm"
+              onClick={() => router.push("/add-ticket")}
+            >
+              <TicketIcon strokeWidth={2} className="h-4 w-4" /> Add Ticket
             </Button>
           </div>
         </div>
@@ -104,7 +125,7 @@ export default function UserTicketsTable() {
           </div>
         </div>
       </CardHeader>
-      <CardBody className=" px-0">
+      <CardBody className="pb-0 px-0">
         <table className="mt-4 w-full min-w-max table-auto text-left">
           <thead>
             <tr>
@@ -122,88 +143,72 @@ export default function UserTicketsTable() {
             </tr>
           </thead>
           <tbody>
-            {TABLE_ROWS.map(
-              ({ img, name, email, job, org, online, date }, index) => {
-                const isLast = index === TABLE_ROWS.length - 1;
-                const classes = isLast
-                  ? "p-4"
-                  : "p-4 border-b border-blue-gray-50";
+            {tickets?.map((items, index) => {
+              const isLast = index === TABLE_ROWS.length - 1;
+              const classes = isLast
+                ? "p-4"
+                : "p-4 border-b border-blue-gray-50";
 
-                return (
-                  <tr key={name}>
-                    <td className={classes}>
-                      <div className="flex items-center gap-3">
-                        <Avatar src={img} alt={name} size="sm" />
-                        <div className="flex flex-col">
-                          <Typography
-                            variant="small"
-                            color="blue-gray"
-                            className="font-normal"
-                          >
-                            {name}
-                          </Typography>
-                          <Typography
-                            variant="small"
-                            color="blue-gray"
-                            className="font-normal opacity-70"
-                          >
-                            {email}
-                          </Typography>
-                        </div>
-                      </div>
-                    </td>
-                    <td className={classes}>
+              return (
+                <tr
+                  key={index}
+                  onClick={handleOnclick}
+                  className="hover:bg-blue-gray-600 hover:cursor-pointer transition-all duration-200 ease-in"
+                >
+                  <td className={classes}>
+                    <div className="flex items-center gap-3">
                       <div className="flex flex-col">
                         <Typography
                           variant="small"
-                          color="blue-gray"
+                          color="white"
                           className="font-normal"
                         >
-                          {job}
-                        </Typography>
-                        <Typography
-                          variant="small"
-                          color="blue-gray"
-                          className="font-normal opacity-70"
-                        >
-                          {org}
+                          {items.request_type}
                         </Typography>
                       </div>
-                    </td>
-                    <td className={classes}>
-                      <div className="w-max">
-                        <Chip
-                          variant="ghost"
-                          size="sm"
-                          value={online ? "online" : "offline"}
-                          color={online ? "green" : "blue-gray"}
-                        />
-                      </div>
-                    </td>
-                    <td className={classes}>
+                    </div>
+                  </td>
+                  <td className={classes}>
+                    <div className="flex flex-col">
                       <Typography
                         variant="small"
-                        color="blue-gray"
+                        color="white"
                         className="font-normal"
                       >
-                        {date}
+                        {items.status}
                       </Typography>
-                    </td>
-                    <td className={classes}>
-                      <Tooltip content="Edit User">
-                        <IconButton variant="text">
-                          <PencilIcon className="h-4 w-4" />
-                        </IconButton>
-                      </Tooltip>
-                    </td>
-                  </tr>
-                );
-              }
-            )}
+                    </div>
+                  </td>
+                  <td className={classes}>
+                    {" "}
+                    <Typography
+                      variant="small"
+                      color="white"
+                      className="font-normal "
+                    >
+                      {" "}
+                      {!items.assigned_to ? "N/A" : items.assigned_to}
+                    </Typography>
+                  </td>
+                  <td className={`${classes} max-w-10`}>
+                    <Typography
+                      variant="small"
+                      color="white"
+                      className="font-normal"
+                    >
+                      {" "}
+                      <Moment format="D MMM YYYY , h:mm A">
+                        {items.date_created}
+                      </Moment>
+                    </Typography>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </CardBody>
-      <CardFooter className="flex items-center justify-between border-t border-blue-gray-50 p-4">
+      <CardFooter className="flex items-center justify-between  p-4">
         <Typography variant="small" color="blue-gray" className="font-normal">
           Page 1 of 10
         </Typography>

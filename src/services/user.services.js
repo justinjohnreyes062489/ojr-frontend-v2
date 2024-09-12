@@ -12,6 +12,11 @@ const getRequestType = () => {
   return response;
 };
 
+const getUserTickets = () => {
+  const response = api.get(`${apiPrefix}/user/ticket`);
+  return response;
+};
+
 const userAddTicket = (data) => {
   const response = api.post(`${apiPrefix}/user/ticket`, data, {
     headers: {
@@ -25,6 +30,7 @@ const UserService = {
   getSelfUser,
   getRequestType,
   userAddTicket,
+  getUserTickets,
 };
 
 export default UserService;

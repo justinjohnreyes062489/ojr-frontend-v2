@@ -15,12 +15,13 @@ import { useForm } from "react-hook-form";
 import AuthService from "@/services/auth";
 import { useRouter } from "next/navigation";
 import useAuthStore from "@/store/authStore";
-import Roles from "@/enums/roles";
+
 import { Flip, ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { Roles } from "@/enums/roles";
 
 const Login = () => {
-  const [submitStatus, setSubmitStatus] = useState(null);
+  const [submitStatus, setSubmitStatus] = useState(false);
   const { token, decodedToken, setToken, removeToken } = useAuthStore();
   const router = useRouter();
   const {
@@ -31,7 +32,7 @@ const Login = () => {
 
   const toastSettings = {
     position: "bottom-right",
-    autoClose: 2000,
+    autoClose: 1500,
     hideProgressBar: false,
     theme: "dark",
     pauseOnHover: false,
@@ -42,6 +43,7 @@ const Login = () => {
   const onSubmit = async (params) => {
     console.log(params);
     const id = toast.loading("Loading!", toastSettings);
+    setSubmitStatus(true);
     try {
       await AuthService.login(params);
       if (decodedToken?.role === Roles.USER) {
@@ -68,13 +70,15 @@ const Login = () => {
           isLoading: false,
           ...toastSettings,
           onClose: () => {
+            setSubmitStatus(false);
             console.log("Toast closed!");
+
             // Perform actions here after the toast closes
           },
         });
         console.log("aww");
       } else {
-        setSubmitStatus("unknown");
+        setSubmitStatus(false);
       }
     }
     // Perform any further actions with the combined data
@@ -118,8 +122,11 @@ const Login = () => {
                 </div>
                 <Button
                   type="submit"
-                  className="rounded-none  bg-black"
+                  className={`rounded-none   ${
+                    submitStatus ? "bg-blue-gray-400 !opacity-40 " : "bg-black "
+                  }`}
                   fullWidth
+                  disabled={submitStatus}
                 >
                   Sign In
                 </Button>
