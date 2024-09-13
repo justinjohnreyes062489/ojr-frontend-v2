@@ -26,11 +26,17 @@ const userAddTicket = (data) => {
   return response;
 };
 
+const ticketDetails = (id) => {
+  const response = api.get(`${apiPrefix}/user/ticket/${id}`);
+  return response;
+};
+
 const UserService = {
   getSelfUser,
   getRequestType,
   userAddTicket,
   getUserTickets,
+  ticketDetails,
 };
 
 export default UserService;

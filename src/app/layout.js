@@ -12,10 +12,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={inter.className}>
-      <div className=" bg-slate-500 bg-[url('/testwallpaper.jpg')] bg-cover">
-     {children}
-     </div>
-    </body>
+        <div className=" bg-slate-500 bg-[url('/alice-gou.jpg')] bg-cover">
+          {children}
+        </div>
+      </body>
     </html>
   );
 }

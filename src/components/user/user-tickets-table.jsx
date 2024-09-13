@@ -21,6 +21,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Moment from "react-moment";
 import useSWR from "swr";
+import DataTable from "../user-tables/datagrid";
 
 const TABS = [
   {
@@ -77,7 +78,7 @@ export default function UserTicketsTable() {
         <div className="mb-8 flex items-center justify-between gap-8">
           <div>
             <Typography variant="h5" className="text-blue-gray-200">
-              My Tickets
+              Dashboard
             </Typography>
           </div>
           <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
@@ -126,101 +127,8 @@ export default function UserTicketsTable() {
         </div>
       </CardHeader>
       <CardBody className="pb-0 px-0">
-        <table className="mt-4 w-full min-w-max table-auto text-left">
-          <thead>
-            <tr>
-              {TABLE_HEAD.map((head) => (
-                <th key={head} className=" bg-black p-4">
-                  <Typography
-                    variant="small"
-                    color="white"
-                    className="font-normal leading-none opacity-90"
-                  >
-                    {head}
-                  </Typography>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {tickets?.map((items, index) => {
-              const isLast = index === TABLE_ROWS.length - 1;
-              const classes = isLast
-                ? "p-4"
-                : "p-4 border-b border-blue-gray-50";
-
-              return (
-                <tr
-                  key={index}
-                  onClick={handleOnclick}
-                  className="hover:bg-blue-gray-600 hover:cursor-pointer transition-all duration-200 ease-in"
-                >
-                  <td className={classes}>
-                    <div className="flex items-center gap-3">
-                      <div className="flex flex-col">
-                        <Typography
-                          variant="small"
-                          color="white"
-                          className="font-normal"
-                        >
-                          {items.request_type}
-                        </Typography>
-                      </div>
-                    </div>
-                  </td>
-                  <td className={classes}>
-                    <div className="flex flex-col">
-                      <Typography
-                        variant="small"
-                        color="white"
-                        className="font-normal"
-                      >
-                        {items.status}
-                      </Typography>
-                    </div>
-                  </td>
-                  <td className={classes}>
-                    {" "}
-                    <Typography
-                      variant="small"
-                      color="white"
-                      className="font-normal "
-                    >
-                      {" "}
-                      {!items.assigned_to ? "N/A" : items.assigned_to}
-                    </Typography>
-                  </td>
-                  <td className={`${classes} max-w-10`}>
-                    <Typography
-                      variant="small"
-                      color="white"
-                      className="font-normal"
-                    >
-                      {" "}
-                      <Moment format="D MMM YYYY , h:mm A">
-                        {items.date_created}
-                      </Moment>
-                    </Typography>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <DataTable />
       </CardBody>
-      <CardFooter className="flex items-center justify-between  p-4">
-        <Typography variant="small" color="blue-gray" className="font-normal">
-          Page 1 of 10
-        </Typography>
-        <div className="flex gap-2">
-          <Button variant="outlined" size="sm">
-            Previous
-          </Button>
-          <Button variant="outlined" size="sm">
-            Next
-          </Button>
-        </div>
-      </CardFooter>
     </Card>
   );
 }

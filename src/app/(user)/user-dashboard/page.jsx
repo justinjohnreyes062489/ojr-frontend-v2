@@ -19,6 +19,7 @@ import useSWR from "swr";
 import UserService from "@/services/user.services";
 import Image from "next/image";
 import UserTicketsTable from "@/components/user/user-tickets-table";
+import DataTable from "@/components/user-tables/datagrid";
 
 const UserDashboard = () => {
   const getSelfUser = async () => {
@@ -90,7 +91,7 @@ const UserDashboard = () => {
             </Tooltip>
           </CardFooter>
         </Card>
-        <Card className="mt-[11rem] flex flex-col gap-2 justify-center w-max p-3  items-center h-full  bg-blue-gray-500/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 shadow-md ">
+        <Card className="mt-[11rem] flex flex-col gap-2 justify-center max-w-[55dvw] p-3  items-center h-full  bg-blue-gray-500/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 shadow-md ">
           <UserTicketsTable />
         </Card>
       </main>

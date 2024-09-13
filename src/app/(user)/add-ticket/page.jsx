@@ -90,50 +90,56 @@ const AddTicket = () => {
   };
 
   const onSubmit = async (data) => {
+    // Extract the first file from the array
     data.postfile = data.postfile[0];
     console.log(data);
-    if (data.request_type === OptionType.OTHER) {
-      data.request_subtype = "N/A";
-      data.request_type = `Other: ${data.other_input}`;
-      delete data.other_input;
-    } else if (data.request_subtype === OptionType.OTHER) {
-      data.request_subtype = `Other: ${data.other_input}`;
-      delete data.other_input;
-    } else {
-      delete data.other_input;
-    }
 
-    if (
+    // Check if the necessary properties are present
+    const hasRequiredProps =
       data.hasOwnProperty("request_type") &&
       data.hasOwnProperty("request_subtype") &&
-      data.hasOwnProperty("subtype_description")
-    ) {
-      if (
-        (data.request_type === OptionType.OTHER && !data.other_input) ||
-        (data.request_subtype === OptionType.OTHER && !data.other_input)
-      ) {
-        setShowAlert(true);
-        return;
-      }
-      setSubmitStatus("loading");
-      try {
-        const response = await UserService.userAddTicket(data);
-        console.log(response);
-        setSubmitStatus("success");
-        toast("Ticket Submitted Succesfully!", {
-          type: "success",
-          isLoading: false,
-          ...toastSettings,
-          onClose: () => {
-            console.log("Toast closed!");
-            router.push("/user-dashboard");
-          },
-        });
-      } catch (error) {}
-      console.log(error);
-    } else {
+      data.hasOwnProperty("subtype_description");
+
+    // Check for invalid input
+    const isInvalidInput =
+      (data.request_type === OptionType.OTHER && !data.other_input) ||
+      (data.request_subtype === OptionType.OTHER && !data.other_input);
+
+    if (isInvalidInput) {
+      setShowAlert(true);
+      console.log("eewww");
+      return;
+    } else if (data.request_type === OptionType.OTHER) {
+      data.request_subtype = "N/A";
+      data.request_type = `Other - ${data.other_input}`;
+    } else if (data.request_subtype === OptionType.OTHER) {
+      data.request_subtype = `Other - ${data.other_input}`;
+    } else if (!hasRequiredProps) {
+      console.log("aww");
       setShowAlert(true);
       return;
+    }
+
+    delete data.other_input;
+    // Set submit status and remove unnecessary input
+    setSubmitStatus("loading");
+
+    // Handle API request (currently commented out)
+    try {
+      const response = await UserService.userAddTicket(data);
+      console.log(response);
+      setSubmitStatus("success");
+      toast("Ticket Submitted Successfully!", {
+        type: "success",
+        isLoading: false,
+        ...toastSettings,
+        onClose: () => {
+          console.log("Toast closed!");
+          router.push("/user-dashboard");
+        },
+      });
+    } catch (error) {
+      console.log(error);
     }
   };
 
@@ -141,7 +147,7 @@ const AddTicket = () => {
   return (
     <>
       <main className="flex relative min-h-screen flex-col justify-center items-center">
-        <div className="relative">
+        <div className="relative -mt-[10rem]">
           <Breadcrumbs
             separator={
               <ArrowLongRightIcon
@@ -189,6 +195,7 @@ const AddTicket = () => {
                   variant="standard"
                   size="lg"
                   label="Type of Request"
+                  required
                   onChange={handleRequestTypeChange}
                 >
                   {data?.map((item, index) => (
@@ -204,6 +211,7 @@ const AddTicket = () => {
                   size="lg"
                   label="Type of Request"
                   value="N/A"
+                  required
                 >
                   <Option></Option>
                 </Select>
