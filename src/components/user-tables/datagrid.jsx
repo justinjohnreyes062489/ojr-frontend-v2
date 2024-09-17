@@ -38,26 +38,21 @@ const columns = [
 
 const paginationModel = { page: 0, pageSize: 10 };
 
-export default function DataTable() {
+export default function DataTable({ data, isLoading, admin = false }) {
   const router = useRouter();
-  const getUserTickets = async () => {
-    const response = await UserService.getUserTickets();
-    return response.data;
-  };
-
-  const {
-    data: tickets,
-    isLoading,
-    error,
-    mutate,
-    isValidating,
-  } = useSWR("userTicket", getUserTickets);
 
   const handleCellClick = (params) => {
     const { row } = params;
-    console.log(row.id);
-    router.push(`/ticket-details/${row.id}`);
+    console.log(row.id, "rowid");
+
+    if (admin) {
+      router.push(`/admin/tickets/${row.id}`);
+    } else {
+      router.push(`/ticket-details/${row.id}`);
+    }
   };
+
+  console.log(data, "from datagrid");
   return (
     <Paper
       sx={{
@@ -70,7 +65,7 @@ export default function DataTable() {
       }}
     >
       <DataGrid
-        rows={tickets}
+        rows={data}
         columns={columns}
         initialState={{ pagination: { paginationModel } }}
         pageSizeOptions={[5, 10, 50]}

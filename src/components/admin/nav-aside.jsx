@@ -8,6 +8,11 @@ function NavAside() {
       aria-label="Sidebar"
     >
       <div class="h-full px-3 py-4 overflow-y-auto bg-blue-gray-500/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md  dark:bg-gray-800">
+        <a href="https://flowbite.com/" class="flex items-center ps-2.5 mb-5">
+          <span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white text-blue-gray-100 drop-shadow-md">
+            Admin
+          </span>
+        </a>
         <ul class="space-y-2 font-medium">
           <li>
             <a

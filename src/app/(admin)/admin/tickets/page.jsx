@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
   Card,
   CardHeader,
@@ -14,31 +14,127 @@ import {
   Option,
   Avatar,
   Tooltip,
+  Tabs,
+  TabsHeader,
+  Tab,
 } from "@material-tailwind/react";
 import useSWR from "swr";
 import UserService from "@/services/user.services";
 import Image from "next/image";
 import UserTicketsTable from "@/components/user/user-tickets-table";
 import DataTable from "@/components/user-tables/datagrid";
+import { TicketIcon } from "@heroicons/react/24/outline";
+import { MagnifyingGlassCircleIcon } from "@heroicons/react/24/solid";
+import AdminService from "@/services/admin.services";
+
+const TABS = [
+  {
+    label: "All",
+    value: "all",
+  },
+  {
+    label: "Pending",
+    value: "pending",
+  },
+  {
+    label: "Ongoing",
+    value: "ongoing",
+  },
+  {
+    label: "Done",
+    value: "done",
+  },
+];
+
+const TABLE_HEAD = ["Request", "Status", "Assigned To", "Created Date"];
+
+const TABLE_ROWS = [];
 
 const AdminTickets = () => {
-  const getSelfUser = async () => {
-    const response = await UserService.getSelfUser();
+  const [activeTab, setActiveTab] = useState("all");
+
+  const adminGetTickets = async () => {
+    const response = await AdminService.adminGetTickets();
     return response.data;
   };
 
-  const { data, isLoading, error, mutate, isValidating } = useSWR(
-    "selfUser",
-    getSelfUser
-  );
-
-  console.log(data);
+  const {
+    data: ticket_data,
+    isLoading: ticket_isLoading,
+    error: ticket_error,
+    isValidating: ticket_isValidating,
+  } = useSWR("adminTickets", adminGetTickets);
 
   return (
     <>
       <main className="flex min-h-screen flex-row gap-5 justify-center items-start ">
-        <Card className="w-72 bg-blue-gray-500/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md mt-[15rem]">
-          dsajkdjsakldjsalkjdlk
+        <Card className=" h-full w-full min-w-[50dvw] max-w-[70dvw] bg-transparent shadow-none rounded-none">
+          <CardHeader
+            floated={false}
+            shadow={false}
+            className="rounded-none bg-transparent"
+          >
+            <div className="mb-8 flex items-center justify-between gap-8">
+              <div>
+                <Typography
+                  variant="h5"
+                  className="text-blue-gray-200 uppercase"
+                >
+                  Dashboard
+                </Typography>
+              </div>
+              <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+                <Button
+                  className="flex items-center gap-3"
+                  size="sm"
+                  onClick={() => router.push("/add-ticket")}
+                >
+                  <TicketIcon strokeWidth={2} className="h-4 w-4" /> Add Ticket
+                </Button>
+              </div>
+            </div>
+            <div className="flex flex-col items-center justify-between gap-5 md:flex-row">
+              <Tabs
+                className="w-full md:w-max [&_ul]:!bg-transparent  [&_li]:!text-blue-gray-200"
+                value={activeTab}
+              >
+                <TabsHeader
+                  indicatorProps={{
+                    className:
+                      "bg-transparent border-b-2 border-blue-500 shadow-none rounded-none",
+                  }}
+                >
+                  {TABS.map(({ label, value }) => {
+                    return (
+                      <Tab
+                        key={value}
+                        value={value}
+                        onClick={() => setActiveTab(value)}
+                      >
+                        &nbsp;&nbsp;{label}&nbsp;&nbsp;
+                      </Tab>
+                    );
+                  })}
+                </TabsHeader>
+              </Tabs>
+              <div className="w-full md:w-56">
+                <Input
+                  label="Search"
+                  icon={
+                    <MagnifyingGlassCircleIcon className="h-5 w-5 text-blue-gray-200" />
+                  }
+                  color="white"
+                />
+              </div>
+            </div>
+          </CardHeader>
+          <CardBody className="pb-0 px-0">
+            <DataTable
+              data={ticket_data}
+              isLoading={ticket_isLoading}
+              admin={true}
+            />
+          </CardBody>
         </Card>
       </main>
     </>

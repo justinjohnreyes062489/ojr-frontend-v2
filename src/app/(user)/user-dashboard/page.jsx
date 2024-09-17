@@ -32,8 +32,6 @@ const UserDashboard = () => {
     getSelfUser
   );
 
-  console.log(data);
-
   return (
     <>
       <main className="flex min-h-screen flex-row gap-5 justify-center items-start ">

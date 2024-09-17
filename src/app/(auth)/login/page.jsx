@@ -46,18 +46,23 @@ const Login = () => {
     setSubmitStatus(true);
     try {
       await AuthService.login(params);
-      if (decodedToken?.role === Roles.USER) {
-        toast.update(id, {
-          render: "Login Success!",
-          type: "success",
-          isLoading: false,
-          ...toastSettings,
-          onClose: () => {
-            console.log("Toast closed!");
+      toast.update(id, {
+        render: "Login Success!",
+        type: "success",
+        isLoading: false,
+        ...toastSettings,
+        onClose: () => {
+          console.log("Toast closed!");
+          console.log(decodedToken?.role);
+          if (decodedToken?.role === Roles.USER) {
             router.push("/user-dashboard");
-          },
-        });
-      }
+          } else if (decodedToken?.role === Roles.ADMIN) {
+            router.push("/admin/tickets");
+          } else {
+            router.push("/login");
+          }
+        },
+      });
     } catch (error) {
       console.log(error);
       if (

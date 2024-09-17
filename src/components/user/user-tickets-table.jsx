@@ -56,18 +56,16 @@ export default function UserTicketsTable() {
   };
 
   const {
-    data: tickets,
-    isLoading,
-    error,
-    mutate,
-    isValidating,
+    data: tickets_data,
+    isLoading: tickets_isLoading,
+    error: tickets_error,
+    isValidating: tickets_isValidating,
   } = useSWR("userTicket", getUserTickets);
-  console.log(activeTab);
-  console.log(tickets);
 
   const handleOnclick = () => {
     console.log("aw");
   };
+
   return (
     <Card className="h-full w-full min-w-[50dvw] bg-transparent shadow-none rounded-none">
       <CardHeader
@@ -127,7 +125,7 @@ export default function UserTicketsTable() {
         </div>
       </CardHeader>
       <CardBody className="pb-0 px-0">
-        <DataTable />
+        <DataTable data={tickets_data} isLoading={tickets_isLoading} />
       </CardBody>
     </Card>
   );
