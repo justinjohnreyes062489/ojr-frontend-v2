@@ -18,10 +18,16 @@ const adminTicketDetails = (id) => {
   return response;
 };
 
+const patchAdminTicket = (id, data) => {
+  const response = api.patch(`${apiPrefix}/admin/ticket/${id}`, data);
+  return response;
+};
+
 const AdminService = {
   adminGetUsers,
   adminGetTickets,
   adminTicketDetails,
+  patchAdminTicket,
 };
 
 export default AdminService;

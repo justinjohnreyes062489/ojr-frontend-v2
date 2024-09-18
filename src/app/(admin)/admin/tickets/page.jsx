@@ -46,7 +46,14 @@ const TABS = [
   },
 ];
 
-const TABLE_HEAD = ["Request", "Status", "Assigned To", "Created Date"];
+const TABLE_HEAD = [
+  "Request",
+  "Status",
+  "Requester",
+  "Requester Division",
+  "Assigned To",
+  "Created Date",
+];
 
 const TABLE_ROWS = [];
 

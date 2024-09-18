@@ -42,8 +42,6 @@ const AdminTicketDetails = ({ params }) => {
     isValidating: user_isValidating,
   } = useSWR("adminUsers", adminGetUsers);
 
-  console.log(staff_data, "staffdata");
-
   return (
     <>
       <main className="flex min-h-screen flex-row  justify-center items-start ">

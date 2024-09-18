@@ -1,11 +1,16 @@
+import { SubmitStatus } from "@/enums/general";
 import AdminService from "@/services/admin.services";
 import { ArrowLongRightIcon } from "@heroicons/react/24/solid";
 import {
+  Alert,
   Breadcrumbs,
+  Button,
   Card,
   Option,
   Select,
+  Spinner,
   Timeline,
+  TimelineConnector,
   TimelineHeader,
   TimelineIcon,
   TimelineItem,
@@ -13,7 +18,9 @@ import {
 } from "@material-tailwind/react";
 
 import Link from "next/link";
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import SubmitButton from "../widgets/buttons";
 
 export const AdminTicketDetailsForm = ({
   id,
@@ -21,7 +28,58 @@ export const AdminTicketDetailsForm = ({
   admin = false,
   staff_data,
 }) => {
-  console.log(staff_data, "staff_data");
+  const { register, handleSubmit, setValue, reset } = useForm();
+  const [showAlert, setShowAlert] = useState(null);
+  const [submitStatus, setSubmitStatus] = useState(null);
+
+  const handleChangeStaff = (e) => {
+    console.log(e);
+    setValue("assigned_to", e);
+  };
+
+  const onSubmit = async (formData) => {
+    setSubmitStatus("LOADING");
+    console.log(formData);
+    const hasRequiredProps =
+      formData.hasOwnProperty("assigned_to") &&
+      formData.assigned_to !== null &&
+      formData.assigned_to !== undefined;
+    if (!hasRequiredProps) {
+      setShowAlert("Check Required Fields!");
+      setSubmitStatus(null);
+      return;
+    }
+    try {
+      const response = await AdminService.patchAdminTicket(id, formData);
+      setSubmitStatus("SUCCESS");
+      setTimeout(() => {
+        setSubmitStatus(null);
+        setShowAlert(null);
+      }, 500);
+
+      return response.data;
+    } catch (error) {
+      setSubmitStatus(null);
+      if (error?.response?.status === 406) {
+        setShowAlert("Already assigned to the user!");
+      } else {
+        setShowAlert("Unexpected Error");
+      }
+      console.log(error?.response?.status);
+    }
+  };
+
+  useEffect(() => {
+    if (data?.assigned_to) {
+      setValue("assigned_to", data?.assigned_to);
+    }
+
+    // Cleanup function to reset the field on unmount
+    return () => {
+      reset(); // Reset or clear the value on unmount
+    };
+  }, [data, setValue]);
+
   return (
     <div className="mt-[5rem]">
       <Breadcrumbs
@@ -48,6 +106,22 @@ export const AdminTicketDetailsForm = ({
         >
           Ticket #{id}
         </Typography>
+        <div
+          className={`${
+            !showAlert ? "grid grid-rows-[0fr] " : "grid grid-rows-[1fr]  "
+          } transition-all duration-200 ease-in mb-2`}
+        >
+          <div className="overflow-hidden">
+            <Alert
+              color="red"
+              className={`rounded-none 
+           `}
+              onClose={() => setShowAlert(null)}
+            >
+              {showAlert}
+            </Alert>
+          </div>
+        </div>
         <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
           <Typography
             variant="leading"
@@ -78,28 +152,20 @@ export const AdminTicketDetailsForm = ({
             {data?.request_subtype}
           </Typography>
         </div>
-        <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+
+        <div class="mb-2 grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
           <Typography
             variant="leading"
             className="text-blue-gray-100 drop-shadow-md"
           >
-            Status:
+            Description:
           </Typography>
-
-          <div className="min-w-fit w-full  [&_label]:!text-blue-gray-100 [&_label::before]:!rounded-none [&_label::after]:!rounded-none [&_span]:!text-blue-gray-100  [&_ul_li]:!text-black [&_ul_li]:rounded-none [&_ul]:backdrop-blur-lg [&_ul]:rounded-none [&_ul]:backdrop-filter [&_ul]:bg-opacity-85">
-            <Select
-              color="blue-gray"
-              size="md"
-              label="Status"
-              required
-              className="!rounded-none "
-              // onChange={handleRequestTypeChange}
-            >
-              <Option value={"PENDING"}>PENDING</Option>
-              <Option value={"ONGOING"}>ON-GOING</Option>
-              <Option value={"DONE"}>DONE</Option>
-            </Select>
-          </div>
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            {data?.subtype_description || "N/A"}
+          </Typography>
         </div>
         <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
           <Typography
@@ -123,49 +189,61 @@ export const AdminTicketDetailsForm = ({
             ) : null}
           </Typography>
         </div>
-        <div class="mb-2 grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
-          <Typography
-            variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
-          >
-            Description:
-          </Typography>
-          <Typography
-            variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
-          >
-            {data?.subtype_description || "N/A"}
-          </Typography>
-        </div>
+        <form
+          className="w-full flex flex-col gap-3"
+          onSubmit={handleSubmit(onSubmit)}
+        >
+          <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
+            <Typography
+              variant="leading"
+              className="text-blue-gray-100 drop-shadow-md"
+            >
+              Status:
+            </Typography>
 
-        <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
-          <Typography
-            variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
-          >
-            Assigned to:
-          </Typography>
+            <Typography
+              variant="leading"
+              className="text-blue-gray-100 drop-shadow-md"
+            >
+              {data?.status}
+            </Typography>
+          </div>
 
-          {staff_data ? (
-            <div className="min-w-fit w-full  [&_label]:!text-blue-gray-100 [&_label::before]:!rounded-none [&_label::after]:!rounded-none [&_span]:!text-blue-gray-100  [&_ul_li]:!text-black [&_ul_li]:rounded-none [&_ul]:backdrop-blur-lg [&_ul]:rounded-none [&_ul]:backdrop-filter [&_ul]:bg-opacity-85">
-              <Select
-                color="blue-gray"
-                size="md"
-                label="Select Staff"
-                required
-                className="!rounded-none "
-                // onChange={handleRequestTypeChange}
-              >
-                {staff_data?.map((item, index) => (
-                  <Option key={index} value={item.id}>
-                    {item?.first_name} {item?.last_name}
-                  </Option>
-                ))}
-              </Select>
-            </div>
-          ) : null}
-        </div>
+          <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center  bg-transparent">
+            <Typography
+              variant="leading"
+              className="text-blue-gray-100 drop-shadow-md"
+            >
+              Assigned to:
+            </Typography>
 
+            {staff_data ? (
+              <div className="min-w-fit w-full  [&_label]:!text-blue-gray-100 [&_label::before]:!rounded-none [&_label::after]:!rounded-none [&_span]:!text-blue-gray-100  [&_ul_li]:!text-black [&_ul_li]:rounded-none [&_ul]:backdrop-blur-lg [&_ul]:rounded-none [&_ul]:backdrop-filter [&_ul]:bg-opacity-85">
+                <Select
+                  value={data?.assigned_to}
+                  color="blue-gray"
+                  size="md"
+                  label="Select Staff"
+                  required
+                  className="!rounded-none "
+                  onChange={handleChangeStaff}
+                >
+                  {staff_data?.map((item, index) => (
+                    <Option key={index} value={item.id}>
+                      {item?.first_name} {item?.last_name}
+                    </Option>
+                  ))}
+                </Select>
+              </div>
+            ) : null}
+          </div>
+
+          <SubmitButton
+            buttonText={"Update"}
+            submitStatus={submitStatus}
+            className={"bg-green-500"}
+          />
+        </form>
         <div>
           <Typography
             variant="leading"
@@ -197,7 +275,7 @@ export const AdminTicketDetailsForm = ({
                       </TimelineIcon>
                       <div className="flex flex-col">
                         <Typography
-                          variant="medium"
+                          variant="small"
                           className="font-semibold"
                           color="blue-gray"
                         >

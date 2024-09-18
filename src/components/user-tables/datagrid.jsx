@@ -20,6 +20,26 @@ const columns = [
     minWidth: 120,
   },
   {
+    field: "user",
+    headerName: "Requester",
+    flex: 1,
+    minWidth: 120,
+    valueGetter: (params) => {
+      return `${params.first_name || "N/A"} ${params.last_name || "N/A"}`;
+    },
+  },
+  {
+    field: "user_division",
+    headerName: "Division",
+    flex: 1,
+    minWidth: 120,
+    valueGetter: (params, row) => {
+      console.log(row?.user);
+      return row?.user.division;
+    },
+  },
+
+  {
     field: "assigned_to",
     headerName: "Assigned To",
     flex: 1,
@@ -31,8 +51,9 @@ const columns = [
     headerName: "Date Requested",
     flex: 1,
     minWidth: 120, // Adjusted minimum width for better visibility
-    valueGetter: (params) =>
-      moment(params.row?.date_created).format("D MMM YYYY, h:mm A"),
+    valueGetter: (params) => {
+      return moment(params).format("D MMM YYYY, h:mm A");
+    },
   },
 ];
 
