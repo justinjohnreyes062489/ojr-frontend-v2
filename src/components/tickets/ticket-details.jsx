@@ -72,7 +72,7 @@ export const TicketDetailsForm = ({ id, data, admin = false }) => {
           </Typography>
         </div>
 
-        <div class="mb-2 grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+        <div class="mb-2 grid grid-cols-[15rem__1fr]  gap-4  bg-transparent text-wrap break-all">
           <Typography
             variant="leading"
             className="text-blue-gray-100 drop-shadow-md"

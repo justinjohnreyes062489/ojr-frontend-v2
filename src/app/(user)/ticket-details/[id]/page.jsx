@@ -28,20 +28,20 @@ const TicketDetails = ({ params }) => {
   const { id } = params;
   console.log(id);
 
-  const getStaffTicketDetails = async () => {
-    const response = await StaffService.getStaffTicketDetails(id);
+  const getTicketDetails = async () => {
+    const response = await UserService.ticketDetails(id);
     return response.data;
   };
 
   const { data, isLoading, error, mutate, isValidating } = useSWR(
-    "staffTicketDetails",
-    getStaffTicketDetails
+    "ticketDetails",
+    getTicketDetails
   );
 
   return (
     <>
       <main className="flex min-h-screen flex-row  justify-center items-start ">
-        <StaffTicketDetailsForm data={data} id={id} />
+        <TicketDetailsForm data={data} id={id} />
       </main>
     </>
   );
