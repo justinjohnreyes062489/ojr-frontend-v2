@@ -7,6 +7,7 @@ const SubmitButton = ({
   submitStatus,
   buttonText,
   className,
+  successText,
   type = "submit",
 }) => {
   return (
@@ -19,7 +20,7 @@ const SubmitButton = ({
         {submitStatus === SubmitStatus.LOADING ? (
           <Spinner className="h-4 w-4" />
         ) : submitStatus === SubmitStatus.SUCCESS ? (
-          "SUCCESS"
+          successText
         ) : (
           buttonText
         )}

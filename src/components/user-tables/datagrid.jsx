@@ -6,68 +6,80 @@ import UserService from "@/services/user.services";
 import moment from "moment";
 import { useRouter } from "next/navigation";
 
-const columns = [
-  {
-    field: "request_type",
-    headerName: "Request Type",
-    flex: 1, // Allows the column to grow and shrink
-    minWidth: 250, // Minimum width for the column
-  },
-  {
-    field: "status",
-    headerName: "Status",
-    flex: 1,
-    minWidth: 120,
-  },
-  {
-    field: "user",
-    headerName: "Requester",
-    flex: 1,
-    minWidth: 120,
-    valueGetter: (params) => {
-      return `${params.first_name || "N/A"} ${params.last_name || "N/A"}`;
-    },
-  },
-  {
-    field: "user_division",
-    headerName: "Division",
-    flex: 1,
-    minWidth: 120,
-    valueGetter: (params, row) => {
-      console.log(row?.user);
-      return row?.user.division;
-    },
-  },
-
-  {
-    field: "assigned_to",
-    headerName: "Assigned To",
-    flex: 1,
-    minWidth: 90,
-    valueGetter: (value, row) => `${row.assigned_to || "N/A"}`,
-  },
-  {
-    field: "date_created",
-    headerName: "Date Requested",
-    flex: 1,
-    minWidth: 120, // Adjusted minimum width for better visibility
-    valueGetter: (params) => {
-      return moment(params).format("D MMM YYYY, h:mm A");
-    },
-  },
-];
-
 const paginationModel = { page: 0, pageSize: 10 };
 
-export default function DataTable({ data, isLoading, admin = false }) {
+export default function DataTable({
+  data,
+  isLoading,
+  admin = false,
+  staff = false,
+}) {
   const router = useRouter();
+
+  const columns = [
+    {
+      field: "request_type",
+      headerName: "Request Type",
+      flex: 1, // Allows the column to grow and shrink
+      minWidth: 250, // Minimum width for the column
+    },
+    {
+      field: "status",
+      headerName: "Status",
+      flex: 1,
+      minWidth: 120,
+    },
+    ...(admin || staff
+      ? [
+          {
+            field: "user",
+            headerName: "Requester",
+            flex: 1,
+            minWidth: 120,
+            valueGetter: (params) => {
+              return `${params?.first_name || "N/A"} ${
+                params?.last_name || "N/A"
+              }`;
+            },
+          },
+          {
+            field: "user_division",
+            headerName: "Division",
+            flex: 1,
+            minWidth: 120,
+            valueGetter: (params, row) => {
+              console.log(row?.user);
+              return row?.user?.division;
+            },
+          },
+        ]
+      : []),
+    {
+      field: "assigned_to",
+      headerName: "Assigned To",
+      flex: 1,
+      minWidth: 90,
+      valueGetter: (value, row) => `${row.assigned_to || "N/A"}`,
+    },
+    {
+      field: "date_created",
+      headerName: "Date Requested",
+      flex: 1,
+      minWidth: 120, // Adjusted minimum width for better visibility
+      valueGetter: (params) => {
+        return moment(params).format("D MMM YYYY, h:mm A");
+      },
+    },
+  ];
 
   const handleCellClick = (params) => {
     const { row } = params;
     console.log(row.id, "rowid");
 
     if (admin) {
-      router.push(`/admin/tickets/${row.id}`);
+      router.push(`/admin/ticket-details/${row.id}`);
+    } else if (staff) {
+      router.push(`/staff-ticket-details/${row.id}`);
     } else {
       router.push(`/ticket-details/${row.id}`);
     }

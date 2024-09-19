@@ -22,7 +22,8 @@ import { Roles } from "@/enums/roles";
 
 const Login = () => {
   const [submitStatus, setSubmitStatus] = useState(false);
-  const { token, decodedToken, setToken, removeToken } = useAuthStore();
+  const { token, decodedToken, getDecodedToken, setToken, removeToken } =
+    useAuthStore();
   const router = useRouter();
   const {
     register,
@@ -41,7 +42,6 @@ const Login = () => {
   };
 
   const onSubmit = async (params) => {
-    console.log(params);
     const id = toast.loading("Loading!", toastSettings);
     setSubmitStatus(true);
     try {
@@ -52,12 +52,12 @@ const Login = () => {
         isLoading: false,
         ...toastSettings,
         onClose: () => {
-          console.log("Toast closed!");
-          console.log(decodedToken?.role);
-          if (decodedToken?.role === Roles.USER) {
+          if (getDecodedToken().role === Roles.USER) {
             router.push("/user-dashboard");
-          } else if (decodedToken?.role === Roles.ADMIN) {
+          } else if (getDecodedToken().role === Roles.ADMIN) {
             router.push("/admin/tickets");
+          } else if (getDecodedToken().role === Roles.STAFF) {
+            router.push("/staff-dashboard");
           } else {
             router.push("/login");
           }

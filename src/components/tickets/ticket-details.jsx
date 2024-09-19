@@ -3,6 +3,7 @@ import {
   Breadcrumbs,
   Card,
   Timeline,
+  TimelineConnector,
   TimelineHeader,
   TimelineIcon,
   TimelineItem,
@@ -39,51 +40,103 @@ export const TicketDetailsForm = ({ id, data, admin = false }) => {
         >
           Ticket #{id}
         </Typography>
-        <Typography
-          variant="leading"
-          className="text-blue-gray-100 drop-shadow-md"
-        >
-          Request Type: {data?.request_type}
-        </Typography>
-        <Typography
-          variant="leading"
-          className="text-blue-gray-100 drop-shadow-md"
-        >
-          Request SubType: {data?.request_subtype}
-        </Typography>
-        <Typography
-          variant="leading"
-          className="text-blue-gray-100 drop-shadow-md"
-        >
-          Status: {data?.status}
-        </Typography>
-        <Typography
-          variant="leading"
-          className="text-blue-gray-100 drop-shadow-md"
-        >
-          <span className="">Assigned to:</span> {data?.assigned_to || "N/A"}
-        </Typography>
-        <Typography
-          variant="leading"
-          className="text-blue-gray-100 drop-shadow-md"
-        >
-          Postfile:{" "}
-          {data ? (
-            data.postfile ? (
-              <Link href={data?.postfile} target="__blank">
-                Click Here To View
-              </Link>
-            ) : (
-              "N/A"
-            )
-          ) : null}
-        </Typography>
-        <Typography
-          variant="leading"
-          className="text-blue-gray-100 drop-shadow-md"
-        >
-          Description: {data?.subtype_description || "N/A"}
-        </Typography>
+
+        <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 max-w-28 drop-shadow-md"
+          >
+            Request Type:
+          </Typography>
+
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            {data?.request_type}
+          </Typography>
+        </div>
+        <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            Request SubType:
+          </Typography>
+
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            {data?.request_subtype}
+          </Typography>
+        </div>
+
+        <div class="mb-2 grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            Description:
+          </Typography>
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            {data?.subtype_description || "N/A"}
+          </Typography>
+        </div>
+        <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            Postfile:{" "}
+          </Typography>
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            {data ? (
+              data.postfile ? (
+                <Link href={data?.postfile} target="__blank">
+                  Click Here To View
+                </Link>
+              ) : (
+                "N/A"
+              )
+            ) : null}
+          </Typography>
+        </div>
+        <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            Status:
+          </Typography>
+
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            {data?.status}
+          </Typography>
+        </div>
+        <div class="mb-2 grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            Remarks:
+          </Typography>
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md break-all text-wrap"
+          >
+            {data?.remarks || "N/A"}
+          </Typography>
+        </div>
         <div>
           <Typography
             variant="leading"

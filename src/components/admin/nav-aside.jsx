@@ -1,6 +1,20 @@
+"use client";
+import AuthService from "@/services/auth";
+import useAuthStore from "@/store/authStore";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import React from "react";
 
 function NavAside() {
+  const { removeToken } = useAuthStore();
+  const router = useRouter();
+  const handleLogout = () => {
+    AuthService.logout();
+    router.push("/login");
+    setTimeout(() => {
+      removeToken();
+    }, 200);
+  };
   return (
     <aside
       id="default-sidebar"
@@ -15,8 +29,8 @@ function NavAside() {
         </a>
         <ul class="space-y-2 font-medium">
           <li>
-            <a
-              href="#"
+            <Link
+              href={"/admin/tickets"}
               class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
             >
               <svg
@@ -34,7 +48,7 @@ function NavAside() {
               {/* <span class="inline-flex items-center justify-center px-2 ms-3 text-sm font-medium text-gray-800 bg-gray-100 rounded-full dark:bg-gray-700 dark:text-gray-300">
                 Pro
               </span> */}
-            </a>
+            </Link>
           </li>
 
           <li>
@@ -77,6 +91,7 @@ function NavAside() {
           <li>
             <a
               href="#"
+              onClick={handleLogout}
               class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
             >
               <svg

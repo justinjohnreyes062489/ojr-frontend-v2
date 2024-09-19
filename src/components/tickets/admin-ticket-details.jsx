@@ -21,6 +21,7 @@ import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import SubmitButton from "../widgets/buttons";
+import { useRouter } from "next/navigation";
 
 export const AdminTicketDetailsForm = ({
   id,
@@ -28,6 +29,7 @@ export const AdminTicketDetailsForm = ({
   admin = false,
   staff_data,
 }) => {
+  const router = useRouter();
   const { register, handleSubmit, setValue, reset } = useForm();
   const [showAlert, setShowAlert] = useState(null);
   const [submitStatus, setSubmitStatus] = useState(null);
@@ -55,7 +57,8 @@ export const AdminTicketDetailsForm = ({
       setTimeout(() => {
         setSubmitStatus(null);
         setShowAlert(null);
-      }, 500);
+        router.push("/admin/tickets");
+      }, 1200);
 
       return response.data;
     } catch (error) {
@@ -162,7 +165,7 @@ export const AdminTicketDetailsForm = ({
           </Typography>
           <Typography
             variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
+            className="text-blue-gray-100 drop-shadow-md  break-all text-wrap"
           >
             {data?.subtype_description || "N/A"}
           </Typography>
@@ -209,6 +212,22 @@ export const AdminTicketDetailsForm = ({
             </Typography>
           </div>
 
+          <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
+            <Typography
+              variant="leading"
+              className="text-blue-gray-100 drop-shadow-md"
+            >
+              Remarks:
+            </Typography>
+
+            <Typography
+              variant="leading"
+              className="text-blue-gray-100 drop-shadow-md break-all text-wrap"
+            >
+              {data?.remarks || "No Remarks Yet"}
+            </Typography>
+          </div>
+
           <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center  bg-transparent">
             <Typography
               variant="leading"
@@ -242,6 +261,7 @@ export const AdminTicketDetailsForm = ({
             buttonText={"Update"}
             submitStatus={submitStatus}
             className={"bg-green-500"}
+            successText={"Staff assignment successful!"}
           />
         </form>
         <div>

@@ -30,19 +30,19 @@ import AdminService from "@/services/admin.services";
 const TABS = [
   {
     label: "All",
-    value: "all",
+    value: "ALL",
   },
   {
     label: "Pending",
-    value: "pending",
+    value: "PENDING",
   },
   {
     label: "Ongoing",
-    value: "ongoing",
+    value: "ONGOING",
   },
   {
-    label: "Done",
-    value: "done",
+    label: "Completed",
+    value: "COMPLETED",
   },
 ];
 
@@ -58,7 +58,7 @@ const TABLE_HEAD = [
 const TABLE_ROWS = [];
 
 const AdminTickets = () => {
-  const [activeTab, setActiveTab] = useState("all");
+  const [activeTab, setActiveTab] = useState("ALL");
 
   const adminGetTickets = async () => {
     const response = await AdminService.adminGetTickets();
@@ -75,7 +75,7 @@ const AdminTickets = () => {
   return (
     <>
       <main className="flex min-h-screen flex-row gap-5 justify-center items-start ">
-        <Card className=" h-full w-full min-w-[50dvw] max-w-[70dvw] bg-transparent shadow-none rounded-none">
+        <Card className=" h-full w-full min-w-[50dvw] max-w-[70dvw]  bg-blue-gray-500/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10  shadow-none p-3">
           <CardHeader
             floated={false}
             shadow={false}
@@ -90,7 +90,7 @@ const AdminTickets = () => {
                   Dashboard
                 </Typography>
               </div>
-              <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+              {/* <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
                 <Button
                   className="flex items-center gap-3"
                   size="sm"
@@ -98,7 +98,7 @@ const AdminTickets = () => {
                 >
                   <TicketIcon strokeWidth={2} className="h-4 w-4" /> Add Ticket
                 </Button>
-              </div>
+              </div> */}
             </div>
             <div className="flex flex-col items-center justify-between gap-5 md:flex-row">
               <Tabs
