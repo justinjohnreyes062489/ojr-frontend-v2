@@ -5,6 +5,7 @@ import useSWR from "swr";
 import UserService from "@/services/user.services";
 import moment from "moment";
 import { useRouter } from "next/navigation";
+import { Rating } from "@material-tailwind/react";
 
 const paginationModel = { page: 0, pageSize: 10 };
 
@@ -18,6 +19,12 @@ export default function DataTable({
 
   const columns = [
     {
+      field: "id",
+      headerName: "Ticket No.",
+      // Allows the column to grow and shrink
+      minWidth: 20, // Minimum width for the column
+    },
+    {
       field: "request_type",
       headerName: "Request Type",
       flex: 1, // Allows the column to grow and shrink
@@ -27,8 +34,23 @@ export default function DataTable({
       field: "status",
       headerName: "Status",
       flex: 1,
-      minWidth: 120,
+      renderCell: (params) => {
+        // You can access the row data using params.row
+        return (
+          <div className="flex gap-1 items-center ">
+            {params.row?.status}
+            {params?.row?.status === "COMPLETED" ? (
+              <Rating
+                value={params.row?.rate}
+                className="[&_svg]:h-4 [&_svg]:w-5 "
+                readonly
+              />
+            ) : null}{" "}
+          </div>
+        );
+      },
     },
+
     ...(admin || staff
       ? [
           {

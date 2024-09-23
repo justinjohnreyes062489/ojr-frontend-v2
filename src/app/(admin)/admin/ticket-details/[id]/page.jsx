@@ -7,10 +7,6 @@ import UserService from "@/services/user.services";
 import { ArrowLongRightIcon } from "@heroicons/react/24/solid";
 import Link from "next/link";
 import AdminService from "@/services/admin.services";
-import {
-  TicketDetails,
-  TicketDetailsForm,
-} from "@/components/tickets/ticket-details";
 import { AdminTicketDetailsForm } from "@/components/tickets/admin-ticket-details";
 import { Roles } from "@/enums/roles";
 

@@ -31,15 +31,15 @@ const TABS = [
   },
   {
     label: "Pending",
-    value: "pending",
+    value: "PENDING",
   },
   {
     label: "Ongoing",
-    value: "ongoing",
+    value: "ONGOING",
   },
   {
-    label: "Done",
-    value: "done",
+    label: "Completed",
+    value: "COMPLETED",
   },
 ];
 

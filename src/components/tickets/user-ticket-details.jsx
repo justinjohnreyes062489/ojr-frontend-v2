@@ -2,6 +2,7 @@ import { ArrowLongRightIcon } from "@heroicons/react/24/solid";
 import {
   Breadcrumbs,
   Card,
+  Rating,
   Timeline,
   TimelineConnector,
   TimelineHeader,
@@ -11,9 +12,13 @@ import {
 } from "@material-tailwind/react";
 
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
+import TicketHistory from "./ticket-history";
+import { StatusType } from "@/enums/roles";
 
 export const TicketDetailsForm = ({ id, data, admin = false }) => {
+  const [rated, setRated] = useState(null);
+  console.log(rated);
   return (
     <div className="mt-[5rem]">
       <Breadcrumbs
@@ -93,20 +98,26 @@ export const TicketDetailsForm = ({ id, data, admin = false }) => {
           >
             Postfile:{" "}
           </Typography>
-          <Typography
-            variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
-          >
-            {data ? (
-              data.postfile ? (
-                <Link href={data?.postfile} target="__blank">
-                  Click Here To View
-                </Link>
-              ) : (
-                "N/A"
-              )
-            ) : null}
-          </Typography>
+
+          <div>
+            {data?.post_files && data?.post_files.length > 0
+              ? data?.post_files.map((file, index) => (
+                  <Typography
+                    variant="leading"
+                    className="text-blue-gray-100 drop-shadow-md"
+                  >
+                    <Link
+                      key={index}
+                      href={file?.post_file}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Attachment File # {index + 1}
+                    </Link>
+                  </Typography>
+                ))
+              : "N/A"}
+          </div>
         </div>
         <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
           <Typography
@@ -123,7 +134,22 @@ export const TicketDetailsForm = ({ id, data, admin = false }) => {
             {data?.status}
           </Typography>
         </div>
-        <div class="mb-2 grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+        <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center  bg-transparent">
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            Difficulty:
+          </Typography>
+
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            {data?.difficulty || "N/A"}
+          </Typography>
+        </div>
+        <div class=" grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
           <Typography
             variant="leading"
             className="text-blue-gray-100 drop-shadow-md"
@@ -137,6 +163,21 @@ export const TicketDetailsForm = ({ id, data, admin = false }) => {
             {data?.remarks || "N/A"}
           </Typography>
         </div>
+        {data?.status === StatusType.COMPLETED ? (
+          <div class="mb-2 grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+            <Typography
+              variant="leading"
+              className="text-blue-gray-100 drop-shadow-md"
+            >
+              Rate:
+            </Typography>
+            <Rating
+              value={rated}
+              onChange={(e) => setRated(e?.target?.value)}
+            />
+          </div>
+        ) : null}
+
         <div>
           <Typography
             variant="leading"
@@ -144,50 +185,9 @@ export const TicketDetailsForm = ({ id, data, admin = false }) => {
           >
             Ticket History:
           </Typography>
-          <div className="w-full">
-            <Timeline className="rounded-none">
-              {data?.ticket_logs_data?.map((log, index) => {
-                const isLastItem = index === data?.ticket_logs_data.length - 1; // Check if it's the last item
 
-                return (
-                  <TimelineItem
-                    className={`${!isLastItem ? "h-24" : "h-20"} rounded-none`}
-                    key={index}
-                  >
-                    {!isLastItem ? (
-                      <TimelineConnector className="!w-[78px]" />
-                    ) : null}
-                    <TimelineHeader className="rounded-none relative  border border-blue-gray-50 bg-white py-3 pl-4 pr-8 shadow-lg shadow-blue-gray-900/5">
-                      <TimelineIcon
-                        className="p-0 bg-transparent"
-                        variant="ghost"
-                      >
-                        <Typography variant="small" className="font-semibold">
-                          {index + 1}
-                        </Typography>
-                      </TimelineIcon>
-                      <div className="flex flex-col">
-                        <Typography
-                          variant="medium"
-                          className="font-semibold"
-                          color="blue-gray"
-                        >
-                          {log.description}
-                        </Typography>
-                        <Typography
-                          variant="small"
-                          color="gray"
-                          className="font-normal"
-                        >
-                          {log.date_created}
-                        </Typography>
-                      </div>
-                    </TimelineHeader>
-                  </TimelineItem>
-                );
-              })}
-            </Timeline>
-          </div>
+          {/* TICKET HISTORY COMPONENT */}
+          <TicketHistory data={data} />
         </div>
       </Card>
     </div>

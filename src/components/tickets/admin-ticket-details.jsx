@@ -22,6 +22,7 @@ import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import SubmitButton from "../widgets/buttons";
 import { useRouter } from "next/navigation";
+import TicketHistory from "./ticket-history";
 
 export const AdminTicketDetailsForm = ({
   id,
@@ -39,11 +40,17 @@ export const AdminTicketDetailsForm = ({
     setValue("assigned_to", e);
   };
 
+  const handleChangeDifficulty = (e) => {
+    console.log(e);
+    setValue("difficulty", e);
+  };
+
   const onSubmit = async (formData) => {
     setSubmitStatus("LOADING");
     console.log(formData);
     const hasRequiredProps =
       formData.hasOwnProperty("assigned_to") &&
+      formData.hasOwnProperty("difficulty") &&
       formData.assigned_to !== null &&
       formData.assigned_to !== undefined;
     if (!hasRequiredProps) {
@@ -66,15 +73,16 @@ export const AdminTicketDetailsForm = ({
       if (error?.response?.status === 406) {
         setShowAlert("Already assigned to the user!");
       } else {
-        setShowAlert("Unexpected Error");
+        setShowAlert("Unexpected Error ! Please contact web administrator.");
       }
       console.log(error?.response?.status);
     }
   };
 
   useEffect(() => {
-    if (data?.assigned_to) {
+    if (data?.assigned_to && data?.difficulty) {
       setValue("assigned_to", data?.assigned_to);
+      setValue("difficulty", data?.difficulty);
     }
 
     // Cleanup function to reset the field on unmount
@@ -192,78 +200,105 @@ export const AdminTicketDetailsForm = ({
             ) : null}
           </Typography>
         </div>
-        <form
-          className="w-full flex flex-col gap-3"
-          onSubmit={handleSubmit(onSubmit)}
-        >
-          <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
-            <Typography
-              variant="leading"
-              className="text-blue-gray-100 drop-shadow-md"
-            >
-              Status:
-            </Typography>
+        {data?.status === "PENDING" || data?.status === "ONGOING" ? (
+          <form
+            className="w-full flex flex-col gap-3"
+            onSubmit={handleSubmit(onSubmit)}
+          >
+            <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
+              <Typography
+                variant="leading"
+                className="text-blue-gray-100 drop-shadow-md"
+              >
+                Status:
+              </Typography>
 
-            <Typography
-              variant="leading"
-              className="text-blue-gray-100 drop-shadow-md"
-            >
-              {data?.status}
-            </Typography>
-          </div>
+              <Typography
+                variant="leading"
+                className="text-blue-gray-100 drop-shadow-md"
+              >
+                {data?.status}
+              </Typography>
+            </div>
 
-          <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
-            <Typography
-              variant="leading"
-              className="text-blue-gray-100 drop-shadow-md"
-            >
-              Remarks:
-            </Typography>
+            <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
+              <Typography
+                variant="leading"
+                className="text-blue-gray-100 drop-shadow-md"
+              >
+                Remarks:
+              </Typography>
 
-            <Typography
-              variant="leading"
-              className="text-blue-gray-100 drop-shadow-md break-all text-wrap"
-            >
-              {data?.remarks || "No Remarks Yet"}
-            </Typography>
-          </div>
+              <Typography
+                variant="leading"
+                className="text-blue-gray-100 drop-shadow-md break-all text-wrap"
+              >
+                {data?.remarks || "No Remarks Yet"}
+              </Typography>
+            </div>
 
-          <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center  bg-transparent">
-            <Typography
-              variant="leading"
-              className="text-blue-gray-100 drop-shadow-md"
-            >
-              Assigned to:
-            </Typography>
+            <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center  bg-transparent">
+              <Typography
+                variant="leading"
+                className="text-blue-gray-100 drop-shadow-md"
+              >
+                Difficulty:
+              </Typography>
 
-            {staff_data ? (
               <div className="min-w-fit w-full  [&_label]:!text-blue-gray-100 [&_label::before]:!rounded-none [&_label::after]:!rounded-none [&_span]:!text-blue-gray-100  [&_ul_li]:!text-black [&_ul_li]:rounded-none [&_ul]:backdrop-blur-lg [&_ul]:rounded-none [&_ul]:backdrop-filter [&_ul]:bg-opacity-85">
                 <Select
-                  value={data?.assigned_to}
+                  value={data?.difficulty}
                   color="blue-gray"
                   size="md"
-                  label="Select Staff"
+                  label="Select Difficulty"
                   required
                   className="!rounded-none "
-                  onChange={handleChangeStaff}
+                  onChange={handleChangeDifficulty}
                 >
-                  {staff_data?.map((item, index) => (
-                    <Option key={index} value={item.id}>
-                      {item?.first_name} {item?.last_name}
-                    </Option>
-                  ))}
+                  <Option value={"SIMPLE"}>SIMPLE</Option>
+                  <Option value={"COMPLEX"}>COMPLEX</Option>
                 </Select>
               </div>
-            ) : null}
-          </div>
+            </div>
 
-          <SubmitButton
-            buttonText={"Update"}
-            submitStatus={submitStatus}
-            className={"bg-green-500"}
-            successText={"Staff assignment successful!"}
-          />
-        </form>
+            <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center  bg-transparent">
+              <Typography
+                variant="leading"
+                className="text-blue-gray-100 drop-shadow-md"
+              >
+                Assigned to:
+              </Typography>
+
+              {staff_data ? (
+                <div className="min-w-fit w-full  [&_label]:!text-blue-gray-100 [&_label::before]:!rounded-none [&_label::after]:!rounded-none [&_span]:!text-blue-gray-100  [&_ul_li]:!text-black [&_ul_li]:rounded-none [&_ul]:backdrop-blur-lg [&_ul]:rounded-none [&_ul]:backdrop-filter [&_ul]:bg-opacity-85">
+                  <Select
+                    value={data?.assigned_to}
+                    color="blue-gray"
+                    size="md"
+                    label="Select Staff"
+                    required
+                    className="!rounded-none "
+                    onChange={handleChangeStaff}
+                  >
+                    {staff_data?.map((item, index) => (
+                      <Option key={index} value={item.id}>
+                        {item?.first_name} {item?.last_name}
+                      </Option>
+                    ))}
+                  </Select>
+                </div>
+              ) : null}
+            </div>
+
+            <SubmitButton
+              buttonText={"Update"}
+              submitStatus={submitStatus}
+              className={"bg-green-500"}
+              successText={"Staff assignment successful!"}
+            />
+          </form>
+        ) : null}
+
         <div>
           <Typography
             variant="leading"
@@ -271,50 +306,8 @@ export const AdminTicketDetailsForm = ({
           >
             Ticket History:
           </Typography>
-          <div className="w-full">
-            <Timeline className="rounded-none">
-              {data?.ticket_logs_data?.map((log, index) => {
-                const isLastItem = index === data?.ticket_logs_data.length - 1; // Check if it's the last item
-
-                return (
-                  <TimelineItem
-                    className={`${!isLastItem ? "h-24" : "h-20"} rounded-none`}
-                    key={index}
-                  >
-                    {!isLastItem ? (
-                      <TimelineConnector className="!w-[78px]" />
-                    ) : null}
-                    <TimelineHeader className="rounded-none relative  border border-blue-gray-50 bg-white py-3 pl-4 pr-8 shadow-lg shadow-blue-gray-900/5">
-                      <TimelineIcon
-                        className="p-0 bg-transparent"
-                        variant="ghost"
-                      >
-                        <Typography variant="small" className="font-semibold">
-                          {index + 1}
-                        </Typography>
-                      </TimelineIcon>
-                      <div className="flex flex-col">
-                        <Typography
-                          variant="small"
-                          className="font-semibold"
-                          color="blue-gray"
-                        >
-                          {log.description}
-                        </Typography>
-                        <Typography
-                          variant="small"
-                          color="gray"
-                          className="font-normal"
-                        >
-                          {log.date_created}
-                        </Typography>
-                      </div>
-                    </TimelineHeader>
-                  </TimelineItem>
-                );
-              })}
-            </Timeline>
-          </div>
+          {/* TICKET HISTORY COMPONENT */}
+          <TicketHistory data={data} />
         </div>
       </Card>
     </div>

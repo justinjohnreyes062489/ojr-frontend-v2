@@ -23,6 +23,7 @@ import { useForm } from "react-hook-form";
 import SubmitButton from "../widgets/buttons";
 import { useRouter } from "next/navigation";
 import StaffService from "@/services/staff.service";
+import TicketHistory from "./ticket-history";
 
 export const StaffTicketDetailsForm = ({ id, data, admin = false }) => {
   const router = useRouter();
@@ -81,7 +82,7 @@ export const StaffTicketDetailsForm = ({ id, data, admin = false }) => {
         </Link>
         <p className="opacity-60 text-white  cursor-default"> Ticket #{id}</p>
       </Breadcrumbs>
-      <Card className="p-5 min-w-[35dvw] max-w-[50dvw] flex flex-col gap-2 bg-blue-gray-500/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md ">
+      <Card className="p-5 min-w-[35dvw] max-w-[50dvw] flex flex-col gap-2 bg-blue-500/20 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md ">
         <Typography
           variant="h2"
           className="text-blue-gray-100 drop-shadow-md mb-2"
@@ -171,6 +172,21 @@ export const StaffTicketDetailsForm = ({ id, data, admin = false }) => {
             ) : null}
           </Typography>
         </div>
+        <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center  bg-transparent">
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            Difficulty:
+          </Typography>
+
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            {data?.difficulty || "N/A"}
+          </Typography>
+        </div>
         <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
           <Typography
             variant="leading"
@@ -186,36 +202,38 @@ export const StaffTicketDetailsForm = ({ id, data, admin = false }) => {
             {data?.status}
           </Typography>
         </div>
-        <form
-          className="w-full flex flex-col gap-3"
-          onSubmit={handleSubmit(onSubmit)}
-        >
-          <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
-            <Typography
-              variant="leading"
-              className="text-blue-gray-100 drop-shadow-md"
-            >
-              Remarks:
-            </Typography>
 
-            {/* REMARKS */}
+        {data?.status === "ONGOING" && (
+          <form
+            className="w-full flex flex-col gap-3"
+            onSubmit={handleSubmit(onSubmit)}
+          >
+            <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
+              <Typography
+                variant="leading"
+                className="text-blue-gray-100 drop-shadow-md"
+              >
+                Remarks:
+              </Typography>
 
-            <div class="w-full">
-              <div class="relative w-full min-w-[200px]">
-                <textarea
-                  class="peer h-full min-h-[100px] w-full resize-none rounded-none border border-blue-gray-200 border-t-transparent bg-transparent px-3 py-2.5 font-sans text-sm font-normal text-blue-gray-200 outline outline-0 transition-all placeholder-shown:border placeholder-shown:border-blue-gray-200 placeholder-shown:border-t-blue-gray-200 focus:border-2 focus:border-blue-gray-200 focus:border-t-transparent focus:outline-0 disabled:resize-none disabled:border-0 disabled:bg-blue-gray-50"
-                  placeholder=" "
-                  {...register("remarks")}
-                  required
-                ></textarea>
-                <label class="before:content[' '] after:content[' '] pointer-events-none absolute left-0 -top-1.5 flex h-full w-full select-none text-[11px] font-normal leading-tight text-blue-gray-200 transition-all before:pointer-events-none before:mt-[6.5px] before:mr-1 before:box-border before:block before:h-1.5 before:w-2.5 before:rounded-tl-none before:border-t before:border-l before:border-blue-gray-200 before:transition-all after:pointer-events-none after:mt-[6.5px] after:ml-1 after:box-border after:block after:h-1.5 after:w-2.5 after:flex-grow after:rounded-tr-none after:border-t after:border-r after:border-blue-gray-200 after:transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:leading-[3.75] peer-placeholder-shown:text-blue-gray-500 peer-placeholder-shown:before:border-transparent peer-placeholder-shown:after:border-transparent peer-focus:text-[11px] peer-focus:leading-tight peer-focus:text-blue-gray-100 peer-focus:before:border-t-2 peer-focus:before:border-l-2 peer-focus:before:border-blue-gray-200 peer-focus:after:border-t-2 peer-focus:after:border-r-2 peer-focus:after:border-blue-gray-200 peer-disabled:text-transparent peer-disabled:before:border-transparent peer-disabled:after:border-transparent peer-disabled:peer-placeholder-shown:text-blue-gray-200">
-                  Message
-                </label>
+              {/* REMARKS */}
+
+              <div class="w-full">
+                <div class="relative w-full min-w-[200px]">
+                  <textarea
+                    class="peer h-full min-h-[100px] w-full resize-none rounded-none border border-blue-gray-200 border-t-transparent bg-transparent px-3 py-2.5 font-sans text-sm font-normal text-blue-gray-200 outline outline-0 transition-all placeholder-shown:border placeholder-shown:border-blue-gray-200 placeholder-shown:border-t-blue-gray-200 focus:border-2 focus:border-blue-gray-200 focus:border-t-transparent focus:outline-0 disabled:resize-none disabled:border-0 disabled:bg-blue-gray-50"
+                    placeholder=" "
+                    {...register("remarks")}
+                    required
+                  ></textarea>
+                  <label class="before:content[' '] after:content[' '] pointer-events-none absolute left-0 -top-1.5 flex h-full w-full select-none text-[11px] font-normal leading-tight text-blue-gray-200 transition-all before:pointer-events-none before:mt-[6.5px] before:mr-1 before:box-border before:block before:h-1.5 before:w-2.5 before:rounded-tl-none before:border-t before:border-l before:border-blue-gray-200 before:transition-all after:pointer-events-none after:mt-[6.5px] after:ml-1 after:box-border after:block after:h-1.5 after:w-2.5 after:flex-grow after:rounded-tr-none after:border-t after:border-r after:border-blue-gray-200 after:transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:leading-[3.75] peer-placeholder-shown:text-blue-gray-500 peer-placeholder-shown:before:border-transparent peer-placeholder-shown:after:border-transparent peer-focus:text-[11px] peer-focus:leading-tight peer-focus:text-blue-gray-100 peer-focus:before:border-t-2 peer-focus:before:border-l-2 peer-focus:before:border-blue-gray-200 peer-focus:after:border-t-2 peer-focus:after:border-r-2 peer-focus:after:border-blue-gray-200 peer-disabled:text-transparent peer-disabled:before:border-transparent peer-disabled:after:border-transparent peer-disabled:peer-placeholder-shown:text-blue-gray-200">
+                    Remarks
+                  </label>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center  bg-transparent">
+            {/* <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center  bg-transparent">
             <Typography
               variant="leading"
               className="text-blue-gray-100 drop-shadow-md"
@@ -231,13 +249,15 @@ export const StaffTicketDetailsForm = ({ id, data, admin = false }) => {
             </Typography>
           </div> */}
 
-          <SubmitButton
-            buttonText={"Update"}
-            submitStatus={submitStatus}
-            className={"bg-green-500"}
-            successText={"Staff assignment successful!"}
-          />
-        </form>
+            <SubmitButton
+              buttonText={"Resolve"}
+              submitStatus={submitStatus}
+              className={"bg-green-500 text-sm"}
+              successText={"Ticket Resolved!"}
+            />
+          </form>
+        )}
+
         <div>
           <Typography
             variant="leading"
@@ -245,50 +265,7 @@ export const StaffTicketDetailsForm = ({ id, data, admin = false }) => {
           >
             Ticket History:
           </Typography>
-          <div className="w-full">
-            <Timeline className="rounded-none">
-              {data?.ticket_logs_data?.map((log, index) => {
-                const isLastItem = index === data?.ticket_logs_data.length - 1; // Check if it's the last item
-
-                return (
-                  <TimelineItem
-                    className={`${!isLastItem ? "h-24" : "h-20"} rounded-none`}
-                    key={index}
-                  >
-                    {!isLastItem ? (
-                      <TimelineConnector className="!w-[78px]" />
-                    ) : null}
-                    <TimelineHeader className="rounded-none relative  border border-blue-gray-50 bg-white py-3 pl-4 pr-8 shadow-lg shadow-blue-gray-900/5">
-                      <TimelineIcon
-                        className="p-0 bg-transparent"
-                        variant="ghost"
-                      >
-                        <Typography variant="small" className="font-semibold">
-                          {index + 1}
-                        </Typography>
-                      </TimelineIcon>
-                      <div className="flex flex-col">
-                        <Typography
-                          variant="small"
-                          className="font-semibold"
-                          color="blue-gray"
-                        >
-                          {log.description}
-                        </Typography>
-                        <Typography
-                          variant="small"
-                          color="gray"
-                          className="font-normal"
-                        >
-                          {log.date_created}
-                        </Typography>
-                      </div>
-                    </TimelineHeader>
-                  </TimelineItem>
-                );
-              })}
-            </Timeline>
-          </div>
+          <TicketHistory data={data} />
         </div>
       </Card>
     </div>

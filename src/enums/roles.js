@@ -9,4 +9,10 @@ const OptionType = Object.freeze({
   OTHER: "Other",
 });
 
-export { Roles, OptionType };
+const StatusType = Object.freeze({
+  COMPLETED: "COMPLETED",
+  PENDING: "PENDING",
+  ONGOING: "ONGOING",
+});
+
+export { Roles, OptionType, StatusType };

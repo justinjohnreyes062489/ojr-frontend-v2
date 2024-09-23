@@ -31,7 +31,7 @@ const AddTicket = () => {
   const router = useRouter();
   const [selectedType, setSelectedType] = useState(null);
   const [subtypes, setSubtypes] = useState([]);
-  const [showAlert, setShowAlert] = useState(false);
+  const [showAlert, setShowAlert] = useState(null);
   const [submitStatus, setSubmitStatus] = useState(null);
   const [otherField, setOtherField] = useState(false);
 
@@ -65,6 +65,7 @@ const AddTicket = () => {
 
   const handleRequestTypeChange = (e) => {
     console.log(e);
+    reset();
     setValue("request_type", e);
     if (e === OptionType.OTHER) {
       setOtherField(true);
@@ -73,13 +74,11 @@ const AddTicket = () => {
       setOtherField(false);
     }
     const selectedData = data.find((item) => item.name === e);
-    console.log(selectedData.request_subtype);
     setSelectedType(selectedData);
     setSubtypes(selectedData ? selectedData.request_subtype : []);
   };
 
   const handleRequestSubTypeChange = (e) => {
-    console.log(e);
     if (e === OptionType.OTHER) {
       setOtherField(true);
       setValue("other_input", null);
@@ -91,23 +90,19 @@ const AddTicket = () => {
 
   const onSubmit = async (data) => {
     // Extract the first file from the array
-    data.postfile = data.postfile[0];
-    console.log(data);
 
     // Check if the necessary properties are present
     const hasRequiredProps =
       data.hasOwnProperty("request_type") &&
       data.hasOwnProperty("request_subtype") &&
       data.hasOwnProperty("subtype_description");
-
     // Check for invalid input
     const isInvalidInput =
       (data.request_type === OptionType.OTHER && !data.other_input) ||
-      (data.request_subtype === OptionType.OTHER && !data.other_input);
-
+      (data.request_subtype === OptionType.OTHER && !data.other_input) ||
+      data?.uploaded_post_files.length > 3;
     if (isInvalidInput) {
-      setShowAlert(true);
-      console.log("eewww");
+      setShowAlert("Check required fields !");
       return;
     } else if (data.request_type === OptionType.OTHER) {
       data.request_subtype = "N/A";
@@ -115,20 +110,28 @@ const AddTicket = () => {
     } else if (data.request_subtype === OptionType.OTHER) {
       data.request_subtype = `Other - ${data.other_input}`;
     } else if (!hasRequiredProps) {
-      console.log("aww");
-      setShowAlert(true);
+      setShowAlert("Check Required Fields");
       return;
     }
-
     delete data.other_input;
+    const formData = new FormData();
+
+    formData.append("request_type", data.request_type);
+    formData.append("request_subtype", data.request_subtype);
+    formData.append("subtype_description", data.subtype_description);
+
+    // Append files
+    Array.from(data.uploaded_post_files).forEach((file) => {
+      formData.append("uploaded_post_files", file);
+    });
     // Set submit status and remove unnecessary input
     setSubmitStatus("loading");
-
     // Handle API request (currently commented out)
     try {
-      const response = await UserService.userAddTicket(data);
+      const response = await UserService.userAddTicket(formData);
       console.log(response);
       setSubmitStatus("success");
+      setShowAlert(null);
       toast("Ticket Submitted Successfully!", {
         type: "success",
         isLoading: false,
@@ -140,10 +143,13 @@ const AddTicket = () => {
       });
     } catch (error) {
       console.log(error);
+      if (error?.response?.data.uploaded_post_files) {
+        setShowAlert(error?.response?.data.uploaded_post_files[0]);
+        setSubmitStatus(null);
+      }
     }
   };
 
-  console.log(selectedType);
   return (
     <>
       <main className="flex relative min-h-screen flex-col justify-center items-center">
@@ -181,7 +187,7 @@ const AddTicket = () => {
            `}
                   onClose={() => setShowAlert(false)}
                 >
-                  Please fill out the neccesary fields!
+                  {showAlert}
                 </Alert>
               </div>
             </div>
@@ -194,7 +200,7 @@ const AddTicket = () => {
                   color="blue-gray"
                   variant="standard"
                   size="lg"
-                  label="Type of Request"
+                  label="Type of Request*"
                   required
                   onChange={handleRequestTypeChange}
                 >
@@ -209,7 +215,7 @@ const AddTicket = () => {
                   color="blue-gray"
                   variant="standard"
                   size="lg"
-                  label="Type of Request"
+                  label="Type of Request*"
                   value="N/A"
                   required
                 >
@@ -237,7 +243,11 @@ const AddTicket = () => {
                     color="blue-gray"
                     variant="standard"
                     size="lg"
-                    label="Kind of Request Type"
+                    label={
+                      selectedType
+                        ? `${selectedType?.name}*`
+                        : "Request Subtype"
+                    }
                     className=" "
                     value={selectedType?.name === "Other" && null}
                     onChange={handleRequestSubTypeChange}
@@ -266,7 +276,7 @@ const AddTicket = () => {
                 >
                   <Input
                     variant="standard"
-                    label="Input for Other"
+                    label="Input for Other*"
                     placeholder=""
                     color="white"
                     className=""
@@ -301,7 +311,8 @@ const AddTicket = () => {
                   aria-describedby="file_input_help"
                   id="file_input"
                   type="file"
-                  {...register("postfile")}
+                  {...register("uploaded_post_files")}
+                  multiple
                 />
                 <p
                   class="mt-1 text-sm text-gray-500 dark:text-gray-300"

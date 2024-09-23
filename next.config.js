@@ -11,6 +11,7 @@ const nextConfig = {
   },
   env: {
     BASE_URL: "http://localhost",
+    // BASE_URL: "http://172.16.203.7",
   },
   reactStrictMode: false,
   output: "standalone",

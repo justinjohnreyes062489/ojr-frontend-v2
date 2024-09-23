@@ -18,11 +18,7 @@ import {
 } from "@heroicons/react/24/solid";
 import useSWR from "swr";
 import UserService from "@/services/user.services";
-import { ArrowLongRightIcon } from "@heroicons/react/24/solid";
-import Link from "next/link";
-import { TicketDetailsForm } from "@/components/tickets/ticket-details";
-import StaffService from "@/services/staff.service";
-import { StaffTicketDetailsForm } from "@/components/tickets/staff-ticket-details";
+import { TicketDetailsForm } from "@/components/tickets/user-ticket-details";
 
 const TicketDetails = ({ params }) => {
   const { id } = params;
