@@ -157,20 +157,27 @@ export const StaffTicketDetailsForm = ({ id, data, admin = false }) => {
           >
             Postfile:{" "}
           </Typography>
-          <Typography
-            variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
-          >
-            {data ? (
-              data.postfile ? (
-                <Link href={data?.postfile} target="__blank">
-                  Click Here To View
-                </Link>
-              ) : (
-                "N/A"
-              )
-            ) : null}
-          </Typography>
+          <div>
+            {data?.post_files && data?.post_files.length > 0 ? (
+              data?.post_files.map((file, index) => (
+                <Typography
+                  variant="leading"
+                  className="text-blue-gray-100 drop-shadow-md"
+                >
+                  <Link
+                    key={index}
+                    href={file?.post_file}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Attachment File # {index + 1}
+                  </Link>
+                </Typography>
+              ))
+            ) : (
+              <Typography>N/A</Typography>
+            )}
+          </div>
         </div>
         <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center  bg-transparent">
           <Typography

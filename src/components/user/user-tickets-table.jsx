@@ -21,7 +21,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Moment from "react-moment";
 import useSWR from "swr";
-import DataTable from "../user-tables/datagrid";
+import DataTable from "../data-tables/datagrid";
 
 const TABS = [
   {
@@ -119,6 +119,7 @@ export default function UserTicketsTable() {
               icon={
                 <MagnifyingGlassIcon className="h-5 w-5 text-blue-gray-200" />
               }
+              onChange={(e) => setSearch(e)}
               color="white"
             />
           </div>

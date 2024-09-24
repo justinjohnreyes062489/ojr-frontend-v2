@@ -21,7 +21,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Moment from "react-moment";
 import useSWR from "swr";
-import DataTable from "../user-tables/datagrid";
+import DataTable from "../data-tables/datagrid";
 import StaffService from "@/services/staff.service";
 
 const TABS = [

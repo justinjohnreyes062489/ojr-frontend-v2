@@ -3,8 +3,30 @@ import api from "./api";
 const baseURL = process.env.BASE_URL;
 const apiPrefix = "/ojr-backend";
 
-const adminGetUsers = (userType) => {
-  const response = api.get(`${apiPrefix}/admin/user/?user_type=${userType}`);
+const adminGetUsers = (userType, search = "") => {
+  const response = api.get(
+    `${apiPrefix}/admin/user/?user_type=${userType}&search=${search}`
+  );
+  return response;
+};
+
+const adminPostUsers = (data) => {
+  const response = api.post(`${apiPrefix}/admin/user/`, data);
+  return response;
+};
+
+const adminGetUser = (id) => {
+  const response = api.patch(`${apiPrefix}/admin/user/${id}/`);
+  return response;
+};
+
+const adminEditUser = (id, data) => {
+  const response = api.patch(`${apiPrefix}/admin/user/${id}/`, data);
+  return response;
+};
+
+const adminDeleteUser = (id) => {
+  const response = api.delete(`${apiPrefix}/admin/user/${id}/`);
   return response;
 };
 
@@ -23,11 +45,21 @@ const patchAdminTicket = (id, data) => {
   return response;
 };
 
+const getDivisions = () => {
+  const response = api.get(`${apiPrefix}/division/`);
+  return response;
+};
+
 const AdminService = {
+  adminGetUser,
+  adminEditUser,
+  adminPostUsers,
+  adminDeleteUser,
   adminGetUsers,
   adminGetTickets,
   adminTicketDetails,
   patchAdminTicket,
+  getDivisions,
 };
 
 export default AdminService;

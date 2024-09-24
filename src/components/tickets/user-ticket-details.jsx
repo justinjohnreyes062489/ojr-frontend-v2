@@ -18,7 +18,11 @@ import { StatusType } from "@/enums/roles";
 
 export const TicketDetailsForm = ({ id, data, admin = false }) => {
   const [rated, setRated] = useState(null);
-  console.log(rated);
+
+  const handleRate = (e) => {
+    console.log(e);
+  };
+
   return (
     <div className="mt-[5rem]">
       <Breadcrumbs
@@ -100,23 +104,25 @@ export const TicketDetailsForm = ({ id, data, admin = false }) => {
           </Typography>
 
           <div>
-            {data?.post_files && data?.post_files.length > 0
-              ? data?.post_files.map((file, index) => (
-                  <Typography
-                    variant="leading"
-                    className="text-blue-gray-100 drop-shadow-md"
+            {data?.post_files && data?.post_files.length > 0 ? (
+              data?.post_files.map((file, index) => (
+                <Typography
+                  variant="leading"
+                  className="text-blue-gray-100 drop-shadow-md"
+                >
+                  <Link
+                    key={index}
+                    href={file?.post_file}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
-                    <Link
-                      key={index}
-                      href={file?.post_file}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Attachment File # {index + 1}
-                    </Link>
-                  </Typography>
-                ))
-              : "N/A"}
+                    Attachment File # {index + 1}
+                  </Link>
+                </Typography>
+              ))
+            ) : (
+              <Typography>N/A</Typography>
+            )}
           </div>
         </div>
         <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
@@ -171,10 +177,7 @@ export const TicketDetailsForm = ({ id, data, admin = false }) => {
             >
               Rate:
             </Typography>
-            <Rating
-              value={rated}
-              onChange={(e) => setRated(e?.target?.value)}
-            />
+            <Rating value={rated} onChange={handleRate} />
           </div>
         ) : null}
 

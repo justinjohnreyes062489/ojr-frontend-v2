@@ -22,7 +22,7 @@ import useSWR from "swr";
 import UserService from "@/services/user.services";
 import Image from "next/image";
 import UserTicketsTable from "@/components/user/user-tickets-table";
-import DataTable from "@/components/user-tables/datagrid";
+import DataTable from "@/components/data-tables/datagrid";
 import { TicketIcon } from "@heroicons/react/24/outline";
 import { MagnifyingGlassCircleIcon } from "@heroicons/react/24/solid";
 import AdminService from "@/services/admin.services";

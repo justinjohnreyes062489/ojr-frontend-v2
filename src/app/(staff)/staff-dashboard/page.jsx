@@ -19,7 +19,7 @@ import useSWR from "swr";
 import UserService from "@/services/user.services";
 import Image from "next/image";
 import UserTicketsTable from "@/components/user/user-tickets-table";
-import DataTable from "@/components/user-tables/datagrid";
+import DataTable from "@/components/data-tables/datagrid";
 import StaffTicketsTable from "@/components/staff/staff-tickets-table";
 import AuthService from "@/services/auth";
 import useAuthStore from "@/store/authStore";
@@ -51,7 +51,10 @@ const StaffDashboard = () => {
       <main className="flex min-h-screen flex-row gap-5 justify-center items-start ">
         <Card className="w-72 bg-blue-500/25 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md mt-[15rem]">
           <CardHeader floated={true} className="-top-10 bg-transparent">
-            <img src={data?.photo_id} alt="profile-picture" />
+            <img
+              src={data?.photo_id ? data?.photo_id : "/default-profile.jpg"}
+              alt="profile-picture"
+            />
           </CardHeader>
           <CardBody className="text-center py-0">
             <Typography variant="h5" className="mb-1 -mt-5 text-blue-gray-200">
