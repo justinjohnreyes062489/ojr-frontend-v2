@@ -62,10 +62,6 @@ export default function UserTicketsTable() {
     isValidating: tickets_isValidating,
   } = useSWR("userTicket", getUserTickets);
 
-  const handleOnclick = () => {
-    console.log("aw");
-  };
-
   return (
     <Card className="h-full w-full min-w-[50dvw] bg-transparent shadow-none rounded-none">
       <CardHeader

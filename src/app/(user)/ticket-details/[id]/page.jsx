@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Breadcrumbs,
   Card,
@@ -23,21 +23,12 @@ import { TicketDetailsForm } from "@/components/tickets/user-ticket-details";
 const TicketDetails = ({ params }) => {
   const { id } = params;
   console.log(id);
-
-  const getTicketDetails = async () => {
-    const response = await UserService.ticketDetails(id);
-    return response.data;
-  };
-
-  const { data, isLoading, error, mutate, isValidating } = useSWR(
-    "ticketDetails",
-    getTicketDetails
-  );
+  const [dataDetail, setDataDetail] = useState(null);
 
   return (
     <>
       <main className="flex min-h-screen flex-row  justify-center items-start ">
-        <TicketDetailsForm data={data} id={id} />
+        <TicketDetailsForm id={id} />
       </main>
     </>
   );

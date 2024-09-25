@@ -23,6 +23,7 @@ import { useForm } from "react-hook-form";
 import SubmitButton from "../widgets/buttons";
 import { useRouter } from "next/navigation";
 import TicketHistory from "./ticket-history";
+import Moment from "react-moment";
 
 export const AdminTicketDetailsForm = ({
   id,
@@ -132,6 +133,37 @@ export const AdminTicketDetailsForm = ({
               {showAlert}
             </Alert>
           </div>
+        </div>
+        <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 max-w-28 drop-shadow-md"
+          >
+            Requester:
+          </Typography>
+
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            {data?.user?.first_name} {data?.user?.last_name}
+          </Typography>
+        </div>
+
+        <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 max-w-28 drop-shadow-md"
+          >
+            Division:
+          </Typography>
+
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            {data?.user?.division}
+          </Typography>
         </div>
         <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
           <Typography
@@ -252,14 +284,18 @@ export const AdminTicketDetailsForm = ({
                 Difficulty:
               </Typography>
 
-              <div className="min-w-fit w-full  [&_label]:!text-blue-gray-100 [&_label::before]:!rounded-none [&_label::after]:!rounded-none [&_span]:!text-blue-gray-100  [&_ul_li]:!text-black [&_ul_li]:rounded-none [&_ul]:backdrop-blur-lg [&_ul]:rounded-none [&_ul]:backdrop-filter [&_ul]:bg-opacity-85">
+              <div
+                className={`min-w-fit w-full  ${
+                  data?.difficulty ? "opacity-50 pointer-events-none" : null
+                } [&_label]:!text-blue-gray-100 [&_label::before]:!rounded-none [&_label::after]:!rounded-none [&_span]:!text-blue-gray-100  [&_ul_li]:!text-black [&_ul_li]:rounded-none [&_ul]:backdrop-blur-lg [&_ul]:rounded-none [&_ul]:backdrop-filter [&_ul]:bg-opacity-85`}
+              >
                 <Select
                   value={data?.difficulty}
                   color="blue-gray"
                   size="md"
                   label="Select Difficulty"
                   required
-                  className="!rounded-none "
+                  className="!rounded-none  "
                   onChange={handleChangeDifficulty}
                 >
                   <Option value={"SIMPLE"}>SIMPLE</Option>
@@ -295,6 +331,28 @@ export const AdminTicketDetailsForm = ({
                   </Select>
                 </div>
               ) : null}
+            </div>
+            <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+              <Typography
+                variant="leading"
+                className="text-blue-gray-100 max-w-34 drop-shadow-md"
+              >
+                Deadline:
+              </Typography>
+
+              <Typography
+                variant="leading"
+                className="text-blue-gray-100 drop-shadow-md"
+              >
+                {data?.date_deadline ? (
+                  <Moment
+                    format="D MMM YYYY, h:mm A"
+                    date={data?.date_deadline}
+                  ></Moment>
+                ) : (
+                  "N/A"
+                )}
+              </Typography>
             </div>
 
             <SubmitButton

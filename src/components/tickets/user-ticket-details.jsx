@@ -12,16 +12,39 @@ import {
 } from "@material-tailwind/react";
 
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import TicketHistory from "./ticket-history";
 import { StatusType } from "@/enums/roles";
+import AdminService from "@/services/admin.services";
+import UserService from "@/services/user.services";
+import useSWR, { useSWRConfig } from "swr";
 
-export const TicketDetailsForm = ({ id, data, admin = false }) => {
+export const TicketDetailsForm = ({ id, admin = false }) => {
+  const { mutate } = useSWRConfig();
   const [rated, setRated] = useState(null);
 
-  const handleRate = (e) => {
-    console.log(e);
+  const getTicketDetails = async () => {
+    const response = await UserService.ticketDetails(id);
+    return response.data;
   };
+
+  const { data, isLoading, error, isValidating } = useSWR(
+    id ? "ticketDetails" : null,
+    getTicketDetails
+  );
+
+  const handleRate = async (e) => {
+    console.log(id, e);
+    const data = { rate: e };
+    try {
+      await UserService.patchTicketRate(id, data);
+      mutate("ticketDetails");
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  console.log(data?.request_type);
 
   return (
     <div className="mt-[5rem]">
@@ -169,17 +192,16 @@ export const TicketDetailsForm = ({ id, data, admin = false }) => {
             {data?.remarks || "N/A"}
           </Typography>
         </div>
-        {data?.status === StatusType.COMPLETED ? (
-          <div class="mb-2 grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
-            <Typography
-              variant="leading"
-              className="text-blue-gray-100 drop-shadow-md"
-            >
-              Rate:
-            </Typography>
-            <Rating value={rated} onChange={handleRate} />
-          </div>
-        ) : null}
+
+        <div class="mb-2 grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            Rate:
+          </Typography>
+          {data ? <Rating value={data?.rate} readonly /> : null}
+        </div>
 
         <div>
           <Typography

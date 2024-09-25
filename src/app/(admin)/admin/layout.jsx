@@ -1,4 +1,4 @@
-import NavAside from "@/components/admin/nav-aside";
+import { NavAside } from "@/components/admin/nav-aside";
 
 export default function RootLayout({ children }) {
   return (

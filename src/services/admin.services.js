@@ -50,6 +50,46 @@ const getDivisions = () => {
   return response;
 };
 
+const getRequestTypes = () => {
+  const response = api.get(`${apiPrefix}/request/type/`);
+  return response;
+};
+
+const postRequestType = (data) => {
+  const response = api.post(`${apiPrefix}/request/type/`, data);
+  return response;
+};
+
+const editRequestType = (id, data) => {
+  const response = api.patch(`${apiPrefix}/request/type/${id}/`, data);
+  return response;
+};
+
+const deleteRequestType = (id) => {
+  const response = api.delete(`${apiPrefix}/request/type/${id}/`);
+  return response;
+};
+
+const getRequestSubTypes = (id) => {
+  const response = api.get(`${apiPrefix}/request/type/${id}/`);
+  return response;
+};
+
+const postRequestSubType = (data) => {
+  const response = api.post(`${apiPrefix}/request-type/kind/`, data);
+  return response;
+};
+
+const editRequestSubType = (id, data) => {
+  const response = api.patch(`${apiPrefix}/request-type/kind/${id}/`, data);
+  return response;
+};
+
+const deleteRequestSubType = (id) => {
+  const response = api.delete(`${apiPrefix}/request-type/kind/${id}/`);
+  return response;
+};
+
 const AdminService = {
   adminGetUser,
   adminEditUser,
@@ -60,6 +100,14 @@ const AdminService = {
   adminTicketDetails,
   patchAdminTicket,
   getDivisions,
+  getRequestTypes,
+  editRequestType,
+  deleteRequestType,
+  postRequestType,
+  getRequestSubTypes,
+  postRequestSubType,
+  editRequestSubType,
+  deleteRequestSubType,
 };
 
 export default AdminService;

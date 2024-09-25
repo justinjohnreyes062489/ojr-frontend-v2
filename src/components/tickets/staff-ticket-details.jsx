@@ -7,6 +7,7 @@ import {
   Button,
   Card,
   Option,
+  Rating,
   Select,
   Spinner,
   Timeline,
@@ -24,6 +25,7 @@ import SubmitButton from "../widgets/buttons";
 import { useRouter } from "next/navigation";
 import StaffService from "@/services/staff.service";
 import TicketHistory from "./ticket-history";
+import Moment from "react-moment";
 
 export const StaffTicketDetailsForm = ({ id, data, admin = false }) => {
   const router = useRouter();
@@ -104,6 +106,37 @@ export const StaffTicketDetailsForm = ({ id, data, admin = false }) => {
               {showAlert}
             </Alert>
           </div>
+        </div>
+        <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 max-w-28 drop-shadow-md"
+          >
+            Requester:
+          </Typography>
+
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            {data?.user?.first_name} {data?.user?.last_name}
+          </Typography>
+        </div>
+
+        <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 max-w-28 drop-shadow-md"
+          >
+            Division:
+          </Typography>
+
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            {data?.user?.division}
+          </Typography>
         </div>
         <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
           <Typography
@@ -208,6 +241,38 @@ export const StaffTicketDetailsForm = ({ id, data, admin = false }) => {
           >
             {data?.status}
           </Typography>
+        </div>
+        <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 max-w-34 drop-shadow-md"
+          >
+            Deadline:
+          </Typography>
+
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            {data?.date_deadline ? (
+              <Moment
+                format="D MMM YYYY, h:mm A"
+                date={data?.date_deadline}
+              ></Moment>
+            ) : (
+              "N/A"
+            )}
+          </Typography>
+        </div>
+        <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 max-w-34 drop-shadow-md"
+          >
+            Rate:
+          </Typography>
+
+          <Rating value={data?.rate} readonly className="pointer-events-none" />
         </div>
 
         {data?.status === "ONGOING" && (

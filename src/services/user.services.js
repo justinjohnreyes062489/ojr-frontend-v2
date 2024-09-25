@@ -31,12 +31,18 @@ const ticketDetails = (id) => {
   return response;
 };
 
+const patchTicketRate = (id, data) => {
+  const response = api.patch(`${apiPrefix}/user/ticket/${id}/`, data);
+  return response;
+};
+
 const UserService = {
   getSelfUser,
   getRequestType,
   userAddTicket,
   getUserTickets,
   ticketDetails,
+  patchTicketRate,
 };
 
 export default UserService;

@@ -88,7 +88,7 @@ const AddUser = () => {
       console.log(response);
       setSubmitStatus("success");
       setShowAlert(null);
-      toast("Ticket Submitted Successfully!", {
+      toast("User Added!", {
         type: "success",
         isLoading: false,
         ...toastSettings,
