@@ -108,7 +108,7 @@ const UserDetails = ({ id, role }) => {
       console.log(response);
       setSubmitStatus("success");
 
-      toast("User Details Updated Successfully!", {
+      toast("User Details Updated!", {
         type: "success",
         isLoading: false,
         ...toastSettings,

@@ -18,33 +18,36 @@ import { StatusType } from "@/enums/roles";
 import AdminService from "@/services/admin.services";
 import UserService from "@/services/user.services";
 import useSWR, { useSWRConfig } from "swr";
+import { useRouter } from "next/navigation";
 
 export const TicketDetailsForm = ({ id, admin = false }) => {
   const { mutate } = useSWRConfig();
   const [rated, setRated] = useState(null);
+  const [data, setData] = useState(null);
 
   const getTicketDetails = async () => {
+    const router = useRouter();
     const response = await UserService.ticketDetails(id);
-    return response.data;
+    setData(response.data);
   };
-
-  const { data, isLoading, error, isValidating } = useSWR(
-    id ? "ticketDetails" : null,
-    getTicketDetails
-  );
 
   const handleRate = async (e) => {
     console.log(id, e);
-    const data = { rate: e };
+    const params = { rate: e };
     try {
-      await UserService.patchTicketRate(id, data);
-      mutate("ticketDetails");
+      await UserService.patchTicketRate(id, params);
+      getTicketDetails();
+      router.push("/user-dashboard");
     } catch (error) {
       console.log(error);
     }
   };
 
-  console.log(data?.request_type);
+  useEffect(() => {
+    getTicketDetails();
+  }, []);
+
+  console.log(data?.rate);
 
   return (
     <div className="mt-[5rem]">
@@ -200,7 +203,13 @@ export const TicketDetailsForm = ({ id, admin = false }) => {
           >
             Rate:
           </Typography>
-          {data ? <Rating value={data?.rate} readonly /> : null}
+          {data ? (
+            <Rating
+              value={data?.rate}
+              onChange={handleRate}
+              readonly={data?.rate !== null}
+            />
+          ) : null}
         </div>
 
         <div>

@@ -128,7 +128,9 @@ const Login = () => {
                 <Button
                   type="submit"
                   className={`rounded-none   ${
-                    submitStatus ? "bg-blue-gray-400 !opacity-40 " : "bg-black "
+                    submitStatus
+                      ? "bg-blue-gray-400 !opacity-40 pointer-events-none "
+                      : "bg-black "
                   }`}
                   fullWidth
                   disabled={submitStatus}

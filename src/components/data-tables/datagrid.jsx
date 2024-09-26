@@ -129,7 +129,7 @@ export default function DataTable({
       flex: 1,
       minWidth: 120, // Adjusted minimum width for better visibility
       valueGetter: (params) => {
-        return moment(params).format("D MMM YYYY, h:mm A");
+        return params ? moment(params).format("D MMM YYYY, h:mm A") : "N/A";
       },
     },
   ];

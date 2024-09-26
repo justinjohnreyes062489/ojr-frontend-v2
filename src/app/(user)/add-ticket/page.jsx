@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Card,
   CardHeader,
@@ -21,7 +21,7 @@ import UserService from "@/services/user.services";
 import useSWR from "swr";
 import { useForm } from "react-hook-form";
 import { Bounce, Flip, toast, ToastContainer } from "react-toastify";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import "react-toastify/dist/ReactToastify.css";
 import { ArrowLongRightIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
@@ -34,6 +34,14 @@ const AddTicket = () => {
   const [showAlert, setShowAlert] = useState(null);
   const [submitStatus, setSubmitStatus] = useState(null);
   const [otherField, setOtherField] = useState(false);
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const has_pending_rate = searchParams.get("has_pending_rate");
+    if (!has_pending_rate) {
+      router.push("/user-dashboard");
+    }
+  }, [searchParams]);
 
   const toastSettings = {
     position: "bottom-right",

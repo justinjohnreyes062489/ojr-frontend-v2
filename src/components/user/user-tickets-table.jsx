@@ -22,6 +22,10 @@ import { useState } from "react";
 import Moment from "react-moment";
 import useSWR from "swr";
 import DataTable from "../data-tables/datagrid";
+import TableMenu from "../common/table-menu";
+import formatData from "@/utils/formatData";
+import fileNameFormat from "@/utils/fileNameFormat";
+import { exportToExcel } from "react-json-to-excel";
 
 const TABS = [
   {
@@ -62,67 +66,70 @@ export default function UserTicketsTable() {
     isValidating: tickets_isValidating,
   } = useSWR("userTicket", getUserTickets);
 
+  const handleInput = (e) => {
+    console.log(e.target.value);
+  };
+
+  const handleActiveTab = (e) => {
+    console.log(e);
+    setActiveTab(e);
+  };
+
+  const handleExport = () => {
+    exportToExcel(formatData(tickets_data.tickets), fileNameFormat("tickets"));
+  };
+
   return (
     <Card className="h-full w-full min-w-[50dvw] bg-transparent shadow-none rounded-none">
       <CardHeader
         floated={false}
         shadow={false}
-        className="rounded-none bg-transparent"
+        className="rounded-none bg-transparent "
       >
-        <div className="mb-8 flex items-center justify-between gap-8">
+        <div className="mb-5 flex items-center justify-between gap-8">
           <div>
             <Typography variant="h5" className="text-blue-gray-200">
               Dashboard
             </Typography>
           </div>
-          <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
-            <Button
-              className="flex items-center gap-3"
-              size="sm"
-              onClick={() => router.push("/add-ticket")}
-            >
-              <TicketIcon strokeWidth={2} className="h-4 w-4" /> Add Ticket
-            </Button>
+          <div>
+            {!tickets_data?.has_pending_rate ? (
+              <Button
+                className="flex items-center gap-3 rounded-none"
+                size="sm"
+                onClick={() => {
+                  const params = new URLSearchParams();
+                  params.set(
+                    "has_pending_rate",
+                    tickets_data?.has_pending_rate
+                  );
+                  router.push(`/add-ticket?${params.toString()}`);
+                }}
+              >
+                <TicketIcon strokeWidth={2} className="h-4 w-4" /> Add Ticket
+              </Button>
+            ) : (
+              <Button
+                className="flex items-center gap-3 rounded-none pointer-events-none opacity-55 cursor-not-allowed"
+                size="sm"
+                color="red"
+              >
+                <TicketIcon strokeWidth={2} className="h-4 w-4" /> Has Pending
+                Rating
+              </Button>
+            )}
           </div>
         </div>
-        <div className="flex flex-col items-center justify-between gap-5 md:flex-row">
-          <Tabs
-            className="w-full md:w-max [&_ul]:!bg-transparent  [&_li]:!text-blue-gray-200"
-            value={activeTab}
-          >
-            <TabsHeader
-              indicatorProps={{
-                className:
-                  "bg-transparent border-b-2 border-blue-500 shadow-none rounded-none",
-              }}
-            >
-              {TABS.map(({ label, value }) => {
-                return (
-                  <Tab
-                    key={value}
-                    value={value}
-                    onClick={() => setActiveTab(value)}
-                  >
-                    &nbsp;&nbsp;{label}&nbsp;&nbsp;
-                  </Tab>
-                );
-              })}
-            </TabsHeader>
-          </Tabs>
-          <div className="w-full md:w-56">
-            <Input
-              label="Search"
-              icon={
-                <MagnifyingGlassIcon className="h-5 w-5 text-blue-gray-200" />
-              }
-              onChange={(e) => setSearch(e)}
-              color="white"
-            />
-          </div>
-        </div>
+
+        <TableMenu
+          handleActiveTab={handleActiveTab}
+          activeTab={activeTab}
+          handleInput={handleInput}
+          handleExport={handleExport}
+        />
       </CardHeader>
       <CardBody className="pb-0 px-0">
-        <DataTable data={tickets_data} isLoading={tickets_isLoading} />
+        <DataTable data={tickets_data?.tickets} isLoading={tickets_isLoading} />
       </CardBody>
     </Card>
   );

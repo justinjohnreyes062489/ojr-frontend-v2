@@ -28,7 +28,7 @@ const login = async (params) => {
 };
 
 const changePassword = (params) => {
-  const response = api.put(`${apiPrefix}/change-password`, params);
+  const response = api.put(`${apiPrefix}/change-password/`, params);
   return response;
 };
 

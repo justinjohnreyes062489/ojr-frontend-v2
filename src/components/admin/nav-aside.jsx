@@ -56,7 +56,10 @@ export function NavAside() {
       </div>
       <List className="!text-blue-gray-100 [&_button]:text-white">
         <ListItem
-          onClick={() => router.push("/admin/tickets")}
+          onClick={() => {
+            setOpen(false);
+            router.push("/admin/tickets");
+          }}
           className={`${
             pathname === "/admin/tickets" &&
             "bg-white text-black pointer-events-none"
@@ -68,7 +71,10 @@ export function NavAside() {
           Tickets
         </ListItem>
         <ListItem
-          onClick={() => router.push("/admin/users")}
+          onClick={() => {
+            setOpen(false);
+            router.push("/admin/users");
+          }}
           className={`${
             pathname.replace(/\/\d+$/, "") === "/admin/users" &&
             "bg-white text-black pointer-events-none"
@@ -123,7 +129,15 @@ export function NavAside() {
                 </ListItemPrefix>
                 Request Types
               </ListItem>
-              <ListItem>
+              <ListItem
+                className={`${
+                  pathname.replace(/\/\d+$/, "") === "/admin/divisions" &&
+                  "bg-white text-black pointer-events-none"
+                }`}
+                onClick={() => {
+                  router.push("/admin/divisions");
+                }}
+              >
                 <ListItemPrefix>
                   <ChevronRightIcon strokeWidth={3} className="h-3 w-5" />
                 </ListItemPrefix>

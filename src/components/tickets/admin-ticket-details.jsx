@@ -4,16 +4,10 @@ import { ArrowLongRightIcon } from "@heroicons/react/24/solid";
 import {
   Alert,
   Breadcrumbs,
-  Button,
   Card,
   Option,
+  Rating,
   Select,
-  Spinner,
-  Timeline,
-  TimelineConnector,
-  TimelineHeader,
-  TimelineIcon,
-  TimelineItem,
   Typography,
 } from "@material-tailwind/react";
 
@@ -244,38 +238,6 @@ export const AdminTicketDetailsForm = ({
             className="w-full flex flex-col gap-3"
             onSubmit={handleSubmit(onSubmit)}
           >
-            <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
-              <Typography
-                variant="leading"
-                className="text-blue-gray-100 drop-shadow-md"
-              >
-                Status:
-              </Typography>
-
-              <Typography
-                variant="leading"
-                className="text-blue-gray-100 drop-shadow-md"
-              >
-                {data?.status}
-              </Typography>
-            </div>
-
-            <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
-              <Typography
-                variant="leading"
-                className="text-blue-gray-100 drop-shadow-md"
-              >
-                Remarks:
-              </Typography>
-
-              <Typography
-                variant="leading"
-                className="text-blue-gray-100 drop-shadow-md break-all text-wrap"
-              >
-                {data?.remarks || "No Remarks Yet"}
-              </Typography>
-            </div>
-
             <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center  bg-transparent">
               <Typography
                 variant="leading"
@@ -332,6 +294,62 @@ export const AdminTicketDetailsForm = ({
                 </div>
               ) : null}
             </div>
+
+            <SubmitButton
+              buttonText={"Update"}
+              submitStatus={submitStatus}
+              className={"bg-green-500"}
+              successText={"Staff assignment successful!"}
+            />
+          </form>
+        ) : (
+          <>
+            <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
+              <Typography
+                variant="leading"
+                className="text-blue-gray-100 drop-shadow-md"
+              >
+                Difficulty:
+              </Typography>
+
+              <Typography
+                variant="leading"
+                className="text-blue-gray-100 drop-shadow-md"
+              >
+                {data?.difficulty}
+              </Typography>
+            </div>
+            <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
+              <Typography
+                variant="leading"
+                className="text-blue-gray-100 drop-shadow-md"
+              >
+                Status:
+              </Typography>
+
+              <Typography
+                variant="leading"
+                className="text-blue-gray-100 drop-shadow-md"
+              >
+                {data?.status}
+              </Typography>
+            </div>
+
+            <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
+              <Typography
+                variant="leading"
+                className="text-blue-gray-100 drop-shadow-md"
+              >
+                Remarks:
+              </Typography>
+
+              <Typography
+                variant="leading"
+                className="text-blue-gray-100 drop-shadow-md break-all text-wrap"
+              >
+                {data?.remarks || "No Remarks Yet"}
+              </Typography>
+            </div>
             <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
               <Typography
                 variant="leading"
@@ -354,15 +372,17 @@ export const AdminTicketDetailsForm = ({
                 )}
               </Typography>
             </div>
-
-            <SubmitButton
-              buttonText={"Update"}
-              submitStatus={submitStatus}
-              className={"bg-green-500"}
-              successText={"Staff assignment successful!"}
-            />
-          </form>
-        ) : null}
+            <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+              <Typography
+                variant="leading"
+                className="text-blue-gray-100 max-w-34 drop-shadow-md"
+              >
+                Rate:
+              </Typography>
+              <Rating value={data?.rate} readonly />
+            </div>
+          </>
+        )}
 
         <div>
           <Typography

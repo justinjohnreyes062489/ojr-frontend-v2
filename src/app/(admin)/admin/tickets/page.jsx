@@ -26,6 +26,10 @@ import DataTable from "@/components/data-tables/datagrid";
 import { TicketIcon } from "@heroicons/react/24/outline";
 import { MagnifyingGlassCircleIcon } from "@heroicons/react/24/solid";
 import AdminService from "@/services/admin.services";
+import formatData from "@/utils/formatData";
+import fileNameFormat from "@/utils/fileNameFormat";
+import TableMenu from "@/components/common/table-menu";
+import { exportToExcel } from "react-json-to-excel";
 
 const TABS = [
   {
@@ -72,6 +76,19 @@ const AdminTickets = () => {
     isValidating: ticket_isValidating,
   } = useSWR("adminTickets", adminGetTickets);
 
+  const handleInput = (e) => {
+    console.log(e.target.value);
+  };
+
+  const handleActiveTab = (e) => {
+    console.log(e);
+    setActiveTab(e);
+  };
+
+  const handleExport = () => {
+    exportToExcel(formatData(ticket_data), fileNameFormat("tickets"));
+  };
+
   return (
     <>
       <main className="flex min-h-screen flex-row gap-5 justify-center items-start ">
@@ -100,40 +117,12 @@ const AdminTickets = () => {
                 </Button>
               </div> */}
             </div>
-            <div className="flex flex-col items-center justify-between gap-5 md:flex-row">
-              <Tabs
-                className="w-full md:w-max [&_ul]:!bg-transparent  [&_li]:!text-blue-gray-200"
-                value={activeTab}
-              >
-                <TabsHeader
-                  indicatorProps={{
-                    className:
-                      "bg-transparent border-b-2 border-blue-500 shadow-none rounded-none",
-                  }}
-                >
-                  {TABS.map(({ label, value }) => {
-                    return (
-                      <Tab
-                        key={value}
-                        value={value}
-                        onClick={() => setActiveTab(value)}
-                      >
-                        &nbsp;&nbsp;{label}&nbsp;&nbsp;
-                      </Tab>
-                    );
-                  })}
-                </TabsHeader>
-              </Tabs>
-              <div className="w-full md:w-56">
-                <Input
-                  label="Search"
-                  icon={
-                    <MagnifyingGlassCircleIcon className="h-5 w-5 text-blue-gray-200" />
-                  }
-                  color="white"
-                />
-              </div>
-            </div>
+            <TableMenu
+              handleActiveTab={handleActiveTab}
+              activeTab={activeTab}
+              handleInput={handleInput}
+              handleExport={handleExport}
+            />
           </CardHeader>
           <CardBody className="pb-0 px-0">
             <DataTable

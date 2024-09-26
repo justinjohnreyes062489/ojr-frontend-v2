@@ -7,6 +7,15 @@ const getSelfUser = () => {
   return response;
 };
 
+const patchUserProfile = (params) => {
+  const response = api.patch(`${apiPrefix}/user/`, params, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
+  return response;
+};
+
 const getRequestType = () => {
   const response = api.get(`${apiPrefix}/request/type/`);
   return response;
@@ -43,6 +52,7 @@ const UserService = {
   getUserTickets,
   ticketDetails,
   patchTicketRate,
+  patchUserProfile,
 };
 
 export default UserService;

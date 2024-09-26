@@ -67,9 +67,12 @@ export default function RequestSubTypeDatatable({ data, isLoading }) {
               <TextField
                 size="small"
                 className="h-fit"
-                {...register("name", {
-                  value: params.row.name,
-                })}
+                value={editName}
+                onChange={handleEditName}
+                onKeyDown={(event) => {
+                  console.log("Key down: ", event.key);
+                  event.stopPropagation();
+                }}
                 htmlInput={{
                   style: { color: "white" }, // Text color white
                 }}
@@ -143,6 +146,12 @@ export default function RequestSubTypeDatatable({ data, isLoading }) {
       },
     },
   ];
+
+  const handleEditName = (event) => {
+    console.log(event.target.value);
+    setEditName(event.target.value);
+    setValue("name", event.target.value); // Update form value if needed
+  };
 
   const handleCellClick = (params) => {
     const { id } = params;

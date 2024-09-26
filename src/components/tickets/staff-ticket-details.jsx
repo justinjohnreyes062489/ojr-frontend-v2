@@ -27,16 +27,21 @@ import StaffService from "@/services/staff.service";
 import TicketHistory from "./ticket-history";
 import Moment from "react-moment";
 
-export const StaffTicketDetailsForm = ({ id, data, admin = false }) => {
+export const StaffTicketDetailsForm = ({ id, admin = false }) => {
   const router = useRouter();
   const { register, handleSubmit, setValue, reset } = useForm();
   const [showAlert, setShowAlert] = useState(null);
   const [submitStatus, setSubmitStatus] = useState(null);
+  const [data, setData] = useState([]);
 
-  const handleChangeStaff = (e) => {
-    console.log(e);
-    setValue("assigned_to", e);
+  const getStaffTicketDetails = async () => {
+    const response = await StaffService.getStaffTicketDetails(id);
+    setData(response.data);
   };
+
+  useEffect(() => {
+    getStaffTicketDetails();
+  }, []);
 
   const onSubmit = async (formData) => {
     setSubmitStatus("LOADING");
@@ -242,40 +247,8 @@ export const StaffTicketDetailsForm = ({ id, data, admin = false }) => {
             {data?.status}
           </Typography>
         </div>
-        <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
-          <Typography
-            variant="leading"
-            className="text-blue-gray-100 max-w-34 drop-shadow-md"
-          >
-            Deadline:
-          </Typography>
 
-          <Typography
-            variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
-          >
-            {data?.date_deadline ? (
-              <Moment
-                format="D MMM YYYY, h:mm A"
-                date={data?.date_deadline}
-              ></Moment>
-            ) : (
-              "N/A"
-            )}
-          </Typography>
-        </div>
-        <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
-          <Typography
-            variant="leading"
-            className="text-blue-gray-100 max-w-34 drop-shadow-md"
-          >
-            Rate:
-          </Typography>
-
-          <Rating value={data?.rate} readonly className="pointer-events-none" />
-        </div>
-
-        {data?.status === "ONGOING" && (
+        {data?.status === "ONGOING" ? (
           <form
             className="w-full flex flex-col gap-3"
             onSubmit={handleSubmit(onSubmit)}
@@ -320,6 +293,28 @@ export const StaffTicketDetailsForm = ({ id, data, admin = false }) => {
               {data?.assigned_to}
             </Typography>
           </div> */}
+            <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+              <Typography
+                variant="leading"
+                className="text-blue-gray-100 max-w-34 drop-shadow-md"
+              >
+                Deadline:
+              </Typography>
+
+              <Typography
+                variant="leading"
+                className="text-blue-gray-100 drop-shadow-md"
+              >
+                {data?.date_deadline ? (
+                  <Moment
+                    format="D MMM YYYY, h:mm A"
+                    date={data?.date_deadline}
+                  ></Moment>
+                ) : (
+                  "N/A"
+                )}
+              </Typography>
+            </div>
 
             <SubmitButton
               buttonText={"Resolve"}
@@ -328,8 +323,59 @@ export const StaffTicketDetailsForm = ({ id, data, admin = false }) => {
               successText={"Ticket Resolved!"}
             />
           </form>
-        )}
+        ) : (
+          <>
+            {" "}
+            <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
+              <Typography
+                variant="leading"
+                className="text-blue-gray-100 drop-shadow-md"
+              >
+                Remarks:
+              </Typography>
 
+              <Typography
+                variant="leading"
+                className="text-blue-gray-100 drop-shadow-md break-all text-wrap"
+              >
+                {data?.remarks || "No Remarks Yet"}
+              </Typography>
+            </div>
+          </>
+        )}
+        <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md"
+          >
+            Deadline:
+          </Typography>
+
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 drop-shadow-md break-all text-wrap"
+          >
+            {data?.date_deadline ? (
+              <Moment
+                format="D MMM YYYY, h:mm A"
+                date={data?.date_deadline}
+              ></Moment>
+            ) : (
+              "N/A"
+            )}
+          </Typography>
+        </div>
+
+        <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+          <Typography
+            variant="leading"
+            className="text-blue-gray-100 max-w-34 drop-shadow-md"
+          >
+            Rate:
+          </Typography>
+
+          <Rating value={data?.rate} readonly className="pointer-events-none" />
+        </div>
         <div>
           <Typography
             variant="leading"

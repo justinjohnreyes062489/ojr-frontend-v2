@@ -45,11 +45,6 @@ const patchAdminTicket = (id, data) => {
   return response;
 };
 
-const getDivisions = () => {
-  const response = api.get(`${apiPrefix}/division/`);
-  return response;
-};
-
 const getRequestTypes = () => {
   const response = api.get(`${apiPrefix}/request/type/`);
   return response;
@@ -90,6 +85,26 @@ const deleteRequestSubType = (id) => {
   return response;
 };
 
+const getDivisions = () => {
+  const response = api.get(`${apiPrefix}/division/`);
+  return response;
+};
+
+const postDivision = (data) => {
+  const response = api.post(`${apiPrefix}/division/`, data);
+  return response;
+};
+
+const patchDivision = (id, data) => {
+  const response = api.patch(`${apiPrefix}/division/${id}/`, data);
+  return response;
+};
+
+const deleteDivision = (id) => {
+  const response = api.delete(`${apiPrefix}/division/${id}/`);
+  return response;
+};
+
 const AdminService = {
   adminGetUser,
   adminEditUser,
@@ -99,7 +114,6 @@ const AdminService = {
   adminGetTickets,
   adminTicketDetails,
   patchAdminTicket,
-  getDivisions,
   getRequestTypes,
   editRequestType,
   deleteRequestType,
@@ -108,6 +122,10 @@ const AdminService = {
   postRequestSubType,
   editRequestSubType,
   deleteRequestSubType,
+  getDivisions,
+  postDivision,
+  patchDivision,
+  deleteDivision,
 };
 
 export default AdminService;

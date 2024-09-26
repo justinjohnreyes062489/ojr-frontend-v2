@@ -1,6 +1,3 @@
-import UserService from "@/services/user.services";
-import { MagnifyingGlassIcon, TicketIcon } from "@heroicons/react/24/outline";
-import { PencilIcon, UserPlusIcon } from "@heroicons/react/24/solid";
 import {
   Card,
   CardHeader,
@@ -8,14 +5,6 @@ import {
   Typography,
   Button,
   CardBody,
-  Chip,
-  CardFooter,
-  Tabs,
-  TabsHeader,
-  Tab,
-  Avatar,
-  IconButton,
-  Tooltip,
 } from "@material-tailwind/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -23,25 +12,10 @@ import Moment from "react-moment";
 import useSWR from "swr";
 import DataTable from "../data-tables/datagrid";
 import StaffService from "@/services/staff.service";
-
-const TABS = [
-  {
-    label: "All",
-    value: "all",
-  },
-  {
-    label: "Pending",
-    value: "PENDING",
-  },
-  {
-    label: "Ongoing",
-    value: "ONGOING",
-  },
-  {
-    label: "Completed",
-    value: "COMPLETED",
-  },
-];
+import TableMenu from "../common/table-menu";
+import { exportToExcel } from "react-json-to-excel";
+import formatData from "@/utils/formatData";
+import fileNameFormat from "@/utils/fileNameFormat";
 
 const TABLE_HEAD = ["Request", "Status", "Assigned To", "Created Date"];
 
@@ -63,8 +37,17 @@ export default function StaffTicketsTable() {
     isValidating: tickets_isValidating,
   } = useSWR("staffTickets", getStaffTickets);
 
-  const handleOnclick = () => {
-    console.log("aw");
+  const handleInput = (e) => {
+    console.log(e.target.value);
+  };
+
+  const handleActiveTab = (e) => {
+    console.log(e);
+    setActiveTab(e);
+  };
+
+  const handleExport = () => {
+    exportToExcel(formatData(tickets_data), fileNameFormat("tickets"));
   };
 
   return (
@@ -90,40 +73,12 @@ export default function StaffTicketsTable() {
             </Button> */}
           </div>
         </div>
-        <div className="flex flex-col items-center justify-between gap-5 md:flex-row">
-          <Tabs
-            className="w-full md:w-max [&_ul]:!bg-transparent  [&_li]:!text-blue-gray-200"
-            value={activeTab}
-          >
-            <TabsHeader
-              indicatorProps={{
-                className:
-                  "bg-transparent border-b-2 border-blue-500 shadow-none rounded-none",
-              }}
-            >
-              {TABS.map(({ label, value }) => {
-                return (
-                  <Tab
-                    key={value}
-                    value={value}
-                    onClick={() => setActiveTab(value)}
-                  >
-                    &nbsp;&nbsp;{label}&nbsp;&nbsp;
-                  </Tab>
-                );
-              })}
-            </TabsHeader>
-          </Tabs>
-          <div className="w-full md:w-56">
-            <Input
-              label="Search"
-              icon={
-                <MagnifyingGlassIcon className="h-5 w-5 text-blue-gray-200" />
-              }
-              color="white"
-            />
-          </div>
-        </div>
+        <TableMenu
+          handleActiveTab={handleActiveTab}
+          activeTab={activeTab}
+          handleInput={handleInput}
+          handleExport={handleExport}
+        />
       </CardHeader>
       <CardBody className="pb-0 px-0">
         <DataTable

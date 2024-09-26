@@ -33,6 +33,7 @@ export default function RequestTypeDatatable({ data, isLoading }) {
   const [rows, setRows] = React.useState(data);
   const [editRowId, setEditRowId] = React.useState(null);
   const [editName, setEditName] = React.useState("");
+  const [submitStatus, setSubmitStatus] = React.useState(null);
   const columns = [
     {
       field: "id",
@@ -68,6 +69,10 @@ export default function RequestTypeDatatable({ data, isLoading }) {
                 {...register("name", {
                   value: params.row.name,
                 })}
+                onKeyDown={(event) => {
+                  console.log("Key down: ", event.key);
+                  event.stopPropagation();
+                }}
                 htmlInput={{
                   style: { color: "white" }, // Text color white
                 }}
@@ -111,7 +116,7 @@ export default function RequestTypeDatatable({ data, isLoading }) {
     },
     {
       field: "subtype",
-      headerName: "SubType",
+      headerName: "SubTypes",
       flex: 1,
       width: 400,
       renderCell: (params) => {
@@ -147,6 +152,7 @@ export default function RequestTypeDatatable({ data, isLoading }) {
               size="sm"
               className="rounded-none drop-shadow-sm"
               onClick={() => handleEditClick(params.row)}
+              disabled={submitStatus === "loading"}
             >
               Edit
             </Button>
@@ -155,6 +161,7 @@ export default function RequestTypeDatatable({ data, isLoading }) {
               color="red"
               className="rounded-none drop-shadow-sm"
               onClick={() => handleDeleteClick(params.row)}
+              disabled={submitStatus === "loading"}
             >
               Delete
             </Button>
@@ -179,8 +186,10 @@ export default function RequestTypeDatatable({ data, isLoading }) {
 
   const handleDeleteClick = (row) => {
     const id = row.id;
+    setSubmitStatus("loading");
     try {
       AdminService.deleteRequestType(id);
+
       setTimeout(() => {
         handleEditCancel();
         mutate("requestTypes");
@@ -188,6 +197,8 @@ export default function RequestTypeDatatable({ data, isLoading }) {
     } catch (error) {
       const err_response = error?.response?.data;
       console.log(err_response);
+    } finally {
+      setSubmitStatus(null);
     }
   };
 
@@ -201,6 +212,7 @@ export default function RequestTypeDatatable({ data, isLoading }) {
     console.log(data);
     const id = data.id;
     delete data.id;
+    setSubmitStatus("loading");
     try {
       AdminService.editRequestType(id, data);
       setTimeout(() => {
@@ -210,6 +222,8 @@ export default function RequestTypeDatatable({ data, isLoading }) {
     } catch (error) {
       const err_response = error?.response?.data;
       console.log(err_response);
+    } finally {
+      setSubmitStatus(null);
     }
   };
 
@@ -246,7 +260,7 @@ export default function RequestTypeDatatable({ data, isLoading }) {
         disableRowSelectionOnClick
         loading={isLoading}
         onCellClick={(params) => {
-          params.field === "action" || params.row.name === "Other"
+          params.field === "action" || params.row.name === "Other" || isEditing
             ? null
             : handleCellClick(params.row);
         }}
