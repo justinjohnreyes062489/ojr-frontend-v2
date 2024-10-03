@@ -24,7 +24,9 @@ const TicketHistory = ({ data }) => {
               className={`${!isLastItem ? "h-24" : "h-20"} rounded-none`}
               key={index}
             >
-              {!isLastItem ? <TimelineConnector className="!w-[78px]" /> : null}
+              {!isLastItem ? (
+                <TimelineConnector className="!w-[78px] [&>span]:bg-blue-gray-800 " />
+              ) : null}
               <TimelineHeader className="rounded-none relative  border border-blue-gray-50 bg-white py-3 pl-4 pr-8 shadow-lg shadow-blue-gray-900/5">
                 <TimelineIcon className="p-0 bg-transparent" variant="ghost">
                   <Typography variant="small" className="font-semibold">

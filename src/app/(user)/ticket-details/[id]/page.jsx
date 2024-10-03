@@ -22,8 +22,6 @@ import { TicketDetailsForm } from "@/components/tickets/user-ticket-details";
 
 const TicketDetails = ({ params }) => {
   const { id } = params;
-  console.log(id);
-  const [dataDetail, setDataDetail] = useState(null);
 
   return (
     <>

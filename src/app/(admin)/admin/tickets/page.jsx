@@ -92,7 +92,7 @@ const AdminTickets = () => {
   return (
     <>
       <main className="flex min-h-screen flex-row gap-5 justify-center items-start ">
-        <Card className=" h-full w-full min-w-[50dvw] max-w-[70dvw]  bg-blue-gray-500/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10  shadow-none p-3">
+        <Card className=" h-full w-full min-w-[50dvw] max-w-[70dvw]  bg-white/80 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10  shadow-none p-3">
           <CardHeader
             floated={false}
             shadow={false}
@@ -102,7 +102,7 @@ const AdminTickets = () => {
               <div>
                 <Typography
                   variant="h5"
-                  className="text-blue-gray-200 uppercase"
+                  className="text-blue-gray-900 uppercase"
                 >
                   Dashboard
                 </Typography>

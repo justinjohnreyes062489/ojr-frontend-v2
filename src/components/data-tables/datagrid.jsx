@@ -3,6 +3,7 @@ import { DataGrid } from "@mui/x-data-grid";
 import Paper from "@mui/material/Paper";
 import moment from "moment";
 import { useRouter } from "next/navigation";
+import { StatusType } from "@/enums/roles";
 
 const paginationModel = { page: 0, pageSize: 10 };
 
@@ -34,11 +35,18 @@ export default function DataTable({
       minWidth: 150,
 
       renderCell: (params) => {
+        const status = params?.row.status;
         // You can access the row data using params.row
         return (
           <div>
             <div className="flex flex-row justify-start gap-1 items-center">
-              <span>{params.row?.status}</span>
+              <span
+                className={`font-semibold ${
+                  status === StatusType.NEW ? "text-orange-800" : null
+                }`}
+              >
+                {params.row?.status}
+              </span>
               {params?.row?.status === "COMPLETED" ? (
                 <>
                   <span className="flex  justify-center items-center">
@@ -47,7 +55,7 @@ export default function DataTable({
                         xmlns="http://www.w3.org/2000/svg"
                         fill="currentColor"
                         viewBox="0 0 24 24"
-                        class="cursor-pointer text-yellow-700 w-4 h-4 mb-0.5 mr-0.5"
+                        class="cursor-pointer text-light-blue-800 w-4 h-4 mb-0.5 mr-0.5"
                       >
                         <path
                           d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"
@@ -174,7 +182,7 @@ export default function DataTable({
           borderRadius: "0px",
           border: "none",
           "& .MuiDataGrid-cell.Mui-selected": {
-            backgroundColor: "rgba(0, 0, 0, 0.08)", // Highlight selected cell
+            backgroundColor: "black", // Highlight selected cell
           },
           ".MuiDataGrid-cell:hover": {
             backgroundColor: "rgba(0, 0, 0, 0.1)",
@@ -182,63 +190,72 @@ export default function DataTable({
           },
 
           "& .MuiDataGrid-columnHeader": {
-            backgroundColor: "black",
+            backgroundColor: "rgb(25 118 210)",
             color: "white",
             borderRadius: "0px !important",
             overflow: "hidden",
           },
           "& .MuiDataGrid-columnHeader .MuiDataGrid-sortIcon": {
-            color: "white", // Default color for icons
+            color: "black", // Default color for icons
           },
           "& .MuiDataGrid-columnHeader .MuiDataGrid-sortIcon:hover": {
-            color: "white", // Color when hovering over the icon
+            color: "black", // Color when hovering over the icon
           },
           "& .MuiDataGrid-columnHeader .MuiDataGrid-sortIcon.Mui-active": {
-            color: "white", // Color when the icon is active (clicked)
+            color: "black", // Color when the icon is active (clicked)
           },
           "& .MuiDataGrid-cell": {
-            color: "white",
+            color: "black",
           },
 
           "& .MuiDataGrid-footerContainer": {
-            color: "white",
+            color: "black",
           },
           "& .MuiDataGrid-footerPagination": {
-            color: "white",
+            color: "black",
           },
           "& .MuiDataGrid-root": {
-            backgroundColor: "#e0e0e0", // Change the color of the empty space around the grid
+            backgroundColor: "black", // Change the color of the empty space around the grid
           },
           "& .MuiPaginationItem-root svg": {
-            color: "#fff", // Change color of pagination arrows
+            color: "black", // Change color of pagination arrows
           },
           "& .MuiPagination-ul": {
-            color: "#fff", // Change text color for pagination items
+            color: "black", // Change text color for pagination items
           },
           "& .MuiPagination-select": {
-            color: "#fff", // Pagination dropdown text color
+            color: "black", // Pagination dropdown text color
           },
           "& .MuiSelect-icon": {
-            color: "#fff", // Dropdown arrow icon color
+            color: "black", // Dropdown arrow icon color
           },
           "& .MuiInputBase-root": {
-            color: "#fff", // Text color for the input fields
+            color: "black", // Text color for the input fields
             "& .MuiInputBase-input": {
-              color: "#fff", // Ensures input text color is white
+              color: "black", // Ensures input text color is white
             },
           },
           "& .MuiTablePagination-actions": {
             "& .MuiIconButton-root": {
-              color: "#fff", // Color for the pagination action buttons (arrows)
+              color: "black", // Color for the pagination action buttons (arrows)
             },
             "& .MuiSelect-icon": {
-              color: "#fff", // Color for the pagination dropdown arrow icon
+              color: "black", // Color for the pagination dropdown arrow icon
             },
           },
           "& .MuiTablePagination-select": {
             "& .MuiInputBase-input": {
-              color: "#fff", // Text color inside the select input
+              color: "black", // Text color inside the select input
             },
+          },
+          "& .MuiTablePagination-selectLabel": {
+            color: "black", // Change label color
+          },
+          "& .MuiTablePagination-displayedRows": {
+            color: "black", // Change label color
+          },
+          "& .MuiDataGrid-cell": {
+            borderBottom: "1px solid rgb(38 50 56)", // Change row separator color
           },
         }}
       />

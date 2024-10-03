@@ -48,21 +48,21 @@ export function NavAside() {
   console.log(pathname.replace(/\/\d+$/, ""));
 
   return (
-    <Card className="fixed h-[calc(100vh-2rem)] w-full max-w-[20rem] p-4 mt-2 shadow-xl bg-blue-gray-500/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 shadow-blue-gray-900/5">
+    <Card className="fixed h-[calc(100vh-2rem)] w-full max-w-[20rem] p-4 mt-2 shadow-xl bg-white/85 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 shadow-blue-gray-900/5">
       <div className="mb-2 p-4">
-        <Typography variant="h5" className="text-blue-gray-100">
+        <Typography variant="h5" className="text-blue-gray-900">
           Admin
         </Typography>
       </div>
-      <List className="!text-blue-gray-100 [&_button]:text-white">
+      <List className="!text-blue-gray-900 [&_button]:text-white">
         <ListItem
           onClick={() => {
             setOpen(false);
             router.push("/admin/tickets");
           }}
-          className={`${
+          className={`hover:bg-blue-500 hover:text-white focus:bg-blue-500 focus:text-white !active:bg-blue-500 ${
             pathname === "/admin/tickets" &&
-            "bg-white text-black pointer-events-none"
+            "bg-blue-600 text-white pointer-events-none"
           }`}
         >
           <ListItemPrefix>
@@ -75,9 +75,9 @@ export function NavAside() {
             setOpen(false);
             router.push("/admin/users");
           }}
-          className={`${
+          className={`hover:bg-blue-500 hover:text-white focus:bg-blue-500 focus:text-white !active:bg-blue-500 ${
             pathname.replace(/\/\d+$/, "") === "/admin/users" &&
-            "bg-white text-black pointer-events-none"
+            "bg-blue-600 text-white pointer-events-none"
           }`}
         >
           <ListItemPrefix>
@@ -86,42 +86,45 @@ export function NavAside() {
           Users Management
         </ListItem>
         <Accordion
+          className="group "
           open={open === 1}
           icon={
             <ChevronDownIcon
               strokeWidth={2.5}
-              className={`mx-auto h-4 w-4 transition-transform ${
+              className={`mx-auto text-blue-gray-900 group-hover:text-white  h-4 w-4 transition-transform ${
                 open === 1 ? "rotate-180" : ""
               }`}
             />
           }
         >
           <ListItem
-            className={`p-0 group  hover:text-black ${
-              pathname.replace(/\/\d+$/, "") === "/admin/request-types" &&
-              "bg-white [&_button]:text-black [&_p]:text-black"
+            className={`p-0 group [&_button]:text-white [&_p]:text-black  hover:bg-blue-600 !hover:text-white ${
+              pathname.replace(/\/\d+$/, "") === "/admin/request-types" ||
+              pathname.replace(/\/\d+$/, "") === "/admin/divisions"
+                ? " bg-blue-600 [&_p]:text-white [&_svg]:text-white "
+                : null
             }`}
             selected={open === 1}
           >
             <AccordionHeader
               onClick={() => handleOpen(1)}
-              className={`border-b-0 p-3 `}
+              className={`border-b-0 p-3 text-white`}
             >
               <ListItemPrefix className="">
-                <QueueListIcon className="h-5 w-5" />
+                <QueueListIcon className="h-5 w-5 text-blue-gray-900 group-hover:text-white" />
               </ListItemPrefix>
-              <Typography className="text-blue-gray-100  group-hover:text-black mr-auto font-normal">
+              <Typography className="text-blue-gray-900  group-hover:text-white mr-auto font-normal">
                 Services
               </Typography>
             </AccordionHeader>
           </ListItem>
           <AccordionBody className="py-1">
-            <List className="p-0 text-blue-gray-100">
+            <List className="p-0 text-blue-gray-900">
               <ListItem
                 onClick={() => router.push("/admin/request-types")}
-                className={`${
+                className={`hover:bg-blue-500 hover:text-white focus:bg-blue-500 focus:text-white ${
                   pathname.replace(/\/\d+$/, "") === "/admin/request-types" &&
-                  "bg-white text-black pointer-events-none"
+                  "bg-blue-600 text-white pointer-events-none"
                 }`}
               >
                 <ListItemPrefix>
@@ -130,9 +133,9 @@ export function NavAside() {
                 Request Types
               </ListItem>
               <ListItem
-                className={`${
+                className={`hover:bg-blue-500 hover:text-white focus:bg-blue-500 focus:text-white ${
                   pathname.replace(/\/\d+$/, "") === "/admin/divisions" &&
-                  "bg-white text-black pointer-events-none"
+                  "bg-blue-600 text-white pointer-events-none"
                 }`}
                 onClick={() => {
                   router.push("/admin/divisions");

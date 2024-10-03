@@ -19,14 +19,15 @@ import AdminService from "@/services/admin.services";
 import UserService from "@/services/user.services";
 import useSWR, { useSWRConfig } from "swr";
 import { useRouter } from "next/navigation";
+import Moment from "react-moment";
 
 export const TicketDetailsForm = ({ id, admin = false }) => {
+  const router = useRouter();
   const { mutate } = useSWRConfig();
   const [rated, setRated] = useState(null);
   const [data, setData] = useState(null);
 
   const getTicketDetails = async () => {
-    const router = useRouter();
     const response = await UserService.ticketDetails(id);
     setData(response.data);
   };
@@ -36,8 +37,8 @@ export const TicketDetailsForm = ({ id, admin = false }) => {
     const params = { rate: e };
     try {
       await UserService.patchTicketRate(id, params);
-      getTicketDetails();
       router.push("/user-dashboard");
+      getTicketDetails();
     } catch (error) {
       console.log(error);
     }
@@ -50,7 +51,7 @@ export const TicketDetailsForm = ({ id, admin = false }) => {
   console.log(data?.rate);
 
   return (
-    <div className="mt-[5rem]">
+    <div className="mt-[10rem]">
       <Breadcrumbs
         separator={
           <ArrowLongRightIcon
@@ -68,10 +69,10 @@ export const TicketDetailsForm = ({ id, admin = false }) => {
         </Link>
         <p className="opacity-60 text-white  cursor-default"> Ticket #{id}</p>
       </Breadcrumbs>
-      <Card className="p-5 min-w-[30dvw] max-w-[50dvw] flex flex-col gap-1 bg-blue-gray-500/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md ">
+      <Card className="p-5 min-w-[30dvw] max-w-[50dvw] flex flex-col gap-1 bg-white/45 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md ">
         <Typography
           variant="h2"
-          className="text-blue-gray-100 drop-shadow-md mb-2"
+          className="text-blue-gray-900 drop-shadow-md mb-2"
         >
           Ticket #{id}
         </Typography>
@@ -79,14 +80,14 @@ export const TicketDetailsForm = ({ id, admin = false }) => {
         <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
           <Typography
             variant="leading"
-            className="text-blue-gray-100 max-w-28 drop-shadow-md"
+            className="text-blue-gray-900 max-w-28 drop-shadow-md"
           >
             Request Type:
           </Typography>
 
           <Typography
             variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
+            className="text-blue-gray-900 drop-shadow-md"
           >
             {data?.request_type}
           </Typography>
@@ -94,14 +95,14 @@ export const TicketDetailsForm = ({ id, admin = false }) => {
         <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
           <Typography
             variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
+            className="text-blue-gray-900 drop-shadow-md"
           >
             Request SubType:
           </Typography>
 
           <Typography
             variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
+            className="text-blue-gray-900 drop-shadow-md"
           >
             {data?.request_subtype}
           </Typography>
@@ -110,13 +111,13 @@ export const TicketDetailsForm = ({ id, admin = false }) => {
         <div class="mb-2 grid grid-cols-[15rem__1fr]  gap-4  bg-transparent text-wrap break-all">
           <Typography
             variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
+            className="text-blue-gray-900 drop-shadow-md"
           >
             Description:
           </Typography>
           <Typography
             variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
+            className="text-blue-gray-900 drop-shadow-md"
           >
             {data?.subtype_description || "N/A"}
           </Typography>
@@ -124,7 +125,7 @@ export const TicketDetailsForm = ({ id, admin = false }) => {
         <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
           <Typography
             variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
+            className="text-blue-gray-900 drop-shadow-md"
           >
             Postfile:{" "}
           </Typography>
@@ -134,88 +135,117 @@ export const TicketDetailsForm = ({ id, admin = false }) => {
               data?.post_files.map((file, index) => (
                 <Typography
                   variant="leading"
-                  className="text-blue-gray-100 drop-shadow-md"
+                  className="text-blue-gray-900 drop-shadow-md"
                 >
                   <Link
                     key={index}
                     href={file?.post_file}
                     target="_blank"
                     rel="noopener noreferrer"
+                    className="text-blue-800 underline"
                   >
                     Attachment File # {index + 1}
                   </Link>
                 </Typography>
               ))
             ) : (
-              <Typography>N/A</Typography>
+              <Typography className="text-blue-gray-900">N/A</Typography>
             )}
           </div>
         </div>
         <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
           <Typography
             variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
+            className="text-blue-gray-900 drop-shadow-md"
           >
             Status:
           </Typography>
 
           <Typography
             variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
+            className="text-amber-900 drop-shadow-md font-semibold"
           >
             {data?.status}
           </Typography>
         </div>
-        <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center  bg-transparent">
-          <Typography
-            variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
-          >
-            Difficulty:
-          </Typography>
+        {!data?.status === StatusType.NEW ? (
+          <>
+            {" "}
+            <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center  bg-transparent">
+              <Typography
+                variant="leading"
+                className="text-blue-gray-900 drop-shadow-md"
+              >
+                Difficulty:
+              </Typography>
 
-          <Typography
-            variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
-          >
-            {data?.difficulty || "N/A"}
-          </Typography>
-        </div>
+              <Typography
+                variant="leading"
+                className="text-blue-gray-900 drop-shadow-md"
+              >
+                {data?.difficulty || "N/A"}
+              </Typography>
+            </div>
+            <div class=" grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+              <Typography
+                variant="leading"
+                className="text-blue-gray-900 drop-shadow-md"
+              >
+                Remarks:
+              </Typography>
+              <Typography
+                variant="leading"
+                className="text-blue-gray-900 drop-shadow-md break-all text-wrap"
+              >
+                {data?.remarks || "N/A"}
+              </Typography>
+            </div>
+          </>
+        ) : null}
+
         <div class=" grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
           <Typography
             variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
+            className="text-blue-gray-900 drop-shadow-md"
           >
-            Remarks:
+            Deadline:
           </Typography>
           <Typography
             variant="leading"
-            className="text-blue-gray-100 drop-shadow-md break-all text-wrap"
+            className="!text-blue-gray-900 drop-shadow-md break-all text-wrap"
           >
-            {data?.remarks || "N/A"}
+            {data?.date_deadline ? (
+              <Moment
+                format="D MMM YYYY, h:mm A"
+                date={data?.date_deadline}
+              ></Moment>
+            ) : (
+              "N/A"
+            )}
           </Typography>
         </div>
-
-        <div class="mb-2 grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
-          <Typography
-            variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
-          >
-            Rate:
-          </Typography>
-          {data ? (
-            <Rating
-              value={data?.rate}
-              onChange={handleRate}
-              readonly={data?.rate !== null}
-            />
-          ) : null}
-        </div>
+        {data?.status === "COMPLETED" ? (
+          <div class="mb-2 grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+            <Typography
+              variant="leading"
+              className="text-blue-gray-900 drop-shadow-md"
+            >
+              Rate:
+            </Typography>
+            {data ? (
+              <Rating
+                value={data?.rate}
+                onChange={handleRate}
+                readonly={data?.rate !== null}
+              />
+            ) : null}
+          </div>
+        ) : null}
 
         <div>
           <Typography
             variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
+            className="text-blue-gray-900 drop-shadow-md"
           >
             Ticket History:
           </Typography>

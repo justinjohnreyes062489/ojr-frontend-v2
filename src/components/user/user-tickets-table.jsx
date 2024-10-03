@@ -88,14 +88,14 @@ export default function UserTicketsTable() {
       >
         <div className="mb-5 flex items-center justify-between gap-8">
           <div>
-            <Typography variant="h5" className="text-blue-gray-200">
+            <Typography variant="h5" className="text-blue-gray-900 uppercase">
               Dashboard
             </Typography>
           </div>
           <div>
             {!tickets_data?.has_pending_rate ? (
               <Button
-                className="flex items-center gap-3 rounded-none"
+                className="flex items-center gap-3 rounded-none bg-green-700"
                 size="sm"
                 onClick={() => {
                   const params = new URLSearchParams();
@@ -106,7 +106,8 @@ export default function UserTicketsTable() {
                   router.push(`/add-ticket?${params.toString()}`);
                 }}
               >
-                <TicketIcon strokeWidth={2} className="h-4 w-4" /> Add Ticket
+                <TicketIcon strokeWidth={2} className="h-4 w-4" /> Request
+                Ticket
               </Button>
             ) : (
               <Button

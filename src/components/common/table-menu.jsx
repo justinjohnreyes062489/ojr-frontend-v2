@@ -5,15 +5,15 @@ import React from "react";
 const TABS = [
   {
     label: "All",
-    value: "all",
+    value: "ALL",
   },
   {
-    label: "Pending",
-    value: "PENDING",
+    label: "New",
+    value: "NEW",
   },
   {
-    label: "Ongoing",
-    value: "ONGOING",
+    label: "In Progress",
+    value: "INPROGRESS",
   },
   {
     label: "Completed",
@@ -31,20 +31,20 @@ const TableMenu = ({
     <div className="flex flex-col gap-2">
       <Button
         size="sm"
-        className="rounded-none max-w-36 relative self-end"
+        className="rounded-none max-w-36 relative self-end bg-blue-700"
         onClick={handleExport}
       >
         Export Data
       </Button>
       <div className="flex flex-col items-center justify-between gap-5 md:flex-row ">
         <Tabs
-          className="w-full md:w-max [&_ul]:!bg-transparent  [&_li]:!text-blue-gray-200"
+          className="w-full md:max-w-[30rem] [&_ul]:!bg-transparent  [&_li]:!text-blue-gray-900"
           value={activeTab}
         >
           <TabsHeader
             indicatorProps={{
               className:
-                "bg-transparent border-b-2 border-blue-500 shadow-none rounded-none",
+                "bg-transparent border-b-2 border-blue-800 shadow-none rounded-none",
             }}
           >
             {TABS.map(({ label, value }) => {
@@ -64,9 +64,9 @@ const TableMenu = ({
           <Input
             label="Search"
             icon={
-              <MagnifyingGlassIcon className="h-5 w-5 text-blue-gray-200" />
+              <MagnifyingGlassIcon className="h-5 w-5 text-blue-gray-900" />
             }
-            color="white"
+            color="black"
             onChange={handleInput}
           />
         </div>

@@ -293,28 +293,6 @@ export const StaffTicketDetailsForm = ({ id, admin = false }) => {
               {data?.assigned_to}
             </Typography>
           </div> */}
-            <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
-              <Typography
-                variant="leading"
-                className="text-blue-gray-100 max-w-34 drop-shadow-md"
-              >
-                Deadline:
-              </Typography>
-
-              <Typography
-                variant="leading"
-                className="text-blue-gray-100 drop-shadow-md"
-              >
-                {data?.date_deadline ? (
-                  <Moment
-                    format="D MMM YYYY, h:mm A"
-                    date={data?.date_deadline}
-                  ></Moment>
-                ) : (
-                  "N/A"
-                )}
-              </Typography>
-            </div>
 
             <SubmitButton
               buttonText={"Resolve"}

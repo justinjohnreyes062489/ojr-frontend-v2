@@ -178,8 +178,11 @@ const AddTicket = () => {
           </Breadcrumbs>
 
           <ToastContainer />
-          <Card className="flex flex-col gap-2 justify-center w-[min(95vw,50rem)] p-5  h-full  bg-blue-gray-500/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 border shadow-md border-gray-100/20">
-            <Typography color="white" variant="lead" className="drop-shadow-sm">
+          <Card className="flex flex-col gap-2 justify-center w-[min(95vw,50rem)] p-5  h-full  bg-white/45 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 border shadow-md border-gray-100/20">
+            <Typography
+              variant="lead"
+              className="font-semibold text-blue-gray-900 drop-shadow-sm uppercase"
+            >
               Add Ticket
             </Typography>
 
@@ -201,11 +204,11 @@ const AddTicket = () => {
             </div>
             <form
               onSubmit={handleSubmit(onSubmit)}
-              className="flex gap-3 flex-col [&_label]:!text-blue-gray-100 [&_span]:!text-blue-gray-100  [&_ul_li]:!text-black [&_ul]:backdrop-blur-lg [&_ul]:backdrop-filter [&_ul]:bg-opacity-85"
+              className="flex gap-3 flex-col [&_label]:!text-blue-gray-900 [&_span]:!text-blue-gray-900  [&_ul_li]:!text-black [&_ul]:backdrop-blur-lg [&_ul]:backdrop-filter [&_ul]:bg-opacity-95"
             >
               {data ? (
                 <Select
-                  color="blue-gray"
+                  color="black"
                   variant="standard"
                   size="lg"
                   label="Type of Request*"
@@ -278,7 +281,7 @@ const AddTicket = () => {
                 } transition-all duration-200 ease-in  `}
               >
                 <div
-                  className={` [&_input]:!text-blue-gray-100 overflow-hidden ${
+                  className={` [&_input]:!text-blue-gray-900 overflow-hidden ${
                     otherField && "py-1"
                   }   `}
                 >
@@ -286,7 +289,7 @@ const AddTicket = () => {
                     variant="standard"
                     label="Input for Other*"
                     placeholder=""
-                    color="white"
+                    color="black"
                     className=""
                     {...register("other_input")}
                   />
@@ -296,12 +299,12 @@ const AddTicket = () => {
               <div class="">
                 <div class="relative w-full min-w-[200px]">
                   <textarea
-                    class="peer h-full min-h-[100px] w-full resize-none rounded-none border border-blue-gray-200 border-t-transparent bg-transparent px-3 py-2.5 font-sans text-sm font-normal text-blue-gray-100 outline outline-0 transition-all placeholder-shown:border placeholder-shown:border-blue-gray-200 placeholder-shown:border-t-blue-gray-200 focus:border-1 focus:border-white focus:border-t-transparent focus:outline-0 disabled:resize-none disabled:border-0 disabled:bg-blue-gray-50"
+                    class="peer h-full min-h-[100px] w-full resize-none rounded-none border border-blue-gray-900 border-t-transparent bg-transparent px-3 py-2.5 font-sans text-sm font-normal text-blue-gray-900 outline outline-0 transition-all placeholder-shown:border placeholder-shown:border-blue-gray-900 placeholder-shown:border-t-blue-gray-900 focus:border-1 focus:border-blue-gray-900 focus:border-t-transparent focus:outline-0 disabled:resize-none disabled:border-0 disabled:bg-blue-gray-50"
                     placeholder=""
                     {...register("subtype_description", { required: true })}
                     required
                   ></textarea>
-                  <label class="before:content[' '] after:content[' '] pointer-events-none absolute left-0 -top-1.5 flex h-full w-full select-none text-[11px] font-normal leading-tight text-white transition-all before:pointer-events-none before:mt-[6.5px] before:mr-1 before:box-border before:block before:h-1.5 before:w-2.5 before:rounded-none before:border-t before:border-l before:border-blue-gray-200 before:transition-all after:pointer-events-none after:mt-[6.5px] after:ml-1 after:box-border after:block after:h-1.5 after:w-2.5 after:flex-grow after:rounded-none after:border-t after:border-r after:border-blue-gray-200 after:transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:leading-[3.75] peer-placeholder-shown:text-blue-gray-500 peer-placeholder-shown:before:border-transparent peer-placeholder-shown:after:border-transparent peer-focus:text-[11px] peer-focus:leading-tight peer-focus:text-white peer-focus:before:border-t-1 peer-focus:before:border-l-1 peer-focus:before:border-white peer-focus:after:border-t-1 peer-focus:after:border-r-1 peer-focus:after:border-white peer-disabled:text-transparent peer-disabled:before:border-transparent peer-disabled:after:border-transparent peer-disabled:peer-placeholder-shown:text-white">
+                  <label class="before:content[' '] after:content[' '] pointer-events-none absolute left-0 -top-1.5 flex h-full w-full select-none text-[12px] font-normal leading-tight text-blue-gray-900 transition-all before:pointer-events-none before:mt-[6.5px] before:mr-1 before:box-border before:block before:h-1.5 before:w-2.5 before:rounded-none before:border-t before:border-l before:border-blue-gray-900 before:transition-all after:pointer-events-none after:mt-[6.5px] after:ml-1 after:box-border after:block after:h-1.5 after:w-2.5 after:flex-grow after:rounded-none after:border-t after:border-r after:border-blue-gray-900 after:transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:leading-[3.75] peer-placeholder-shown:text-blue-gray-900 peer-placeholder-shown:before:border-transparent peer-placeholder-shown:after:border-transparent peer-focus:text-[11px] peer-focus:leading-tight peer-focus:text-blue-gray-900 peer-focus:before:border-t-1 peer-focus:before:border-l-1 peer-focus:before:border-blue-gray-900 peer-focus:after:border-t-1 peer-focus:after:border-r-1 peer-focus:after:border-blue-gray-900 peer-disabled:text-transparent peer-disabled:before:border-transparent peer-disabled:after:border-transparent peer-disabled:peer-placeholder-shown:text-white">
                     Request Details
                   </label>
                 </div>
@@ -315,7 +318,7 @@ const AddTicket = () => {
                   Upload file (Optional)
                 </label>
                 <input
-                  className="file:h-8 file:border rounded-sm file:shadow-sm file:border-none file:bg-black file:text-md file:text-white block w-full text-sm text-blue-gray-100 border border-gray-300  cursor-pointer bg-white/10 backdrop-filter backdrop-blur-md bg-opacity-10 dark:text-gray-400 focus:outline-none"
+                  className="file:h-8 file:border rounded-sm file:shadow-sm file:border-none file:bg-blue-700 file:text-md file:text-white block w-full text-sm text-blue-gray-900 border border-gray-800  cursor-pointer bg-white/10 backdrop-filter backdrop-blur-md bg-opacity-10 dark:text-gray-400 focus:outline-none"
                   aria-describedby="file_input_help"
                   id="file_input"
                   type="file"
@@ -323,17 +326,17 @@ const AddTicket = () => {
                   multiple
                 />
                 <p
-                  class="mt-1 text-sm text-gray-500 dark:text-gray-300"
+                  class="mt-1 text-sm text-gray-900 dark:text-gray-900"
                   id="file_input_help"
                 >
-                  SVG, PNG, JPG or GIF (MAX. 800x400px).
+                  PNG, JPG or PDF (MAX.5MB, Pic.Format: 800x400px).
                 </p>
               </div>
 
               <Button
                 type="submit"
                 color="black"
-                className="rounded-none bg-black flex justify-center gap-2 transition-all duration-300"
+                className="rounded-none bg-blue-700 flex justify-center gap-2 transition-all duration-300"
                 disabled={["loading", "success"].includes(submitStatus)}
               >
                 {submitStatus === "loading" ? (

@@ -4,10 +4,15 @@ import { ArrowLongRightIcon } from "@heroicons/react/24/solid";
 import {
   Alert,
   Breadcrumbs,
+  Button,
   Card,
+  CardBody,
+  Collapse,
+  Input,
   Option,
   Rating,
   Select,
+  Textarea,
   Typography,
 } from "@material-tailwind/react";
 
@@ -18,6 +23,7 @@ import SubmitButton from "../widgets/buttons";
 import { useRouter } from "next/navigation";
 import TicketHistory from "./ticket-history";
 import Moment from "react-moment";
+import { StatusType } from "@/enums/roles";
 
 export const AdminTicketDetailsForm = ({
   id,
@@ -29,6 +35,8 @@ export const AdminTicketDetailsForm = ({
   const { register, handleSubmit, setValue, reset } = useForm();
   const [showAlert, setShowAlert] = useState(null);
   const [submitStatus, setSubmitStatus] = useState(null);
+  const [submitCancelStatus, setSubmitCancelStatus] = useState(null);
+  const [open, setOpen] = useState(false);
 
   const handleChangeStaff = (e) => {
     console.log(e);
@@ -38,6 +46,34 @@ export const AdminTicketDetailsForm = ({
   const handleChangeDifficulty = (e) => {
     console.log(e);
     setValue("difficulty", e);
+  };
+
+  const onCancelSubmit = async (formData) => {
+    setSubmitCancelStatus("LOADING");
+    console.log(formData);
+    const hasRequiredProps =
+      formData.hasOwnProperty("cancel_reason") &&
+      formData.cancel_reason !== null;
+
+    if (!hasRequiredProps) {
+      setShowAlert("Check Required Fields!");
+      setSubmitCancelStatus(null);
+      return;
+    }
+    // try {
+    //   const response = await AdminService.cancelAdminTicket(id, formData);
+    //   setSubmitCancelStatus("SUCCESS");
+    //   setTimeout(() => {
+    //     setSubmitCancelStatus(null);
+    //     setShowAlert(null);
+    //     router.push("/admin/tickets");
+    //   }, 1200);
+
+    //   return response.data;
+    // } catch (error) {
+    //   setSubmitCancelStatus(null);
+    //   console.log(error?.response?.status);
+    // }
   };
 
   const onSubmit = async (formData) => {
@@ -87,7 +123,7 @@ export const AdminTicketDetailsForm = ({
   }, [data, setValue]);
 
   return (
-    <div className="mt-[5rem]">
+    <div className="mt-[1rem]">
       <Breadcrumbs
         separator={
           <ArrowLongRightIcon
@@ -105,10 +141,11 @@ export const AdminTicketDetailsForm = ({
         </Link>
         <p className="opacity-60 text-white  cursor-default"> Ticket #{id}</p>
       </Breadcrumbs>
-      <Card className="p-5 min-w-[35dvw] max-w-[50dvw] flex flex-col gap-2 bg-blue-gray-500/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md ">
+
+      <Card className="p-5 min-w-[35dvw] max-w-[50dvw] flex flex-col gap-2 bg-white/80 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md ">
         <Typography
           variant="h2"
-          className="text-blue-gray-100 drop-shadow-md mb-2"
+          className="text-blue-gray-900 drop-shadow-md mb-2"
         >
           Ticket #{id}
         </Typography>
@@ -131,14 +168,14 @@ export const AdminTicketDetailsForm = ({
         <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
           <Typography
             variant="leading"
-            className="text-blue-gray-100 max-w-28 drop-shadow-md"
+            className="text-blue-gray-900 max-w-28 drop-shadow-md"
           >
             Requester:
           </Typography>
 
           <Typography
             variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
+            className="text-blue-gray-900 drop-shadow-md"
           >
             {data?.user?.first_name} {data?.user?.last_name}
           </Typography>
@@ -147,14 +184,14 @@ export const AdminTicketDetailsForm = ({
         <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
           <Typography
             variant="leading"
-            className="text-blue-gray-100 max-w-28 drop-shadow-md"
+            className="text-blue-gray-900 max-w-28 drop-shadow-md"
           >
             Division:
           </Typography>
 
           <Typography
             variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
+            className="text-blue-gray-900 drop-shadow-md"
           >
             {data?.user?.division}
           </Typography>
@@ -162,14 +199,14 @@ export const AdminTicketDetailsForm = ({
         <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
           <Typography
             variant="leading"
-            className="text-blue-gray-100 max-w-28 drop-shadow-md"
+            className="text-blue-gray-900 max-w-28 drop-shadow-md"
           >
             Request Type:
           </Typography>
 
           <Typography
             variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
+            className="text-blue-gray-900 drop-shadow-md"
           >
             {data?.request_type}
           </Typography>
@@ -177,14 +214,14 @@ export const AdminTicketDetailsForm = ({
         <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
           <Typography
             variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
+            className="text-blue-gray-900 drop-shadow-md"
           >
             Request SubType:
           </Typography>
 
           <Typography
             variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
+            className="text-blue-gray-900 drop-shadow-md"
           >
             {data?.request_subtype}
           </Typography>
@@ -193,13 +230,13 @@ export const AdminTicketDetailsForm = ({
         <div class="mb-2 grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
           <Typography
             variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
+            className="text-blue-gray-900 drop-shadow-md"
           >
             Description:
           </Typography>
           <Typography
             variant="leading"
-            className="text-blue-gray-100 drop-shadow-md  break-all text-wrap"
+            className="!text-blue-gray-900 drop-shadow-md  break-all text-wrap"
           >
             {data?.subtype_description || "N/A"}
           </Typography>
@@ -207,7 +244,7 @@ export const AdminTicketDetailsForm = ({
         <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
           <Typography
             variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
+            className="text-blue-gray-900 drop-shadow-md"
           >
             Postfile:{" "}
           </Typography>
@@ -216,13 +253,14 @@ export const AdminTicketDetailsForm = ({
               data?.post_files.map((file, index) => (
                 <Typography
                   variant="leading"
-                  className="text-blue-gray-100 drop-shadow-md"
+                  className="text-blue-gray-900 drop-shadow-md"
                 >
                   <Link
                     key={index}
                     href={file?.post_file}
                     target="_blank"
                     rel="noopener noreferrer"
+                    className="text-blue-800 underline"
                   >
                     Attachment File # {index + 1}
                   </Link>
@@ -233,134 +271,167 @@ export const AdminTicketDetailsForm = ({
             )}
           </div>
         </div>
-        {data?.status === "PENDING" || data?.status === "ONGOING" ? (
-          <form
-            className="w-full flex flex-col gap-3"
-            onSubmit={handleSubmit(onSubmit)}
+        <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
+          <Typography
+            variant="leading"
+            className="text-blue-gray-900 drop-shadow-md"
           >
-            <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center  bg-transparent">
-              <Typography
-                variant="leading"
-                className="text-blue-gray-100 drop-shadow-md"
-              >
-                Difficulty:
-              </Typography>
+            Status:
+          </Typography>
 
-              <div
-                className={`min-w-fit w-full  ${
-                  data?.difficulty ? "opacity-50 pointer-events-none" : null
-                } [&_label]:!text-blue-gray-100 [&_label::before]:!rounded-none [&_label::after]:!rounded-none [&_span]:!text-blue-gray-100  [&_ul_li]:!text-black [&_ul_li]:rounded-none [&_ul]:backdrop-blur-lg [&_ul]:rounded-none [&_ul]:backdrop-filter [&_ul]:bg-opacity-85`}
-              >
-                <Select
-                  value={data?.difficulty}
-                  color="blue-gray"
-                  size="md"
-                  label="Select Difficulty"
-                  required
-                  className="!rounded-none  "
-                  onChange={handleChangeDifficulty}
+          <Typography
+            variant="leading"
+            className={`text-amber-900 drop-shadow-md font-semibold`}
+          >
+            {data?.status}
+          </Typography>
+        </div>
+        {data?.status === StatusType.NEW ||
+        data?.status === StatusType.INPROGRESS ? (
+          <>
+            <form
+              className="w-full flex flex-col gap-3 mt-2"
+              onSubmit={handleSubmit(onSubmit)}
+            >
+              <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center  bg-transparent">
+                <Typography
+                  variant="leading"
+                  className="text-blue-gray-900 drop-shadow-md"
                 >
-                  <Option value={"SIMPLE"}>SIMPLE</Option>
-                  <Option value={"COMPLEX"}>COMPLEX</Option>
-                </Select>
-              </div>
-            </div>
+                  Difficulty:
+                </Typography>
 
-            <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center  bg-transparent">
-              <Typography
-                variant="leading"
-                className="text-blue-gray-100 drop-shadow-md"
-              >
-                Assigned to:
-              </Typography>
-
-              {staff_data ? (
-                <div className="min-w-fit w-full  [&_label]:!text-blue-gray-100 [&_label::before]:!rounded-none [&_label::after]:!rounded-none [&_span]:!text-blue-gray-100  [&_ul_li]:!text-black [&_ul_li]:rounded-none [&_ul]:backdrop-blur-lg [&_ul]:rounded-none [&_ul]:backdrop-filter [&_ul]:bg-opacity-85">
+                <div
+                  className={`min-w-fit w-full  ${
+                    data?.difficulty ? "opacity-50 pointer-events-none" : null
+                  } [&_label]:!text-blue-gray-900 [&_label::before]:!rounded-none [&_label::after]:!rounded-none [&_span]:!text-blue-gray-900  [&_ul_li]:!text-black [&_ul_li]:rounded-none [&_ul]:backdrop-blur-lg [&_ul]:rounded-none [&_ul]:backdrop-filter [&_ul]:bg-opacity-85`}
+                >
                   <Select
-                    value={data?.assigned_to}
-                    color="blue-gray"
+                    value={data?.difficulty}
+                    color="black"
                     size="md"
-                    label="Select Staff"
+                    label="Select Difficulty"
                     required
-                    className="!rounded-none "
-                    onChange={handleChangeStaff}
+                    className="!rounded-none  "
+                    onChange={handleChangeDifficulty}
                   >
-                    {staff_data?.map((item, index) => (
-                      <Option key={index} value={item.id}>
-                        {item?.first_name} {item?.last_name}
-                      </Option>
-                    ))}
+                    <Option value={"SIMPLE"}>SIMPLE</Option>
+                    <Option value={"COMPLEX"}>COMPLEX</Option>
                   </Select>
                 </div>
-              ) : null}
-            </div>
+              </div>
 
-            <SubmitButton
-              buttonText={"Update"}
-              submitStatus={submitStatus}
-              className={"bg-green-500"}
-              successText={"Staff assignment successful!"}
-            />
-          </form>
+              <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center  bg-transparent">
+                <Typography
+                  variant="leading"
+                  className="text-blue-gray-900 drop-shadow-md"
+                >
+                  Assigned to:
+                </Typography>
+
+                {staff_data ? (
+                  <div className="min-w-fit w-full  [&_label]:!text-blue-gray-900 [&_label::before]:!rounded-none [&_label::after]:!rounded-none [&_span]:!text-blue-gray-900  [&_ul_li]:!text-black [&_ul_li]:rounded-none [&_ul]:backdrop-blur-lg [&_ul]:rounded-none [&_ul]:backdrop-filter [&_ul]:bg-opacity-85">
+                    <Select
+                      value={data?.assigned_to}
+                      color="black"
+                      size="md"
+                      label="Select Staff"
+                      required
+                      className="!rounded-none "
+                      onChange={handleChangeStaff}
+                    >
+                      {staff_data?.map((item, index) => (
+                        <Option key={index} value={item.id}>
+                          {item?.first_name} {item?.last_name}
+                        </Option>
+                      ))}
+                    </Select>
+                  </div>
+                ) : null}
+              </div>
+
+              <div className="flex gap-2 justify-end">
+                <Button
+                  className="rounded-none"
+                  onClick={() => setOpen((cur) => !cur)}
+                >
+                  Cancel Request
+                </Button>
+
+                <SubmitButton
+                  buttonText={"Assign Request"}
+                  submitStatus={submitStatus}
+                  className={"bg-green-500"}
+                  successText={"Staff assignment successful!"}
+                />
+              </div>
+            </form>
+            <div
+              className={`${
+                !open ? "grid grid-rows-[0fr] " : "grid grid-rows-[1fr]  "
+              } transition-all duration-200 ease-in overflow-hidden`}
+            >
+              <div className="overflow-hidden">
+                <form className="mt-2" onSubmit={handleSubmit(onCancelSubmit)}>
+                  <Textarea
+                    {...register("cancel_reason")}
+                    label="Enter Reason for Cancellation"
+                    required
+                  />
+                  <SubmitButton
+                    buttonText={"Submit"}
+                    submitStatus={submitCancelStatus}
+                    className={"bg-black float-right"}
+                    successText={"Success!"}
+                  />
+                </form>
+              </div>
+            </div>
+          </>
         ) : (
           <>
             <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
               <Typography
                 variant="leading"
-                className="text-blue-gray-100 drop-shadow-md"
+                className="text-blue-gray-900 drop-shadow-md"
               >
                 Difficulty:
               </Typography>
 
               <Typography
                 variant="leading"
-                className="text-blue-gray-100 drop-shadow-md"
+                className="text-blue-gray-900 drop-shadow-md"
               >
-                {data?.difficulty}
-              </Typography>
-            </div>
-            <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
-              <Typography
-                variant="leading"
-                className="text-blue-gray-100 drop-shadow-md"
-              >
-                Status:
-              </Typography>
-
-              <Typography
-                variant="leading"
-                className="text-blue-gray-100 drop-shadow-md"
-              >
-                {data?.status}
+                {data?.difficulty || "N/A"}
               </Typography>
             </div>
 
             <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
               <Typography
                 variant="leading"
-                className="text-blue-gray-100 drop-shadow-md"
+                className="text-blue-gray-900 drop-shadow-md"
               >
                 Remarks:
               </Typography>
 
               <Typography
                 variant="leading"
-                className="text-blue-gray-100 drop-shadow-md break-all text-wrap"
+                className="!text-blue-gray-900 drop-shadow-md break-all text-wrap"
               >
-                {data?.remarks || "No Remarks Yet"}
+                {data?.remarks || "N/A"}
               </Typography>
             </div>
             <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
               <Typography
                 variant="leading"
-                className="text-blue-gray-100 max-w-34 drop-shadow-md"
+                className="text-blue-gray-900 max-w-34 drop-shadow-md"
               >
                 Deadline:
               </Typography>
 
               <Typography
                 variant="leading"
-                className="text-blue-gray-100 drop-shadow-md"
+                className="text-blue-gray-900 drop-shadow-md"
               >
                 {data?.date_deadline ? (
                   <Moment
@@ -375,7 +446,7 @@ export const AdminTicketDetailsForm = ({
             <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
               <Typography
                 variant="leading"
-                className="text-blue-gray-100 max-w-34 drop-shadow-md"
+                className="text-blue-gray-900 max-w-34 drop-shadow-md"
               >
                 Rate:
               </Typography>
@@ -387,7 +458,7 @@ export const AdminTicketDetailsForm = ({
         <div>
           <Typography
             variant="leading"
-            className="text-blue-gray-100 drop-shadow-md"
+            className="text-blue-gray-900 drop-shadow-md"
           >
             Ticket History:
           </Typography>

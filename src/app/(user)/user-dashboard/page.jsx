@@ -49,7 +49,7 @@ const UserDashboard = () => {
   return (
     <>
       <main className="flex min-h-screen flex-row gap-5 justify-center items-start ">
-        <Card className="w-72 bg-blue-gray-500/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md mt-[15rem]">
+        <Card className="w-72 bg-white/45 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md mt-[15rem]">
           <CardHeader floated={true} className="-top-10 bg-transparent">
             <img
               src={data?.photo_id ? data?.photo_id : "/default-profile.jpg"}
@@ -57,13 +57,13 @@ const UserDashboard = () => {
             />
           </CardHeader>
           <CardBody className="text-center py-0">
-            <Typography variant="h5" className="mb-1 -mt-5 text-blue-gray-200">
+            <Typography variant="h5" className="mb-1 -mt-5 text-blue-gray-900">
               {data?.first_name + " " + data?.last_name}
             </Typography>
-            <Typography className="font-medium text-blue-gray-200">
+            <Typography className="font-medium text-blue-gray-900">
               {data?.position}
             </Typography>
-            <Typography className="font-medium text-blue-gray-200">
+            <Typography className="font-medium text-blue-gray-900">
               {data?.division}
             </Typography>
           </CardBody>
@@ -71,7 +71,7 @@ const UserDashboard = () => {
             <Tooltip
               content="Change Profile"
               placement="bottom"
-              className="rounded-none"
+              className="rounded-none bg-blue-600"
             >
               <IconButton
                 variant="text"
@@ -92,7 +92,7 @@ const UserDashboard = () => {
             <Tooltip
               content="Change Password"
               placement="bottom"
-              className="rounded-none"
+              className="rounded-none bg-blue-600"
             >
               <IconButton
                 variant="text"
@@ -119,7 +119,7 @@ const UserDashboard = () => {
             <Tooltip
               content="Logout"
               placement="bottom"
-              className="rounded-none"
+              className="rounded-none bg-blue-600"
             >
               <IconButton variant="text" onClick={handleLogout}>
                 <svg
@@ -137,7 +137,7 @@ const UserDashboard = () => {
             </Tooltip>
           </CardFooter>
         </Card>
-        <Card className="mt-[11rem] flex flex-col gap-2 justify-center max-w-[55dvw] p-3  items-center h-full  bg-blue-gray-500/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 shadow-md ">
+        <Card className="mt-[11rem] flex flex-col gap-2 justify-center max-w-[55dvw] p-3  items-center h-full  bg-white/45 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 shadow-md ">
           <UserTicketsTable />
         </Card>
       </main>

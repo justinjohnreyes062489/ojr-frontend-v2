@@ -11,8 +11,9 @@ const OptionType = Object.freeze({
 
 const StatusType = Object.freeze({
   COMPLETED: "COMPLETED",
-  PENDING: "PENDING",
-  ONGOING: "ONGOING",
+  NEW: "NEW",
+  INPROGRESS: "INPROGRESS",
+  CANCELLED: "CANCELLED",
 });
 
 export { Roles, OptionType, StatusType };
