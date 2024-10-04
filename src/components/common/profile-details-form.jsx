@@ -124,7 +124,7 @@ const ProfileDetailsForm = ({ role }) => {
                 strokeWidth={2.5}
               />
             }
-            className="mb-1 px-1 py-0 drop-shadow-md bg-transparent [&>li]:cursor-none  "
+            className="mb-1 drop-shadow-md bg-transparent [&>li]:cursor-none  "
           >
             <Link
               href={role === "STAFF" ? "/staff-dashboard" : "/user-dashboard"}
@@ -140,10 +140,13 @@ const ProfileDetailsForm = ({ role }) => {
           <ToastContainer />
           <Card
             className={`flex flex-col gap-2 justify-center w-[min(95vw,50rem)] p-5  h-full ${
-              role === "STAFF" ? "bg-blue-500/25" : "bg-blue-gray-500/10"
+              role === "STAFF" ? "bg-blue-100/75" : "bg-white/80"
             }  rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 border shadow-md border-gray-100/20`}
           >
-            <Typography color="white" variant="lead" className="drop-shadow-sm">
+            <Typography
+              variant="lead"
+              className="drop-shadow-sm text-blue-gray-900"
+            >
               Edit Profile
             </Typography>
 
@@ -169,13 +172,13 @@ const ProfileDetailsForm = ({ role }) => {
             </div>
             <form
               onSubmit={handleSubmit(onSubmit)}
-              className="flex gap-3 flex-col [&_label]:!text-blue-gray-100 [&_span]:!text-blue-gray-100  [&_ul_li]:!text-black [&_ul]:backdrop-blur-lg [&_ul]:backdrop-filter [&_ul]:bg-opacity-85"
+              className="flex gap-3 flex-col [&_label]:!text-blue-gray-900 [&_span]:!text-blue-gray-900  [&_ul_li]:!text-black [&_ul]:backdrop-blur-lg [&_ul]:backdrop-filter [&_ul]:bg-opacity-85"
             >
               <Input
                 variant="standard"
                 label="Email"
                 placeholder=""
-                color="white"
+                color="black"
                 className=""
                 {...register("email")}
                 readOnly
@@ -186,7 +189,7 @@ const ProfileDetailsForm = ({ role }) => {
                   variant="standard"
                   label="First Name"
                   placeholder=""
-                  color="white"
+                  color="black"
                   className=""
                   required
                   {...register("first_name")}
@@ -196,7 +199,7 @@ const ProfileDetailsForm = ({ role }) => {
                   variant="standard"
                   label="Last Name"
                   placeholder=""
-                  color="white"
+                  color="black"
                   className=""
                   required
                   {...register("last_name")}
@@ -207,7 +210,7 @@ const ProfileDetailsForm = ({ role }) => {
                 variant="standard"
                 label="Position"
                 placeholder=""
-                color="white"
+                color="black"
                 className=""
                 required
                 {...register("position")}
@@ -221,7 +224,7 @@ const ProfileDetailsForm = ({ role }) => {
                   Profile Picture
                 </label>
                 <input
-                  className="file:h-8 file:border rounded-sm file:shadow-sm file:border-none file:bg-black file:text-md file:text-white block w-full text-sm text-blue-gray-100 border border-gray-300  cursor-pointer bg-white/10 backdrop-filter backdrop-blur-md bg-opacity-10 dark:text-gray-400 focus:outline-none"
+                  className="file:h-8 file:border rounded-sm file:shadow-sm file:border-none file:bg-blue-600 file:text-md file:text-blue-gray-900 block w-full text-sm text-blue-gray-900 border border-gray-300  cursor-pointer bg-white/10 backdrop-filter backdrop-blur-md bg-opacity-10 dark:text-gray-400 focus:outline-none"
                   aria-describedby="file_input_help"
                   id="file_input"
                   type="file"

@@ -21,8 +21,10 @@ const getRequestType = () => {
   return response;
 };
 
-const getUserTickets = () => {
-  const response = api.get(`${apiPrefix}/user/ticket`);
+const getUserTickets = (status, search) => {
+  const response = api.get(
+    `${apiPrefix}/user/ticket?status=${status}&search=${search}`
+  );
   return response;
 };
 

@@ -101,6 +101,9 @@ const RequestSubTypes = ({ params }) => {
       setSubmitStatus("success");
       mutate();
       reset();
+      setTimeout(() => {
+        toggleOpen();
+      }, 1000);
     } catch (error) {
       console.log(error);
 
@@ -115,8 +118,8 @@ const RequestSubTypes = ({ params }) => {
   console.log(activeTab, search);
   return (
     <>
-      <main className="flex min-h-screen flex-row gap-5 justify-center items-start ">
-        <div className="min-w-[60dvw] max-w-[75dvw]">
+      <main className="flex min-h-screen flex-row gap-5 justify-center items-start -mt-6 px-10 ">
+        <div className=" h-full w-full min-w-[50dvw] max-w-full   rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10  shadow-none p-3">
           <Breadcrumbs
             separator={
               <ArrowLongRightIcon
@@ -133,7 +136,7 @@ const RequestSubTypes = ({ params }) => {
               {request_data?.name}
             </p>
           </Breadcrumbs>
-          <Card className=" h-full w-full  bg-blue-gray-500/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10  shadow-none p-3">
+          <Card className=" h-full w-full  bg-white/80 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10  shadow-none p-3">
             <CardHeader
               floated={false}
               shadow={false}
@@ -143,7 +146,7 @@ const RequestSubTypes = ({ params }) => {
                 <div>
                   <Typography
                     variant="h5"
-                    className="text-blue-gray-200 uppercase"
+                    className="text-blue-gray-900 uppercase"
                   >
                     {request_data?.name}
                   </Typography>
@@ -162,7 +165,7 @@ const RequestSubTypes = ({ params }) => {
                     >
                       <Input
                         label={`Add SubType for ${request_data?.name}`}
-                        color="white"
+                        color="black"
                         {...register("name")}
                       />
                       <Button type="submit" className="rounded-none">

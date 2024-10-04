@@ -267,65 +267,74 @@ export default function RequestSubTypeDatatable({ data, isLoading }) {
             cursor: "default",
             // Optionally change background on hover
           },
-
           "& .MuiDataGrid-columnHeader": {
-            backgroundColor: "black",
+            backgroundColor: "rgb(25 118 210)",
             color: "white",
             borderRadius: "0px !important",
             overflow: "hidden",
           },
+
           "& .MuiDataGrid-columnHeader .MuiDataGrid-sortIcon": {
-            color: "white", // Default color for icons
+            color: "black", // Default color for icons
           },
           "& .MuiDataGrid-columnHeader .MuiDataGrid-sortIcon:hover": {
-            color: "white", // Color when hovering over the icon
+            color: "black", // Color when hovering over the icon
           },
           "& .MuiDataGrid-columnHeader .MuiDataGrid-sortIcon.Mui-active": {
-            color: "white", // Color when the icon is active (clicked)
+            color: "black", // Color when the icon is active (clicked)
           },
           "& .MuiDataGrid-cell": {
-            color: "white",
+            color: "black",
           },
 
           "& .MuiDataGrid-footerContainer": {
-            color: "white",
+            color: "black",
           },
           "& .MuiDataGrid-footerPagination": {
-            color: "white",
+            color: "black",
           },
           "& .MuiDataGrid-root": {
-            backgroundColor: "#e0e0e0", // Change the color of the empty space around the grid
+            backgroundColor: "black", // Change the color of the empty space around the grid
           },
           "& .MuiPaginationItem-root svg": {
-            color: "#fff", // Change color of pagination arrows
+            color: "black", // Change color of pagination arrows
           },
           "& .MuiPagination-ul": {
-            color: "#fff", // Change text color for pagination items
+            color: "black", // Change text color for pagination items
           },
           "& .MuiPagination-select": {
-            color: "#fff", // Pagination dropdown text color
+            color: "black", // Pagination dropdown text color
           },
           "& .MuiSelect-icon": {
-            color: "#fff", // Dropdown arrow icon color
+            color: "black", // Dropdown arrow icon color
           },
           "& .MuiInputBase-root": {
-            color: "#fff", // Text color for the input fields
+            color: "black", // Text color for the input fields
             "& .MuiInputBase-input": {
-              color: "#fff", // Ensures input text color is white
+              color: "black", // Ensures input text color is white
             },
           },
           "& .MuiTablePagination-actions": {
             "& .MuiIconButton-root": {
-              color: "#fff", // Color for the pagination action buttons (arrows)
+              color: "black", // Color for the pagination action buttons (arrows)
             },
             "& .MuiSelect-icon": {
-              color: "#fff", // Color for the pagination dropdown arrow icon
+              color: "black", // Color for the pagination dropdown arrow icon
             },
           },
           "& .MuiTablePagination-select": {
             "& .MuiInputBase-input": {
-              color: "#fff", // Text color inside the select input
+              color: "black", // Text color inside the select input
             },
+          },
+          "& .MuiTablePagination-selectLabel": {
+            color: "black", // Change label color
+          },
+          "& .MuiTablePagination-displayedRows": {
+            color: "black", // Change label color
+          },
+          "& .MuiDataGrid-cell": {
+            borderBottom: "1px solid rgb(38 50 56)", // Change row separator color
           },
         }}
       />

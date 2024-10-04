@@ -49,7 +49,7 @@ const UserDashboard = () => {
   return (
     <>
       <main className="flex min-h-screen flex-row gap-5 justify-center items-start ">
-        <Card className="w-72 bg-white/45 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md mt-[15rem]">
+        <Card className="w-72 bg-white/70 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md mt-[9rem]">
           <CardHeader floated={true} className="-top-10 bg-transparent">
             <img
               src={data?.photo_id ? data?.photo_id : "/default-profile.jpg"}
@@ -137,7 +137,7 @@ const UserDashboard = () => {
             </Tooltip>
           </CardFooter>
         </Card>
-        <Card className="mt-[11rem] flex flex-col gap-2 justify-center max-w-[55dvw] p-3  items-center h-full  bg-white/45 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 shadow-md ">
+        <Card className="mt-[5rem] flex flex-col gap-2 justify-center max-w-[55dvw] p-3  items-center h-full  bg-white/70  rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 shadow-md ">
           <UserTicketsTable />
         </Card>
       </main>

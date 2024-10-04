@@ -50,7 +50,7 @@ const StaffDashboard = () => {
   return (
     <>
       <main className="flex min-h-screen flex-row gap-5 justify-center items-start ">
-        <Card className="w-72 bg-blue-500/25 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md mt-[15rem]">
+        <Card className="w-72 bg-blue-100/75 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md mt-[9rem]">
           <CardHeader floated={true} className="-top-10 bg-transparent">
             <img
               src={data?.photo_id ? data?.photo_id : "/default-profile.jpg"}
@@ -58,13 +58,13 @@ const StaffDashboard = () => {
             />
           </CardHeader>
           <CardBody className="text-center py-0">
-            <Typography variant="h5" className="mb-1 -mt-5 text-blue-gray-200">
+            <Typography variant="h5" className="mb-1 -mt-5 text-blue-gray-900">
               {data?.first_name + " " + data?.last_name}
             </Typography>
-            <Typography className="font-medium text-blue-gray-200">
+            <Typography className="font-medium text-blue-gray-900">
               {data?.position}
             </Typography>
-            <Typography className="font-medium text-blue-gray-200">
+            <Typography className="font-medium text-blue-gray-900">
               {data?.division}
             </Typography>
           </CardBody>
@@ -138,7 +138,7 @@ const StaffDashboard = () => {
             </Tooltip>
           </CardFooter>
         </Card>
-        <Card className="mt-[11rem] flex flex-col gap-2 justify-center max-w-[55dvw] p-3  items-center h-full  bg-blue-400/20 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 shadow-md ">
+        <Card className="mt-[5rem] flex flex-col gap-2 justify-center max-w-[55dvw] p-3  items-center h-full  bg-blue-100/75 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 shadow-md ">
           <StaffTicketsTable />
         </Card>
       </main>

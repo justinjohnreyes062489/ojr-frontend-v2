@@ -60,20 +60,20 @@ export const AdminTicketDetailsForm = ({
       setSubmitCancelStatus(null);
       return;
     }
-    // try {
-    //   const response = await AdminService.cancelAdminTicket(id, formData);
-    //   setSubmitCancelStatus("SUCCESS");
-    //   setTimeout(() => {
-    //     setSubmitCancelStatus(null);
-    //     setShowAlert(null);
-    //     router.push("/admin/tickets");
-    //   }, 1200);
+    try {
+      const response = await AdminService.cancelAdminTicket(id, formData);
+      setSubmitCancelStatus("SUCCESS");
+      setTimeout(() => {
+        setSubmitCancelStatus(null);
+        setShowAlert(null);
+        router.push("/admin/tickets");
+      }, 1000);
 
-    //   return response.data;
-    // } catch (error) {
-    //   setSubmitCancelStatus(null);
-    //   console.log(error?.response?.status);
-    // }
+      return response.data;
+    } catch (error) {
+      setSubmitCancelStatus(null);
+      console.log(error?.response?.status);
+    }
   };
 
   const onSubmit = async (formData) => {
@@ -123,23 +123,15 @@ export const AdminTicketDetailsForm = ({
   }, [data, setValue]);
 
   return (
-    <div className="mt-[1rem]">
-      <Breadcrumbs
-        separator={
-          <ArrowLongRightIcon
-            className="h-4 w-4 text-white"
-            strokeWidth={2.5}
-          />
-        }
-        className="mb-1 px-1 py-0 drop-shadow-md bg-transparent [&>li]:cursor-none  "
-      >
-        <Link
-          href={admin ? "/admin/tickets" : "/user-dashboard"}
-          className=" text-white"
-        >
-          Dashboard
+    <div>
+      <Breadcrumbs className="mb-1  drop-shadow-sm  bg-white/80  [&>li]:cursor-none  ">
+        <Link href={admin ? "/admin/tickets" : "/user-dashboard"} className="">
+          <Typography className=" hover:text-blue-700">Dashboard</Typography>
         </Link>
-        <p className="opacity-60 text-white  cursor-default"> Ticket #{id}</p>
+        <Typography className="opacity-60  text-blue-gray-900  cursor-default">
+          {" "}
+          Ticket #{id}
+        </Typography>
       </Breadcrumbs>
 
       <Card className="p-5 min-w-[35dvw] max-w-[50dvw] flex flex-col gap-2 bg-white/80 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md ">
@@ -281,11 +273,64 @@ export const AdminTicketDetailsForm = ({
 
           <Typography
             variant="leading"
-            className={`text-amber-900 drop-shadow-md font-semibold`}
+            className={`${
+              data?.status === StatusType.NEW
+                ? "text-amber-900"
+                : data?.status === StatusType.CANCELLED
+                ? "text-red-900"
+                : data?.status === StatusType.INPROGRESS
+                ? "text-blue-900"
+                : data?.status === StatusType.COMPLETED
+                ? "text-green-900"
+                : null
+            } drop-shadow-md font-semibold`}
           >
-            {data?.status}
+            {data?.status === StatusType.INPROGRESS
+              ? "IN PROGRESS"
+              : data?.status}
           </Typography>
         </div>
+        <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+          <Typography
+            variant="leading"
+            className="text-blue-gray-900 max-w-34 drop-shadow-md"
+          >
+            Deadline:
+          </Typography>
+
+          <Typography
+            variant="leading"
+            className="text-blue-gray-900 drop-shadow-md"
+          >
+            {data?.date_deadline ? (
+              <Moment
+                format="D MMM YYYY, h:mm A"
+                date={data?.date_deadline}
+              ></Moment>
+            ) : (
+              "N/A"
+            )}
+          </Typography>
+        </div>
+
+        {data?.status === StatusType.CANCELLED ? (
+          <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
+            <Typography
+              variant="leading"
+              className="text-blue-gray-900 drop-shadow-md"
+            >
+              Cancellation Reason:
+            </Typography>
+
+            <Typography
+              variant="leading"
+              className={` drop-shadow-md text-blue-gray-900 `}
+            >
+              {data?.cancel_reason}
+            </Typography>
+          </div>
+        ) : null}
+
         {data?.status === StatusType.NEW ||
         data?.status === StatusType.INPROGRESS ? (
           <>
@@ -332,7 +377,7 @@ export const AdminTicketDetailsForm = ({
                 {staff_data ? (
                   <div className="min-w-fit w-full  [&_label]:!text-blue-gray-900 [&_label::before]:!rounded-none [&_label::after]:!rounded-none [&_span]:!text-blue-gray-900  [&_ul_li]:!text-black [&_ul_li]:rounded-none [&_ul]:backdrop-blur-lg [&_ul]:rounded-none [&_ul]:backdrop-filter [&_ul]:bg-opacity-85">
                     <Select
-                      value={data?.assigned_to}
+                      value={data?.assigned_to_info?.id}
                       color="black"
                       size="md"
                       label="Select Staff"
@@ -351,12 +396,14 @@ export const AdminTicketDetailsForm = ({
               </div>
 
               <div className="flex gap-2 justify-end">
-                <Button
-                  className="rounded-none"
-                  onClick={() => setOpen((cur) => !cur)}
-                >
-                  Cancel Request
-                </Button>
+                {data?.status === StatusType.NEW ? (
+                  <Button
+                    className="rounded-none"
+                    onClick={() => setOpen((cur) => !cur)}
+                  >
+                    Cancel Request
+                  </Button>
+                ) : null}
 
                 <SubmitButton
                   buttonText={"Assign Request"}
@@ -366,29 +413,34 @@ export const AdminTicketDetailsForm = ({
                 />
               </div>
             </form>
-            <div
-              className={`${
-                !open ? "grid grid-rows-[0fr] " : "grid grid-rows-[1fr]  "
-              } transition-all duration-200 ease-in overflow-hidden`}
-            >
-              <div className="overflow-hidden">
-                <form className="mt-2" onSubmit={handleSubmit(onCancelSubmit)}>
-                  <Textarea
-                    {...register("cancel_reason")}
-                    label="Enter Reason for Cancellation"
-                    required
-                  />
-                  <SubmitButton
-                    buttonText={"Submit"}
-                    submitStatus={submitCancelStatus}
-                    className={"bg-black float-right"}
-                    successText={"Success!"}
-                  />
-                </form>
+            {data?.status === StatusType.NEW ? (
+              <div
+                className={`${
+                  !open ? "grid grid-rows-[0fr] " : "grid grid-rows-[1fr]  "
+                } transition-all duration-200 ease-in overflow-hidden`}
+              >
+                <div className="overflow-hidden">
+                  <form
+                    className="mt-2"
+                    onSubmit={handleSubmit(onCancelSubmit)}
+                  >
+                    <Textarea
+                      {...register("cancel_reason")}
+                      label="Enter Reason for Cancellation"
+                      required
+                    />
+                    <SubmitButton
+                      buttonText={"Submit"}
+                      submitStatus={submitCancelStatus}
+                      className={"bg-black float-right"}
+                      successText={"Success!"}
+                    />
+                  </form>
+                </div>
               </div>
-            </div>
+            ) : null}
           </>
-        ) : (
+        ) : data?.status !== StatusType.CANCELLED ? (
           <>
             <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center bg-transparent">
               <Typography
@@ -426,34 +478,12 @@ export const AdminTicketDetailsForm = ({
                 variant="leading"
                 className="text-blue-gray-900 max-w-34 drop-shadow-md"
               >
-                Deadline:
-              </Typography>
-
-              <Typography
-                variant="leading"
-                className="text-blue-gray-900 drop-shadow-md"
-              >
-                {data?.date_deadline ? (
-                  <Moment
-                    format="D MMM YYYY, h:mm A"
-                    date={data?.date_deadline}
-                  ></Moment>
-                ) : (
-                  "N/A"
-                )}
-              </Typography>
-            </div>
-            <div class="grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
-              <Typography
-                variant="leading"
-                className="text-blue-gray-900 max-w-34 drop-shadow-md"
-              >
                 Rate:
               </Typography>
               <Rating value={data?.rate} readonly />
             </div>
           </>
-        )}
+        ) : null}
 
         <div>
           <Typography

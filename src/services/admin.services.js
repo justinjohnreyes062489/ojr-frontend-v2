@@ -30,8 +30,10 @@ const adminDeleteUser = (id) => {
   return response;
 };
 
-const adminGetTickets = () => {
-  const response = api.get(`${apiPrefix}/admin/tickets`);
+const adminGetTickets = (status, search) => {
+  const response = api.get(
+    `${apiPrefix}/admin/tickets?status=${status}&search=${search}`
+  );
   return response;
 };
 
@@ -42,6 +44,11 @@ const adminTicketDetails = (id) => {
 
 const patchAdminTicket = (id, data) => {
   const response = api.patch(`${apiPrefix}/admin/ticket/${id}`, data);
+  return response;
+};
+
+const cancelAdminTicket = (id, data) => {
+  const response = api.put(`${apiPrefix}/admin/cancel/ticket/${id}`, data);
   return response;
 };
 
@@ -114,6 +121,7 @@ const AdminService = {
   adminGetTickets,
   adminTicketDetails,
   patchAdminTicket,
+  cancelAdminTicket,
   getRequestTypes,
   editRequestType,
   deleteRequestType,

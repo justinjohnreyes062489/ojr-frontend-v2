@@ -7,7 +7,7 @@ import {
   CardBody,
 } from "@material-tailwind/react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Moment from "react-moment";
 import useSWR from "swr";
 import DataTable from "../data-tables/datagrid";
@@ -23,10 +23,11 @@ const TABLE_ROWS = [];
 
 export default function StaffTicketsTable() {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState("all");
+  const [activeTab, setActiveTab] = useState("ALL");
+  const [search, setSearch] = useState("");
 
   const getStaffTickets = async () => {
-    const response = await StaffService.getStaffTickets();
+    const response = await StaffService.getStaffTickets(activeTab, search);
     return response.data;
   };
 
@@ -35,10 +36,12 @@ export default function StaffTicketsTable() {
     isLoading: tickets_isLoading,
     error: tickets_error,
     isValidating: tickets_isValidating,
+    mutate,
   } = useSWR("staffTickets", getStaffTickets);
 
   const handleInput = (e) => {
     console.log(e.target.value);
+    setSearch(e.target.value);
   };
 
   const handleActiveTab = (e) => {
@@ -50,6 +53,10 @@ export default function StaffTicketsTable() {
     exportToExcel(formatData(tickets_data), fileNameFormat("tickets"));
   };
 
+  useEffect(() => {
+    mutate();
+  }, [activeTab, search]);
+
   return (
     <Card className="h-full w-full min-w-[50dvw] bg-transparent shadow-none rounded-none">
       <CardHeader
@@ -59,18 +66,9 @@ export default function StaffTicketsTable() {
       >
         <div className="mb-8 flex items-center justify-between gap-8">
           <div>
-            <Typography variant="h5" className="text-blue-gray-200">
+            <Typography variant="h5" className="text-blue-gray-900">
               Staff Dashboard
             </Typography>
-          </div>
-          <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
-            {/* <Button
-              className="flex items-center gap-3"
-              size="sm"
-              onClick={() => router.push("/add-ticket")}
-            >
-              <TicketIcon strokeWidth={2} className="h-4 w-4" /> Add Ticket
-            </Button> */}
           </div>
         </div>
         <TableMenu

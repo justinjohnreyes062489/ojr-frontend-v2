@@ -98,7 +98,7 @@ export function NavAside() {
           }
         >
           <ListItem
-            className={`p-0 group [&_button]:text-white [&_p]:text-black  hover:bg-blue-600 !hover:text-white ${
+            className={`p-0 group [&_button]:text-white [&_p]:text-black  active:!bg-blue-600 focus:!bg-blue-600 hover:bg-blue-600 !hover:text-white ${
               pathname.replace(/\/\d+$/, "") === "/admin/request-types" ||
               pathname.replace(/\/\d+$/, "") === "/admin/divisions"
                 ? " bg-blue-600 [&_p]:text-white [&_svg]:text-white "

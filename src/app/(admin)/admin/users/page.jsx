@@ -80,8 +80,8 @@ const AdminUsers = () => {
   console.log(activeTab, search);
   return (
     <>
-      <main className="flex min-h-screen flex-row gap-5 justify-center items-start ">
-        <Card className=" h-full w-full min-w-[50dvw] max-w-[70dvw]  bg-blue-gray-500/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10  shadow-none p-3">
+      <main className="flex min-h-screen flex-row gap-5 justify-center items-start -mt-6 px-10 ">
+        <Card className=" h-full w-full min-w-[50dvw] max-w-full  bg-white/80 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10  shadow-none p-3">
           <CardHeader
             floated={false}
             shadow={false}
@@ -91,7 +91,7 @@ const AdminUsers = () => {
               <div>
                 <Typography
                   variant="h5"
-                  className="text-blue-gray-200 uppercase"
+                  className="text-blue-gray-900 uppercase"
                 >
                   User Management
                 </Typography>
@@ -106,13 +106,13 @@ const AdminUsers = () => {
               </Button>
               <div className="flex flex-row justify-between w-full">
                 <Tabs
-                  className="w-full md:w-max [&_ul]:!bg-transparent  [&_li]:!text-blue-gray-200"
+                  className="w-full md:w-max [&_ul]:!bg-transparent  [&_li]:!text-blue-gray-900"
                   value={activeTab}
                 >
                   <TabsHeader
                     indicatorProps={{
                       className:
-                        "bg-transparent border-b-2 border-blue-500 shadow-none rounded-none",
+                        "bg-transparent border-b-2 border-blue-800 shadow-none rounded-none",
                     }}
                   >
                     {TABS.map(({ label, value }) => {
@@ -133,10 +133,10 @@ const AdminUsers = () => {
                   <Input
                     label="Search"
                     icon={
-                      <MagnifyingGlassCircleIcon className="h-5 w-5 text-blue-gray-200" />
+                      <MagnifyingGlassCircleIcon className="h-5 w-5 text-blue-gray-900" />
                     }
                     onChange={(e) => setSearch(e.target.value)}
-                    color="white"
+                    color="black"
                   />
                 </div>
               </div>

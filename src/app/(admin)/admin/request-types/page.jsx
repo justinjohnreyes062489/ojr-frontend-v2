@@ -109,8 +109,8 @@ const RequestTypes = () => {
   console.log(activeTab, search);
   return (
     <>
-      <main className="flex min-h-screen flex-row gap-5 justify-center items-start ">
-        <Card className=" h-full w-full min-w-[50dvw] max-w-[70dvw]  bg-blue-gray-500/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10  shadow-none p-3">
+      <main className="flex min-h-screen flex-row gap-5 justify-center items-start -mt-6 px-10 ">
+        <Card className=" h-full w-full min-w-[50dvw] max-w-full  bg-white/80 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10  shadow-none p-3">
           <CardHeader
             floated={false}
             shadow={false}
@@ -120,7 +120,7 @@ const RequestTypes = () => {
               <div>
                 <Typography
                   variant="h5"
-                  className="text-blue-gray-200 uppercase"
+                  className="text-blue-gray-900 uppercase"
                 >
                   Request Types
                 </Typography>
@@ -139,7 +139,7 @@ const RequestTypes = () => {
                   >
                     <Input
                       label="Request Type"
-                      color="white"
+                      color="black"
                       {...register("name")}
                     />
                     <Button type="submit" className="rounded-none text-center">

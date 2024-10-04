@@ -186,8 +186,11 @@ const UserDetails = ({ id, role }) => {
           </Breadcrumbs>
 
           <ToastContainer />
-          <Card className="flex flex-col gap-2 justify-center w-[min(95vw,50rem)] p-5  h-full  bg-blue-gray-500/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 border shadow-md border-gray-100/20">
-            <Typography color="white" variant="lead" className="drop-shadow-sm">
+          <Card className="flex flex-col gap-2 justify-center w-[min(95vw,50rem)] p-5  h-full  bg-white/80 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 border shadow-md border-gray-100/20">
+            <Typography
+              variant="lead"
+              className="drop-shadow-sm text-blue-gray-900"
+            >
               Add User
             </Typography>
 
@@ -209,13 +212,13 @@ const UserDetails = ({ id, role }) => {
             </div>
             <form
               onSubmit={handleSubmit(onSubmit)}
-              className="flex gap-3 flex-col [&_label]:!text-blue-gray-100 [&_span]:!text-blue-gray-100  [&_ul_li]:!text-black [&_ul]:backdrop-blur-lg [&_ul]:backdrop-filter [&_ul]:bg-opacity-85"
+              className="flex gap-3 flex-col [&_label]:!text-blue-gray-900 [&_span]:!text-blue-gray-900  [&_ul_li]:!text-black [&_ul]:backdrop-blur-lg [&_ul]:backdrop-filter [&_ul]:bg-opacity-85"
             >
               <Input
                 variant="standard"
                 label="Email"
                 placeholder=""
-                color="white"
+                color="black"
                 className=""
                 {...register("email")}
               />
@@ -227,7 +230,7 @@ const UserDetails = ({ id, role }) => {
                     variant="standard"
                     label="Change Password"
                     placeholder=""
-                    color="white"
+                    color="black"
                     className=""
                     type="password"
                     {...register("password")}
@@ -236,7 +239,7 @@ const UserDetails = ({ id, role }) => {
                     variant="standard"
                     label="Confirm Change Password"
                     placeholder=""
-                    color="white"
+                    color="black"
                     className=""
                     type="password"
                     {...register("confirm_password")}
@@ -248,7 +251,7 @@ const UserDetails = ({ id, role }) => {
                   variant="standard"
                   label="First Name"
                   placeholder=""
-                  color="white"
+                  color="black"
                   className=""
                   required
                   {...register("first_name")}
@@ -257,7 +260,7 @@ const UserDetails = ({ id, role }) => {
                   variant="standard"
                   label="Last Name"
                   placeholder=""
-                  color="white"
+                  color="black"
                   className=""
                   required
                   {...register("last_name")}
@@ -267,7 +270,7 @@ const UserDetails = ({ id, role }) => {
                 variant="standard"
                 label="Position"
                 placeholder=""
-                color="white"
+                color="black"
                 className=""
                 required
                 {...register("position")}

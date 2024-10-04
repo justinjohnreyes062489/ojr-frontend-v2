@@ -4,6 +4,8 @@ import Paper from "@mui/material/Paper";
 import moment from "moment";
 import { useRouter } from "next/navigation";
 import { StatusType } from "@/enums/roles";
+import { Avatar, Typography } from "@material-tailwind/react";
+import Moment from "react-moment";
 
 const paginationModel = { page: 0, pageSize: 10 };
 
@@ -42,10 +44,18 @@ export default function DataTable({
             <div className="flex flex-row justify-start gap-1 items-center">
               <span
                 className={`font-semibold ${
-                  status === StatusType.NEW ? "text-orange-800" : null
+                  status === StatusType.NEW
+                    ? "text-amber-900"
+                    : status === StatusType.CANCELLED
+                    ? "text-red-900"
+                    : status === StatusType.INPROGRESS
+                    ? "text-blue-900"
+                    : status === StatusType.COMPLETED
+                    ? "text-green-900"
+                    : null
                 }`}
               >
-                {params.row?.status}
+                {status === StatusType.INPROGRESS ? "IN PROGRESS" : status}
               </span>
               {params?.row?.status === "COMPLETED" ? (
                 <>
@@ -97,10 +107,22 @@ export default function DataTable({
             headerName: "Requester",
             flex: 1,
             minWidth: 120,
-            valueGetter: (params) => {
-              return `${params?.first_name || "N/A"} ${
-                params?.last_name || "N/A"
-              }`;
+            renderCell: (params) => {
+              return (
+                <div className="flex items-center h-full gap-1">
+                  <Avatar
+                    variant="circular"
+                    alt="user 1"
+                    className="border-2 border-white hover:z-10 focus:z-10"
+                    src={params?.row?.user?.photo_id}
+                    size="sm"
+                  />
+                  <Typography className={`text-sm`}>
+                    {params?.row?.user?.first_name}{" "}
+                    {params?.row?.user?.last_name}
+                  </Typography>
+                </div>
+              );
             },
           },
           {
@@ -120,8 +142,24 @@ export default function DataTable({
       headerName: "Assigned To",
       flex: 1,
       minWidth: 90,
-      valueGetter: (value, row) => `${row.assigned_to || "N/A"}`,
+      renderCell: (params) => {
+        return (
+          <div className="flex items-center h-full gap-1">
+            <Avatar
+              variant="circular"
+              alt="user 1"
+              className="border-2 border-white hover:z-10 focus:z-10"
+              src={params?.row?.assigned_to_info?.photo_id}
+              size="sm"
+            />
+            <Typography className={`text-sm`}>
+              {params?.row?.assigned_to}
+            </Typography>
+          </div>
+        );
+      },
     },
+
     {
       field: "date_created",
       headerName: "Date Requested",
@@ -136,8 +174,31 @@ export default function DataTable({
       headerName: "Deadline",
       flex: 1,
       minWidth: 120, // Adjusted minimum width for better visibility
-      valueGetter: (params) => {
-        return params ? moment(params).format("D MMM YYYY, h:mm A") : "N/A";
+      renderCell: (params) => {
+        const status = params?.row?.status;
+        const deadline = moment(params.row.date_deadline);
+        const currentDay = moment(params.row.current_day);
+        const isAfter = currentDay.isAfter(deadline);
+        console.log(isAfter);
+        return (
+          <div className="flex items-center h-full">
+            <Typography
+              className={`text-sm ${
+                status === StatusType.INPROGRESS && isAfter
+                  ? "text-red-600 font-semibold"
+                  : null
+              }`}
+            >
+              {params.row.date_deadline ? (
+                <Moment format="D MMM YYYY, h:mm A">
+                  {params.row.date_deadline}
+                </Moment>
+              ) : (
+                "N/A"
+              )}
+            </Typography>
+          </div>
+        );
       },
     },
   ];

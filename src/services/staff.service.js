@@ -2,8 +2,10 @@ import api from "./api";
 const baseURL = process.env.BASE_URL;
 const apiPrefix = "/ojr-backend";
 
-const getStaffTickets = () => {
-  const response = api.get(`${apiPrefix}/staff/ticket`);
+const getStaffTickets = (status, search) => {
+  const response = api.get(
+    `${apiPrefix}/staff/ticket?status=${status}&search=${search}`
+  );
   return response;
 };
 

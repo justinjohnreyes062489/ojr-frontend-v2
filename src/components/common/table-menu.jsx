@@ -2,31 +2,39 @@ import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { Button, Input, Tab, Tabs, TabsHeader } from "@material-tailwind/react";
 import React from "react";
 
-const TABS = [
-  {
-    label: "All",
-    value: "ALL",
-  },
-  {
-    label: "New",
-    value: "NEW",
-  },
-  {
-    label: "In Progress",
-    value: "INPROGRESS",
-  },
-  {
-    label: "Completed",
-    value: "COMPLETED",
-  },
-];
-
 const TableMenu = ({
   handleInput,
   handleActiveTab,
   activeTab,
   handleExport,
+  isAdmin,
 }) => {
+  const TABS = [
+    {
+      label: "All",
+      value: "ALL",
+    },
+    {
+      label: "New",
+      value: "NEW",
+    },
+    {
+      label: "In Progress",
+      value: "INPROGRESS",
+    },
+    {
+      label: "Completed",
+      value: "COMPLETED",
+    },
+    ...(isAdmin
+      ? [
+          {
+            label: "Deadline",
+            value: "DEADLINE",
+          },
+        ]
+      : []),
+  ];
   return (
     <div className="flex flex-col gap-2">
       <Button
@@ -38,7 +46,9 @@ const TableMenu = ({
       </Button>
       <div className="flex flex-col items-center justify-between gap-5 md:flex-row ">
         <Tabs
-          className="w-full md:max-w-[30rem] [&_ul]:!bg-transparent  [&_li]:!text-blue-gray-900"
+          className={`w-full md:max-w-[${
+            isAdmin ? "40rem" : "35rem"
+          }] [&_ul]:!bg-transparent  [&_li]:!text-blue-gray-900`}
           value={activeTab}
         >
           <TabsHeader

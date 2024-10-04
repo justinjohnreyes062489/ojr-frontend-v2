@@ -61,6 +61,9 @@ const Division = () => {
       setSubmitStatus("success");
       mutate();
       reset();
+      setTimeout(() => {
+        toggleOpen();
+      }, 1000);
     } catch (error) {
       console.log(error);
 
@@ -74,8 +77,8 @@ const Division = () => {
 
   return (
     <>
-      <main className="flex min-h-screen flex-row gap-5 justify-center items-start ">
-        <Card className=" h-full w-full min-w-[50dvw] max-w-[70dvw]  bg-blue-gray-500/10 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10  shadow-none p-3">
+      <main className="flex min-h-screen flex-row gap-5 justify-center items-start -mt-6 px-10 ">
+        <Card className=" h-full w-full min-w-[50dvw] max-w-full  bg-white/80 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10  shadow-none p-3">
           <CardHeader
             floated={false}
             shadow={false}
@@ -85,7 +88,7 @@ const Division = () => {
               <div>
                 <Typography
                   variant="h5"
-                  className="text-blue-gray-200 uppercase"
+                  className="text-blue-gray-900 uppercase"
                 >
                   Divisions
                 </Typography>
@@ -104,7 +107,7 @@ const Division = () => {
                   >
                     <Input
                       label="Add Division"
-                      color="white"
+                      color="black"
                       {...register("division")}
                     />
                     <Button type="submit" className="rounded-none text-center">

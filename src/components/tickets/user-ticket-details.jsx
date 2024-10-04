@@ -3,6 +3,7 @@ import {
   Breadcrumbs,
   Card,
   Rating,
+  Spinner,
   Timeline,
   TimelineConnector,
   TimelineHeader,
@@ -20,12 +21,14 @@ import UserService from "@/services/user.services";
 import useSWR, { useSWRConfig } from "swr";
 import { useRouter } from "next/navigation";
 import Moment from "react-moment";
+import { CheckIcon } from "@heroicons/react/24/outline";
 
 export const TicketDetailsForm = ({ id, admin = false }) => {
   const router = useRouter();
   const { mutate } = useSWRConfig();
   const [rated, setRated] = useState(null);
   const [data, setData] = useState(null);
+  const [rloadStatus, setRloadStatus] = useState(null);
 
   const getTicketDetails = async () => {
     const response = await UserService.ticketDetails(id);
@@ -33,14 +36,22 @@ export const TicketDetailsForm = ({ id, admin = false }) => {
   };
 
   const handleRate = async (e) => {
+    setRloadStatus("loading");
     console.log(id, e);
     const params = { rate: e };
     try {
       await UserService.patchTicketRate(id, params);
-      router.push("/user-dashboard");
       getTicketDetails();
+      setRloadStatus("success");
+      setTimeout(() => {
+        router.push("/user-dashboard");
+      }, 1000);
     } catch (error) {
       console.log(error);
+    } finally {
+      setTimeout(() => {
+        setRloadStatus(null);
+      }, 1500);
     }
   };
 
@@ -51,25 +62,17 @@ export const TicketDetailsForm = ({ id, admin = false }) => {
   console.log(data?.rate);
 
   return (
-    <div className="mt-[10rem]">
-      <Breadcrumbs
-        separator={
-          <ArrowLongRightIcon
-            className="h-4 w-4 text-white"
-            strokeWidth={2.5}
-          />
-        }
-        className="mb-1 px-1 py-0 drop-shadow-md bg-transparent [&>li]:cursor-none  "
-      >
-        <Link
-          href={admin ? "/admin/tickets" : "/user-dashboard"}
-          className=" text-white"
-        >
-          Dashboard
+    <div className="mt-[2rem]">
+      <Breadcrumbs className="mb-1  drop-shadow-sm  bg-white/80 [&>li]:cursor-none  ">
+        <Link href={admin ? "/admin/tickets" : "/user-dashboard"} className="">
+          <Typography className=" hover:text-blue-700">Dashboard</Typography>
         </Link>
-        <p className="opacity-60 text-white  cursor-default"> Ticket #{id}</p>
+        <Typography className="opacity-60  text-blue-gray-900  cursor-default">
+          {" "}
+          Ticket #{id}
+        </Typography>
       </Breadcrumbs>
-      <Card className="p-5 min-w-[30dvw] max-w-[50dvw] flex flex-col gap-1 bg-white/45 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md ">
+      <Card className="p-5 min-w-[30dvw] max-w-[50dvw] flex flex-col gap-1 bg-white/80 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md ">
         <Typography
           variant="h2"
           className="text-blue-gray-900 drop-shadow-md mb-2"
@@ -163,12 +166,24 @@ export const TicketDetailsForm = ({ id, admin = false }) => {
 
           <Typography
             variant="leading"
-            className="text-amber-900 drop-shadow-md font-semibold"
+            className={`${
+              data?.status === StatusType.NEW
+                ? "text-amber-900"
+                : data?.status === StatusType.CANCELLED
+                ? "text-red-900"
+                : data?.status === StatusType.INPROGRESS
+                ? "text-blue-900"
+                : data?.status === StatusType.COMPLETED
+                ? "text-green-900"
+                : null
+            } drop-shadow-md font-semibold`}
           >
-            {data?.status}
+            {data?.status === StatusType.INPROGRESS
+              ? "IN PROGRESS"
+              : data?.status}
           </Typography>
         </div>
-        {!data?.status === StatusType.NEW ? (
+        {data?.status !== StatusType.NEW ? (
           <>
             {" "}
             <div class="grid grid-cols-[15rem__1fr]  gap-4 items-center  bg-transparent">
@@ -191,15 +206,32 @@ export const TicketDetailsForm = ({ id, admin = false }) => {
                 variant="leading"
                 className="text-blue-gray-900 drop-shadow-md"
               >
-                Remarks:
+                Assigned to:
               </Typography>
               <Typography
                 variant="leading"
-                className="text-blue-gray-900 drop-shadow-md break-all text-wrap"
+                className="!text-blue-gray-900 drop-shadow-md break-all text-wrap"
               >
-                {data?.remarks || "N/A"}
+                {data?.assigned_to_info?.first_name}{" "}
+                {data?.assigned_to_info?.last_name}
               </Typography>
             </div>
+            {data?.status === StatusType.COMPLETED ? (
+              <div class=" grid grid-cols-[15rem__1fr]  gap-4  bg-transparent">
+                <Typography
+                  variant="leading"
+                  className="text-blue-gray-900 drop-shadow-md"
+                >
+                  Remarks:
+                </Typography>
+                <Typography
+                  variant="leading"
+                  className="!text-blue-gray-900 drop-shadow-md break-all text-wrap"
+                >
+                  {data?.remarks || "N/A"}
+                </Typography>
+              </div>
+            ) : null}
           </>
         ) : null}
 
@@ -233,11 +265,22 @@ export const TicketDetailsForm = ({ id, admin = false }) => {
               Rate:
             </Typography>
             {data ? (
-              <Rating
-                value={data?.rate}
-                onChange={handleRate}
-                readonly={data?.rate !== null}
-              />
+              <div className="flex gap-3 items-center">
+                <Rating
+                  value={data?.rate}
+                  onChange={handleRate}
+                  readonly={data?.rate !== null}
+                  ratedColor="blue"
+                />
+
+                {rloadStatus ? (
+                  rloadStatus === "loading" ? (
+                    <Spinner className="h-4 w-4" color="blue" />
+                  ) : rloadStatus === "success" ? (
+                    <CheckIcon className="h-4 w-4" />
+                  ) : null
+                ) : null}
+              </div>
             ) : null}
           </div>
         ) : null}

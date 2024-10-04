@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Card,
   CardHeader,
@@ -31,25 +31,6 @@ import fileNameFormat from "@/utils/fileNameFormat";
 import TableMenu from "@/components/common/table-menu";
 import { exportToExcel } from "react-json-to-excel";
 
-const TABS = [
-  {
-    label: "All",
-    value: "ALL",
-  },
-  {
-    label: "Pending",
-    value: "PENDING",
-  },
-  {
-    label: "Ongoing",
-    value: "ONGOING",
-  },
-  {
-    label: "Completed",
-    value: "COMPLETED",
-  },
-];
-
 const TABLE_HEAD = [
   "Request",
   "Status",
@@ -63,9 +44,10 @@ const TABLE_ROWS = [];
 
 const AdminTickets = () => {
   const [activeTab, setActiveTab] = useState("ALL");
+  const [search, setSearch] = useState("");
 
   const adminGetTickets = async () => {
-    const response = await AdminService.adminGetTickets();
+    const response = await AdminService.adminGetTickets(activeTab, search);
     return response.data;
   };
 
@@ -74,14 +56,14 @@ const AdminTickets = () => {
     isLoading: ticket_isLoading,
     error: ticket_error,
     isValidating: ticket_isValidating,
+    mutate,
   } = useSWR("adminTickets", adminGetTickets);
 
   const handleInput = (e) => {
-    console.log(e.target.value);
+    setSearch(e.target.value);
   };
 
   const handleActiveTab = (e) => {
-    console.log(e);
     setActiveTab(e);
   };
 
@@ -89,10 +71,16 @@ const AdminTickets = () => {
     exportToExcel(formatData(ticket_data), fileNameFormat("tickets"));
   };
 
+  useEffect(() => {
+    mutate();
+  }, [search, activeTab]);
+
+  console.log(search, activeTab);
+
   return (
     <>
-      <main className="flex min-h-screen flex-row gap-5 justify-center items-start ">
-        <Card className=" h-full w-full min-w-[50dvw] max-w-[70dvw]  bg-white/80 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10  shadow-none p-3">
+      <main className="flex min-h-screen flex-row gap-5 justify-center items-start -mt-6  px-10">
+        <Card className=" h-full w-full min-w-[50dvw] max-w-full  bg-white/80 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10  shadow-none p-3">
           <CardHeader
             floated={false}
             shadow={false}
@@ -122,6 +110,7 @@ const AdminTickets = () => {
               activeTab={activeTab}
               handleInput={handleInput}
               handleExport={handleExport}
+              isAdmin={true}
             />
           </CardHeader>
           <CardBody className="pb-0 px-0">

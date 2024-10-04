@@ -12,7 +12,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={inter.className}>
-        <div className=" bg-slate-500 bg-[url('/testwallpaper.png')] bg-cover">
+        <div className="bg-slate-500 bg-[url('/testwallpaper.png')] bg-cover min-h-screen h-full">
           {children}
         </div>
       </body>

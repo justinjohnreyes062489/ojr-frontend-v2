@@ -18,7 +18,7 @@ import {
   Tooltip,
 } from "@material-tailwind/react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Moment from "react-moment";
 import useSWR from "swr";
 import DataTable from "../data-tables/datagrid";
@@ -27,35 +27,13 @@ import formatData from "@/utils/formatData";
 import fileNameFormat from "@/utils/fileNameFormat";
 import { exportToExcel } from "react-json-to-excel";
 
-const TABS = [
-  {
-    label: "All",
-    value: "all",
-  },
-  {
-    label: "Pending",
-    value: "pending",
-  },
-  {
-    label: "Ongoing",
-    value: "ongoing",
-  },
-  {
-    label: "Done",
-    value: "done",
-  },
-];
-
-const TABLE_HEAD = ["Request", "Status", "Assigned To", "Created Date"];
-
-const TABLE_ROWS = [];
-
 export default function UserTicketsTable() {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState("all");
+  const [activeTab, setActiveTab] = useState("ALL");
+  const [search, setSearch] = useState("");
 
   const getUserTickets = async () => {
-    const response = await UserService.getUserTickets();
+    const response = await UserService.getUserTickets(activeTab, search);
     return response.data;
   };
 
@@ -64,10 +42,12 @@ export default function UserTicketsTable() {
     isLoading: tickets_isLoading,
     error: tickets_error,
     isValidating: tickets_isValidating,
+    mutate,
   } = useSWR("userTicket", getUserTickets);
 
   const handleInput = (e) => {
     console.log(e.target.value);
+    setSearch(e.target.value);
   };
 
   const handleActiveTab = (e) => {
@@ -78,6 +58,10 @@ export default function UserTicketsTable() {
   const handleExport = () => {
     exportToExcel(formatData(tickets_data.tickets), fileNameFormat("tickets"));
   };
+
+  useEffect(() => {
+    mutate();
+  }, [activeTab, search]);
 
   return (
     <Card className="h-full w-full min-w-[50dvw] bg-transparent shadow-none rounded-none">

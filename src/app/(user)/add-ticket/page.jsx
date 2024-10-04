@@ -162,23 +162,20 @@ const AddTicket = () => {
     <>
       <main className="flex relative min-h-screen flex-col justify-center items-center">
         <div className="relative -mt-[10rem]">
-          <Breadcrumbs
-            separator={
-              <ArrowLongRightIcon
-                className="h-4 w-4 text-white"
-                strokeWidth={2.5}
-              />
-            }
-            className="mb-1 px-1 py-0 drop-shadow-md bg-transparent [&>li]:cursor-none  "
-          >
+          <Breadcrumbs className="mb-1  drop-shadow-sm  bg-white/70  [&>li]:cursor-none  ">
             <Link href={"/user-dashboard"} className=" text-white">
-              Dashboard
+              <Typography className="text-blue-gray-900 hover:text-blue-700">
+                Dashboard
+              </Typography>
             </Link>
-            <p className="opacity-60 text-white  cursor-default">Add Ticket</p>
+            <Typography className="opacity-60  text-blue-gray-900  cursor-default">
+              {" "}
+              Add Ticket
+            </Typography>
           </Breadcrumbs>
 
           <ToastContainer />
-          <Card className="flex flex-col gap-2 justify-center w-[min(95vw,50rem)] p-5  h-full  bg-white/45 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 border shadow-md border-gray-100/20">
+          <Card className="flex flex-col gap-2 justify-center w-[min(95vw,50rem)] p-5  h-full  bg-white/70  rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 border shadow-md border-gray-100/20">
             <Typography
               variant="lead"
               className="font-semibold text-blue-gray-900 drop-shadow-sm uppercase"
@@ -296,7 +293,7 @@ const AddTicket = () => {
                 </div>
               </div>
 
-              <div class="">
+              <div class="mt-3">
                 <div class="relative w-full min-w-[200px]">
                   <textarea
                     class="peer h-full min-h-[100px] w-full resize-none rounded-none border border-blue-gray-900 border-t-transparent bg-transparent px-3 py-2.5 font-sans text-sm font-normal text-blue-gray-900 outline outline-0 transition-all placeholder-shown:border placeholder-shown:border-blue-gray-900 placeholder-shown:border-t-blue-gray-900 focus:border-1 focus:border-blue-gray-900 focus:border-t-transparent focus:outline-0 disabled:resize-none disabled:border-0 disabled:bg-blue-gray-50"
