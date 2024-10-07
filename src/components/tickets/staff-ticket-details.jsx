@@ -203,6 +203,7 @@ export const StaffTicketDetailsForm = ({ id, admin = false }) => {
                     href={file?.post_file}
                     target="_blank"
                     rel="noopener noreferrer"
+                    className="text-blue-800 underline"
                   >
                     Attachment File # {index + 1}
                   </Link>

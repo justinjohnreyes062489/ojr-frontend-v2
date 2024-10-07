@@ -138,7 +138,7 @@ const StaffDashboard = () => {
             </Tooltip>
           </CardFooter>
         </Card>
-        <Card className="mt-[5rem] flex flex-col gap-2 justify-center max-w-[55dvw] p-3  items-center h-full  bg-blue-100/75 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 shadow-md ">
+        <Card className="mt-[5rem] flex flex-col gap-2 justify-center min-w-[60dvw] max-w-[65dvw] p-3  items-center h-full  bg-blue-100/75 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 shadow-md ">
           <StaffTicketsTable />
         </Card>
       </main>

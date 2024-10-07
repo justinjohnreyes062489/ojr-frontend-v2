@@ -108,13 +108,14 @@ export default function DataTable({
             flex: 1,
             minWidth: 120,
             renderCell: (params) => {
+              const photo_id = params?.row?.user?.photo_id;
               return (
                 <div className="flex items-center h-full gap-1">
                   <Avatar
                     variant="circular"
                     alt="user 1"
                     className="border-2 border-white hover:z-10 focus:z-10"
-                    src={params?.row?.user?.photo_id}
+                    src={photo_id ? photo_id : "/default-profile.jpg"}
                     size="sm"
                   />
                   <Typography className={`text-sm`}>
@@ -143,17 +144,21 @@ export default function DataTable({
       flex: 1,
       minWidth: 90,
       renderCell: (params) => {
+        const photo_id = params?.row?.assigned_to_info?.photo_id;
         return (
           <div className="flex items-center h-full gap-1">
-            <Avatar
-              variant="circular"
-              alt="user 1"
-              className="border-2 border-white hover:z-10 focus:z-10"
-              src={params?.row?.assigned_to_info?.photo_id}
-              size="sm"
-            />
+            {params?.row?.assigned_to_info ? (
+              <Avatar
+                variant="circular"
+                alt="user 1"
+                className="border-2 border-white hover:z-10 focus:z-10"
+                src={photo_id ? photo_id : "/default-profile.jpg"}
+                size="sm"
+              />
+            ) : null}
+
             <Typography className={`text-sm`}>
-              {params?.row?.assigned_to}
+              {params?.row?.assigned_to ?? "N/A"}
             </Typography>
           </div>
         );

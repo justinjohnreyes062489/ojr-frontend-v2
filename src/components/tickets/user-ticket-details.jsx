@@ -152,7 +152,7 @@ export const TicketDetailsForm = ({ id, admin = false }) => {
                 </Typography>
               ))
             ) : (
-              <Typography className="text-blue-gray-900">N/A</Typography>
+              <Typography>N/A</Typography>
             )}
           </div>
         </div>
