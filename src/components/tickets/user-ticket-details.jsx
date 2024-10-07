@@ -137,6 +137,7 @@ export const TicketDetailsForm = ({ id, admin = false }) => {
             {data?.post_files && data?.post_files.length > 0 ? (
               data?.post_files.map((file, index) => (
                 <Typography
+                  key={index}
                   variant="leading"
                   className="text-blue-gray-900 drop-shadow-md"
                 >
