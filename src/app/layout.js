@@ -1,6 +1,6 @@
 import { Inter } from "next/font/google";
 import "./globals.css";
-
+import { Suspense } from "react";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
@@ -13,7 +13,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={inter.className}>
         <div className="bg-slate-500 bg-[url('/testwallpaper.png')] bg-cover min-h-screen h-full">
-          {children}
+          <Suspense>{children}</Suspense>
         </div>
       </body>
     </html>
