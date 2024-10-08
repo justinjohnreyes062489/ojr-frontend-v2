@@ -111,7 +111,7 @@ export const AdminTicketDetailsForm = ({
   };
 
   useEffect(() => {
-    if (data?.assigned_to && data?.difficulty) {
+    if (data) {
       setValue("assigned_to", data?.assigned_to);
       setValue("difficulty", data?.difficulty);
     }
