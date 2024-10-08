@@ -11,7 +11,7 @@ const nextConfig = {
   },
   env: {
     // BASE_URL: "http://localhost",
-    BASE_URL: "http://172.16.200.209",
+    BASE_URL: "http://tso.ojr",
   },
   reactStrictMode: false,
   output: "standalone",
