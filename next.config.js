@@ -10,8 +10,8 @@ const nextConfig = {
     ];
   },
   env: {
-    // BASE_URL: "http://localhost",
-    BASE_URL: "http://tso.ojr",
+    BASE_URL: "http://localhost",
+    // BASE_URL: "http://tso.ojr",
   },
   reactStrictMode: false,
   output: "standalone",

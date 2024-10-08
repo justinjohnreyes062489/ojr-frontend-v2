@@ -119,16 +119,19 @@ const AddUser = () => {
     <>
       <main className="flex relative min-h-screen flex-col justify-start items-center">
         <div className="relative mt-[2.5rem]">
-          <Breadcrumbs className="mb-1  drop-shadow-sm  bg-white/80  [&>li]:cursor-none  ">
-            <Link href={"/admin/users"} className="">
-              <Typography className=" hover:text-blue-700">
-                User Management
-              </Typography>
+          <Breadcrumbs
+            separator={
+              <ArrowLongRightIcon
+                className="h-4 w-4 text-white"
+                strokeWidth={2.5}
+              />
+            }
+            className="mb-1 px-1 py-0 drop-shadow-md bg-transparent [&>li]:cursor-none  "
+          >
+            <Link href={"/admin/users"} className=" text-white">
+              User Management
             </Link>
-            <Typography className="opacity-60  text-blue-gray-900  cursor-default">
-              {" "}
-              Add User
-            </Typography>
+            <p className="opacity-60 text-white  cursor-default">Add User</p>
           </Breadcrumbs>
 
           <ToastContainer />

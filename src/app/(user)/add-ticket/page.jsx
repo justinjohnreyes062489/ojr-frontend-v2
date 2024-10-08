@@ -36,6 +36,48 @@ const AddTicket = () => {
   const [otherField, setOtherField] = useState(false);
   const searchParams = useSearchParams();
 
+  // File upload state
+  const [uploadedFiles, setUploadedFiles] = useState([]);
+  const [fileLimit, setFileLimit] = useState(false);
+
+  const handleUploadFiles = (files) => {
+    const MAX_COUNT = 3;
+    const MAX_FILENAME_LENGTH = 50;
+    setUploadedFiles(() => []);
+    const uploaded = []; // Start with an empty array for uploaded files
+    let limitExceeded = false;
+
+    files.some((file) => {
+      // Check if the file is already uploaded
+      uploaded.push(file); // Add new file to the uploaded array
+      // Check the number of uploaded files against the limit
+
+      if (uploaded.length > MAX_COUNT) {
+        setFileLimit("maxCount");
+        limitExceeded = true; // Set limitExceeded to true
+        return true; // Stop the iteration
+      }
+      if (file.name.length > MAX_FILENAME_LENGTH) {
+        setFileLimit("maxCharacters");
+        limitExceeded = true;
+        return true; // Stop the iteration for this file
+      }
+    });
+
+    // If file limit is not exceeded, update the state with the new files
+    if (!limitExceeded) {
+      setFileLimit(null);
+      setUploadedFiles(uploaded);
+    }
+  };
+
+  const handleFileEvent = (e) => {
+    const chosenFiles = Array.prototype.slice.call(e.target.files);
+    setUploadedFiles(() => []);
+    handleUploadFiles(chosenFiles);
+  };
+
+  console.log(uploadedFiles);
   useEffect(() => {
     const has_pending_rate = searchParams.get("has_pending_rate");
     if (!has_pending_rate) {
@@ -72,7 +114,7 @@ const AddTicket = () => {
   );
 
   const handleRequestTypeChange = (e) => {
-    console.log(e);
+    setUploadedFiles(() => []);
     reset();
     setValue("request_type", e);
     if (e === OptionType.OTHER) {
@@ -135,6 +177,7 @@ const AddTicket = () => {
     // Set submit status and remove unnecessary input
     setSubmitStatus("loading");
     // Handle API request (currently commented out)
+
     try {
       const response = await UserService.userAddTicket(formData);
       console.log(response);
@@ -201,7 +244,9 @@ const AddTicket = () => {
             </div>
             <form
               onSubmit={handleSubmit(onSubmit)}
-              className="flex gap-3 flex-col [&_label]:!text-blue-gray-900 [&_span]:!text-blue-gray-900  [&_ul_li]:!text-black [&_ul]:backdrop-blur-lg [&_ul]:backdrop-filter [&_ul]:bg-opacity-95"
+              className={`${
+                submitStatus && "pointer-events-none"
+              } flex gap-3 flex-col [&_label]:!text-blue-gray-900 [&_span]:!text-blue-gray-900  [&_ul_li]:!text-black [&_ul]:backdrop-blur-lg [&_ul]:backdrop-filter [&_ul]:bg-opacity-95`}
             >
               {data ? (
                 <Select
@@ -230,7 +275,6 @@ const AddTicket = () => {
                   <Option></Option>
                 </Select>
               )}
-
               <div
                 className={`${
                   selectedType?.name === "Other"
@@ -269,7 +313,6 @@ const AddTicket = () => {
                   </Select>
                 </div>
               </div>
-
               <div
                 className={`${
                   !otherField
@@ -292,7 +335,6 @@ const AddTicket = () => {
                   />
                 </div>
               </div>
-
               <div class="mt-3">
                 <div class="relative w-full min-w-[200px]">
                   <textarea
@@ -306,7 +348,6 @@ const AddTicket = () => {
                   </label>
                 </div>
               </div>
-
               <div>
                 <label
                   className="block  mb-2 text-sm font-medium text-gray-900 dark:text-white"
@@ -320,21 +361,39 @@ const AddTicket = () => {
                   id="file_input"
                   type="file"
                   {...register("uploaded_post_files")}
+                  onChange={handleFileEvent}
                   multiple
                 />
                 <p
                   class="mt-1 text-sm text-gray-900 dark:text-gray-900"
                   id="file_input_help"
                 >
-                  PNG, JPG or PDF (MAX.5MB, Pic.Format: 800x400px).
+                  (Upload up to 3 files only, max. 5MB. Allowed files: DOC,
+                  DOCX, XLS, PDF, JPG, PNG).
                 </p>
+                <p className="text-red-600">
+                  {fileLimit === "maxCount"
+                    ? `You have reached the maximum file limit.`
+                    : fileLimit === "maxCharacters"
+                    ? `File name can only have a maximum of 50 characters.`
+                    : null}
+                </p>
+                <ul className=" mt-1 bg-transparent">
+                  {uploadedFiles.map((file, index) => (
+                    <li key={index} className="bg-transparent ml-1">
+                      {index + 1}. {file.name}
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <Button
                 type="submit"
                 color="black"
                 className="rounded-none bg-blue-700 flex justify-center gap-2 transition-all duration-300"
-                disabled={["loading", "success"].includes(submitStatus)}
+                disabled={
+                  ["loading", "success"].includes(submitStatus) || fileLimit
+                }
               >
                 {submitStatus === "loading" ? (
                   <Spinner className="h-4 w-4" />
