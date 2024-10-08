@@ -11,7 +11,7 @@ export default function RootLayout({ children }) {
     useAuthStore();
 
   useEffect(() => {
-    if (getDecodedToken().role !== Roles.STAFF) {
+    if (getDecodedToken()?.role !== Roles.STAFF) {
       router.push("/login");
       removeToken();
     }
