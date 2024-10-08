@@ -230,25 +230,6 @@ export default function DataTable({
     }
   };
 
-  const CustomNoRowsOverlay = () => {
-    return (
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          height: "100%",
-          flexDirection: "column",
-        }}
-      >
-        <Typography variant="h6">No Data Available</Typography>
-        <Typography variant="body2" color="textSecondary">
-          Please check back later or try different filters.
-        </Typography>
-      </Box>
-    );
-  };
-
   return (
     <Paper
       sx={{
@@ -263,9 +244,6 @@ export default function DataTable({
       <DataGrid
         rows={data}
         columns={columns}
-        components={{
-          NoRowsOverlay: CustomNoRowsOverlay,
-        }}
         initialState={{ pagination: { paginationModel } }}
         pageSizeOptions={[5, 10, 50]}
         disableColumnMenu
