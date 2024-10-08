@@ -1,6 +1,22 @@
+"use client";
 import { NavAside } from "@/components/admin/nav-aside";
+import { Roles } from "@/enums/roles";
+import useAuthStore from "@/store/authStore";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function RootLayout({ children }) {
+  const router = useRouter();
+  const { token, decodedToken, getDecodedToken, setToken, removeToken } =
+    useAuthStore();
+
+  useEffect(() => {
+    if (getDecodedToken().role !== Roles.ADMIN) {
+      removeToken();
+      router.push("/login");
+    }
+  }, []);
+
   return (
     <div className="relative">
       <NavAside />

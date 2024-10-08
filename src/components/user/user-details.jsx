@@ -170,19 +170,16 @@ const UserDetails = ({ id, role }) => {
     <>
       <main className="flex relative min-h-screen flex-col justify-start items-center">
         <div className="relative mt-[2.5rem]">
-          <Breadcrumbs
-            separator={
-              <ArrowLongRightIcon
-                className="h-4 w-4 text-white"
-                strokeWidth={2.5}
-              />
-            }
-            className="mb-1 px-1 py-0 drop-shadow-md bg-transparent [&>li]:cursor-none  "
-          >
-            <Link href={"/admin/users"} className=" text-white">
-              User Management
+          <Breadcrumbs className="mb-1  drop-shadow-sm  bg-white/90  [&>li]:cursor-none  ">
+            <Link href={"/admin/users"} className=" text-black">
+              <Typography className=" hover:text-blue-700">
+                User Management
+              </Typography>
             </Link>
-            <p className="opacity-60 text-white  cursor-default">Edit User</p>
+            <Typography className="opacity-80  text-blue-gray-900  cursor-default">
+              {" "}
+              Edit User
+            </Typography>
           </Breadcrumbs>
 
           <ToastContainer />
@@ -191,7 +188,7 @@ const UserDetails = ({ id, role }) => {
               variant="lead"
               className="drop-shadow-sm text-blue-gray-900"
             >
-              Add User
+              Edit User
             </Typography>
 
             <div

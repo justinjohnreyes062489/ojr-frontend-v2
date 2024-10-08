@@ -126,7 +126,7 @@ export const AdminTicketDetailsForm = ({
     <div>
       <Breadcrumbs className="mb-1  drop-shadow-sm  bg-white/80  [&>li]:cursor-none  ">
         <Link href={admin ? "/admin/tickets" : "/user-dashboard"} className="">
-          <Typography className=" hover:text-blue-700">Dashboard</Typography>
+          <Typography className=" hover:text-blue-700">Tickets</Typography>
         </Link>
         <Typography className="opacity-60  text-blue-gray-900  cursor-default">
           {" "}
