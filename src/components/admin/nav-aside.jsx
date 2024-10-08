@@ -83,7 +83,7 @@ export function NavAside() {
           <ListItemPrefix>
             <UserCircleIcon className="h-5 w-5" />
           </ListItemPrefix>
-          Users Management
+          User Management
         </ListItem>
         <Accordion
           className="group "
