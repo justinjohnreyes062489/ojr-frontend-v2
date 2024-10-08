@@ -11,7 +11,7 @@ const nextConfig = {
   },
   env: {
     // BASE_URL: "http://localhost",
-    BASE_URL: "http://tso.ojr",
+    BASE_URL: "http://imd.helpdesk",
   },
   reactStrictMode: false,
   output: "standalone",
