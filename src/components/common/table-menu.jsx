@@ -46,8 +46,8 @@ const TableMenu = ({
       </Button>
       <div className="flex flex-col items-center justify-between gap-5 md:flex-row ">
         <Tabs
-          className={`w-full max-w-[35rem]  md:max-w-[${
-            isAdmin ? "40rem" : "35rem"
+          className={`w-full max-w-[38rem]  md:max-w-[${
+            isAdmin ? "45rem" : "35rem"
           }] [&_ul]:!bg-transparent  [&_li]:!text-blue-gray-900`}
           value={activeTab}
         >
