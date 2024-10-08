@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { StatusType } from "@/enums/roles";
 import { Avatar, Typography } from "@material-tailwind/react";
 import Moment from "react-moment";
+import { Tooltip } from "@mui/material";
 
 const paginationModel = { page: 0, pageSize: 10 };
 
@@ -118,7 +119,10 @@ export default function DataTable({
                     src={photo_id ? photo_id : "/default-profile.jpg"}
                     size="sm"
                   />
-                  <Typography className={`text-sm`}>
+                  <Typography
+                    className={`text-sm`}
+                    title={`${params?.row?.user?.first_name} ${params?.row?.user?.last_name}`}
+                  >
                     {params?.row?.user?.first_name}{" "}
                     {params?.row?.user?.last_name}
                   </Typography>
@@ -157,7 +161,10 @@ export default function DataTable({
               />
             ) : null}
 
-            <Typography className={`text-sm`}>
+            <Typography
+              className={`text-sm`}
+              title={params?.row?.assigned_to || "N/A"}
+            >
               {params?.row?.assigned_to ?? "N/A"}
             </Typography>
           </div>
@@ -183,6 +190,9 @@ export default function DataTable({
         const status = params?.row?.status;
         const deadline = moment(params.row.date_deadline);
         const currentDay = moment(params.row.current_day);
+        const defaultValue = moment(params.row.date_deadline).format(
+          "D MMM YYYY, h:mm A"
+        );
         const isAfter = currentDay.isAfter(deadline);
         console.log(isAfter);
         return (
@@ -193,11 +203,10 @@ export default function DataTable({
                   ? "text-red-600 font-semibold"
                   : null
               }`}
+              title={defaultValue}
             >
               {params.row.date_deadline ? (
-                <Moment format="D MMM YYYY, h:mm A">
-                  {params.row.date_deadline}
-                </Moment>
+                <Moment format="D MMM YYYY, h:mm A">{defaultValue}</Moment>
               ) : (
                 "N/A"
               )}
@@ -240,7 +249,7 @@ export default function DataTable({
         pageSizeOptions={[5, 10, 50]}
         disableColumnMenu
         disableRowExpand
-        autoHeight
+        rowHeight={65}
         loading={isLoading}
         disableRowSelectionOnClick
         onCellClick={handleCellClick}

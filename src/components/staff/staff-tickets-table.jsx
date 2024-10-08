@@ -76,6 +76,7 @@ export default function StaffTicketsTable() {
           activeTab={activeTab}
           handleInput={handleInput}
           handleExport={handleExport}
+          isStaff={true}
         />
       </CardHeader>
       <CardBody className="pb-0 px-0">

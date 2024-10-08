@@ -8,16 +8,21 @@ const TableMenu = ({
   activeTab,
   handleExport,
   isAdmin,
+  isStaff = false,
 }) => {
   const TABS = [
     {
       label: "All",
       value: "ALL",
     },
-    {
-      label: "New",
-      value: "NEW",
-    },
+    ...(!isStaff
+      ? [
+          {
+            label: "New",
+            value: "NEW",
+          },
+        ]
+      : []),
     {
       label: "In Progress",
       value: "INPROGRESS",
