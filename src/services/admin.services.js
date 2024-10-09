@@ -112,6 +112,21 @@ const deleteDivision = (id) => {
   return response;
 };
 
+const getHolidays = (year) => {
+  const response = api.get(`${apiPrefix}/holidays/?year=${year}`);
+  return response;
+};
+
+const postHolidays = (data) => {
+  const response = api.post(`${apiPrefix}/holidays/`, data);
+  return response;
+};
+
+const deleteHolidays = (id) => {
+  const response = api.delete(`${apiPrefix}/holidays/${id}/`);
+  return response;
+};
+
 const AdminService = {
   adminGetUser,
   adminEditUser,
@@ -134,6 +149,9 @@ const AdminService = {
   postDivision,
   patchDivision,
   deleteDivision,
+  getHolidays,
+  postHolidays,
+  deleteHolidays,
 };
 
 export default AdminService;

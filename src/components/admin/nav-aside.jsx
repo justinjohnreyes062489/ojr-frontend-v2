@@ -100,7 +100,8 @@ export function NavAside() {
           <ListItem
             className={`p-0 group [&_button]:text-white [&_p]:text-black  active:!bg-blue-600 focus:!bg-blue-600 hover:bg-blue-600 !hover:text-white ${
               pathname.replace(/\/\d+$/, "") === "/admin/request-types" ||
-              pathname.replace(/\/\d+$/, "") === "/admin/divisions"
+              pathname.replace(/\/\d+$/, "") === "/admin/divisions" ||
+              pathname.replace(/\/\d+$/, "") === "/admin/holidays"
                 ? " bg-blue-600 [&_p]:text-white [&_svg]:text-white "
                 : null
             }`}
@@ -145,6 +146,20 @@ export function NavAside() {
                   <ChevronRightIcon strokeWidth={3} className="h-3 w-5" />
                 </ListItemPrefix>
                 Division
+              </ListItem>
+              <ListItem
+                className={`hover:bg-blue-500 hover:text-white focus:bg-blue-500 focus:text-white ${
+                  pathname.replace(/\/\d+$/, "") === "/admin/holidays" &&
+                  "bg-blue-600 text-white pointer-events-none"
+                }`}
+                onClick={() => {
+                  router.push("/admin/holidays");
+                }}
+              >
+                <ListItemPrefix>
+                  <ChevronRightIcon strokeWidth={3} className="h-3 w-5" />
+                </ListItemPrefix>
+                Holidays
               </ListItem>
             </List>
           </AccordionBody>

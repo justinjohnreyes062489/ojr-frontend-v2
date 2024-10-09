@@ -1,6 +1,7 @@
 "use client";
 import { NavAside } from "@/components/admin/nav-aside";
 import { Roles } from "@/enums/roles";
+import TokenService from "@/services/token.service";
 import useAuthStore from "@/store/authStore";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -13,7 +14,7 @@ export default function RootLayout({ children }) {
   useEffect(() => {
     if (getDecodedToken()?.role !== Roles.USER) {
       router.push("/login");
-      removeToken();
+      TokenService.removeUser();
     }
   }, []);
 

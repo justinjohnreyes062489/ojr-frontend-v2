@@ -119,7 +119,7 @@ const RequestSubTypes = ({ params }) => {
   console.log(activeTab, search);
   return (
     <>
-      <main className="flex min-h-screen flex-row gap-5 justify-center items-start -mt-6 px-10 ">
+      <main className="flex min-h-screen flex-row gap-5 justify-center items-start -mt-6 px-3 ">
         <div className=" h-full w-full min-w-[50dvw] max-w-full   rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10  shadow-none p-3">
           <Breadcrumbs
             separator={
