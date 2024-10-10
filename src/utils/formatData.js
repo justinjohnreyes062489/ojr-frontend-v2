@@ -1,6 +1,7 @@
 function formatData(data) {
   return data
     ?.map((item) => {
+      console.log(data);
       return {
         ticket_no: item.id,
         full_name: `${item.user.first_name} ${item.user.last_name}`,
@@ -13,8 +14,9 @@ function formatData(data) {
         difficulty: item.difficulty,
         assigned_to: item.assigned_to,
         rate: item.rate,
-        file: item.post_file,
+        file: item.post_files?.map((item) => `${item.post_file}`).join(","), // Join each file info with a newline
         date_created: item.date_created,
+        date_deadline: item.date_deadline,
         date_deadline: item.date_deadline,
         date_completed: item.date_completed,
       };

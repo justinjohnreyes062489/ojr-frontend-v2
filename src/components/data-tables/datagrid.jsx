@@ -4,9 +4,8 @@ import Paper from "@mui/material/Paper";
 import moment from "moment";
 import { useRouter } from "next/navigation";
 import { StatusType } from "@/enums/roles";
-import { Avatar, Typography } from "@material-tailwind/react";
+import { Avatar, Tooltip, Typography } from "@material-tailwind/react";
 import Moment from "react-moment";
-import { Tooltip } from "@mui/material";
 
 const paginationModel = { page: 0, pageSize: 10 };
 
@@ -111,14 +110,26 @@ export default function DataTable({
             renderCell: (params) => {
               const photo_id = params?.row?.user?.photo_id;
               return (
-                <div className="flex items-center h-full gap-1">
-                  <Avatar
-                    variant="circular"
-                    alt="user 1"
-                    className="border-2 border-white hover:z-10 focus:z-10"
-                    src={photo_id ? photo_id : "/default-profile.jpg"}
-                    size="sm"
-                  />
+                <div className="flex items-center h-full gap-2">
+                  <Tooltip
+                    placement="bottom"
+                    className="border border-blue-gray-50 bg-white p-2 shadow-xl shadow-black/10"
+                    content={
+                      <div className="max-w-60">
+                        <img
+                          src={photo_id ? photo_id : "/default-profile.jpg"}
+                        />
+                      </div>
+                    }
+                  >
+                    <Avatar
+                      variant="circular"
+                      alt="user 1"
+                      className="border-2 border-white hover:z-10 focus:z-10"
+                      src={photo_id ? photo_id : "/default-profile.jpg"}
+                      size="sm"
+                    />
+                  </Tooltip>
                   <Typography
                     className={`text-sm`}
                     title={`${params?.row?.user?.first_name} ${params?.row?.user?.last_name}`}
@@ -150,15 +161,25 @@ export default function DataTable({
       renderCell: (params) => {
         const photo_id = params?.row?.assigned_to_info?.photo_id;
         return (
-          <div className="flex items-center h-full gap-1">
+          <div className="flex items-center h-full gap-2">
             {params?.row?.assigned_to_info ? (
-              <Avatar
-                variant="circular"
-                alt="user 1"
-                className="border-2 border-white hover:z-10 focus:z-10"
-                src={photo_id ? photo_id : "/default-profile.jpg"}
-                size="sm"
-              />
+              <Tooltip
+                placement="bottom"
+                className="border border-blue-gray-50 bg-white px-4 py-3 shadow-xl shadow-black/10"
+                content={
+                  <div className="max-w-52">
+                    <img src={photo_id ? photo_id : "/default-profile.jpg"} />
+                  </div>
+                }
+              >
+                <Avatar
+                  variant="circular"
+                  alt="user 1"
+                  className="border-2 border-white hover:z-10 focus:z-10"
+                  src={photo_id ? photo_id : "/default-profile.jpg"}
+                  size="sm"
+                />
+              </Tooltip>
             ) : null}
 
             <Typography

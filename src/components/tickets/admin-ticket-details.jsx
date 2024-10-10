@@ -23,7 +23,7 @@ import SubmitButton from "../widgets/buttons";
 import { useRouter } from "next/navigation";
 import TicketHistory from "./ticket-history";
 import Moment from "react-moment";
-import { StatusType } from "@/enums/roles";
+import { Roles, StatusType } from "@/enums/roles";
 
 export const AdminTicketDetailsForm = ({
   id,
@@ -125,8 +125,19 @@ export const AdminTicketDetailsForm = ({
   return (
     <div>
       <Breadcrumbs className="mb-1  drop-shadow-sm  bg-white/80  [&>li]:cursor-none  ">
-        <Link href={admin ? "/admin/tickets" : "/user-dashboard"} className="">
-          <Typography className=" hover:text-blue-700">Tickets</Typography>
+        <Link
+          href={admin ? "/admin/tickets" : "/user-dashboard"}
+          className="flex  items-center hover:text-blue-700 w-fit"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-4 w-4 mb-0.5 mr-1"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+          >
+            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+          </svg>
+          <Typography className=" ">Tickets</Typography>
         </Link>
         <Typography className="opacity-60  text-blue-gray-900  cursor-default">
           {" "}
@@ -375,8 +386,8 @@ export const AdminTicketDetailsForm = ({
                   Assigned to:
                 </Typography>
 
-                {staff_data ? (
-                  <div className="min-w-fit w-full  [&_label]:!text-blue-gray-900 [&_label::before]:!rounded-none [&_label::after]:!rounded-none [&_span]:!text-blue-gray-900  [&_ul_li]:!text-black [&_ul_li]:rounded-none [&_ul]:backdrop-blur-lg [&_ul]:rounded-none [&_ul]:backdrop-filter [&_ul]:bg-opacity-85">
+                <div className="min-w-fit w-full  [&_label]:!text-blue-gray-900 [&_label::before]:!rounded-none [&_label::after]:!rounded-none [&_span]:!text-blue-gray-900  [&_ul_li]:!text-black [&_ul_li]:rounded-none [&_ul]:backdrop-blur-lg [&_ul]:rounded-none [&_ul]:backdrop-filter [&_ul]:bg-opacity-85">
+                  {staff_data && (
                     <Select
                       value={data?.assigned_to_info?.id}
                       color="black"
@@ -388,12 +399,14 @@ export const AdminTicketDetailsForm = ({
                     >
                       {staff_data?.map((item, index) => (
                         <Option key={index} value={item.id}>
-                          {item?.first_name} {item?.last_name}
+                          <Typography variant="small">
+                            {item?.first_name} {item?.last_name}
+                          </Typography>
                         </Option>
                       ))}
                     </Select>
-                  </div>
-                ) : null}
+                  )}
+                </div>
               </div>
 
               <div className="flex gap-2 justify-end">

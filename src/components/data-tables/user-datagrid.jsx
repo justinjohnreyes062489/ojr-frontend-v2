@@ -5,7 +5,7 @@ import useSWR from "swr";
 import UserService from "@/services/user.services";
 import moment from "moment";
 import { useRouter } from "next/navigation";
-import { Rating } from "@material-tailwind/react";
+import { Avatar, Rating, Tooltip, Typography } from "@material-tailwind/react";
 
 const paginationModel = { page: 0, pageSize: 10 };
 
@@ -30,11 +30,33 @@ export default function UserDataTable({ data, isLoading }) {
       headerName: "Name",
       flex: 1,
       renderCell: (params) => {
-        // You can access the row data using params.row
+        const photo_id = params?.row?.user?.photo_id;
         return (
-          <>
-            {params.row?.first_name} {params.row?.last_name}
-          </>
+          <div className="flex items-center h-full gap-2">
+            <Tooltip
+              placement="bottom"
+              className="border border-blue-gray-50 bg-white p-2 shadow-xl shadow-black/10"
+              content={
+                <div className="max-w-60">
+                  <img src={photo_id ? photo_id : "/default-profile.jpg"} />
+                </div>
+              }
+            >
+              <Avatar
+                variant="circular"
+                alt="user 1"
+                className="border-2 border-white hover:z-10 focus:z-10"
+                src={photo_id ? photo_id : "/default-profile.jpg"}
+                size="sm"
+              />
+            </Tooltip>
+            <Typography
+              className={`text-sm`}
+              title={`${params?.row?.first_name} ${params?.row?.last_name}`}
+            >
+              {params?.row?.first_name} {params?.row?.last_name}
+            </Typography>
+          </div>
         );
       },
     },

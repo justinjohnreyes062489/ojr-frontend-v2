@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 import useSWR from "swr";
 import UserService from "@/services/user.services";
@@ -13,6 +13,7 @@ import { Roles } from "@/enums/roles";
 const AdminTicketDetails = ({ params }) => {
   const { id } = params;
   console.log(id, "id");
+  const [staffData, setStaffData] = useState(null);
 
   const getAdminTicketDetails = async () => {
     const response = await AdminService.adminTicketDetails(id);
@@ -24,29 +25,26 @@ const AdminTicketDetails = ({ params }) => {
     getAdminTicketDetails
   );
 
-  const adminGetUsers = async () => {
-    const userType = Roles.STAFF;
-    const response = await AdminService.adminGetUsers(userType);
-
-    return response.data;
-  };
-
-  const {
-    data: staff_data,
-    isLoading: user_isLoading,
-    error: user_error,
-    isValidating: user_isValidating,
-  } = useSWR("adminUsers", adminGetUsers);
+  useEffect(() => {
+    const adminGetUsers = async () => {
+      const userType = Roles.STAFF;
+      const response = await AdminService.adminGetUsers(userType);
+      setStaffData(response.data);
+    };
+    adminGetUsers();
+  }, []);
 
   return (
     <>
-      <main className="flex min-h-screen flex-row  justify-center items-start ">
-        <AdminTicketDetailsForm
-          data={data}
-          id={id}
-          admin={true}
-          staff_data={staff_data}
-        />
+      <main className="flex min-h-screen flex-row  justify-center items-start -mt-6">
+        {data && (
+          <AdminTicketDetailsForm
+            data={data}
+            id={id}
+            admin={true}
+            staff_data={staffData}
+          />
+        )}
       </main>
     </>
   );

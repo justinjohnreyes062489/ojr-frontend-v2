@@ -169,12 +169,21 @@ const UserDetails = ({ id, role }) => {
   return (
     <>
       <main className="flex relative min-h-screen flex-col justify-start items-center">
-        <div className="relative mt-[2.5rem]">
+        <div className="relative -mt-6">
           <Breadcrumbs className="mb-1  drop-shadow-sm  bg-white/90  [&>li]:cursor-none  ">
-            <Link href={"/admin/users"} className=" text-black">
-              <Typography className=" hover:text-blue-700">
-                User Management
-              </Typography>
+            <Link
+              href={"/admin/users"}
+              className="flex  items-center hover:text-blue-700 w-fit"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-4 w-4 mb-1 mr-0.5"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+              </svg>
+              <Typography> User Management</Typography>
             </Link>
             <Typography className="opacity-80  text-blue-gray-900  cursor-default">
               {" "}
