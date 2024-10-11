@@ -1,0 +1,33 @@
+@keyframes ldio_pns7qvcu8d {
+    0% { transform: translate(-50%,-50%) rotate(0deg); }
+    100% { transform: translate(-50%,-50%) rotate(360deg); }
+  }
+  .ldio_pns7qvcu8d div {
+    position: absolute;
+    width: 3rem;
+    height: 3rem;
+    border: 7px solid #2789ed;
+    border-top-color: transparent;
+    border-radius: 50%;
+  }
+  .ldio_pns7qvcu8d div {
+    animation: ldio_pns7qvcu8d 1s linear infinite;
+    top: 100px;
+    left: 100px
+  }
+  .loadingio_spinner_rolling_k0py9q0in9 {
+    width: 150px;
+    height: 150px;
+    display: inline_block;
+    overflow: hidden;
+
+  }
+  .ldio_pns7qvcu8d {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform: translateZ(0) scale(1);
+    backface-visibility: hidden;
+    transform-origin: 0 0; /* see note above */
+  }
+  .ldio_pns7qvcu8d div { box-sizing: content-box; }

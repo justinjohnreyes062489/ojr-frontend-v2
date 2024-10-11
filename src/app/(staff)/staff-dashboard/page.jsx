@@ -49,6 +49,7 @@ const StaffDashboard = () => {
 
   return (
     <>
+      {isLoading && <LoadingScreen />}
       <main className="flex min-h-screen flex-row gap-5 justify-center items-start ">
         <Card className="w-72 bg-blue-100/75 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md mt-[9rem]">
           <CardHeader floated={true} className="-top-10 bg-transparent">

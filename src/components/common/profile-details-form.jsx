@@ -92,22 +92,26 @@ const ProfileDetailsForm = ({ role }) => {
     const params = { photo_id: data.photo_id[0] };
     data = null;
     setSubmitStatus("loading");
+    let isSuccessful = false;
 
     try {
       await UserService.patchUserProfile(params);
       setSubmitStatus("Success");
       setShowAlert("Profile Picture Changed Succesfully!");
       mutate("selfUser");
+      isSuccessful = true;
     } catch (error) {
       console.log(error?.response);
       if (error?.response?.status === 400 && error?.response?.data?.photo_id) {
         setShowAlert(error?.response?.data?.photo_id);
       }
+      return;
     } finally {
-      setSubmitStatus(null);
-
-      setTimeout(() => {
+      if (isSuccessful) {
         router.push(role === "STAFF" ? "/staff-dashboard" : "/user-dashboard");
+      }
+      setSubmitStatus(null);
+      setTimeout(() => {
         setShowAlert(null);
       }, 3000);
     }

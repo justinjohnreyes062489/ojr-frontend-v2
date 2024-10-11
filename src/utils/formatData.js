@@ -17,7 +17,7 @@ function formatData(data) {
         file: item.post_files?.map((item) => `${item.post_file}`).join(","), // Join each file info with a newline
         date_created: item.date_created,
         date_deadline: item.date_deadline,
-        date_deadline: item.date_deadline,
+        date_assigned: item.date_assigned,
         date_completed: item.date_completed,
       };
     })

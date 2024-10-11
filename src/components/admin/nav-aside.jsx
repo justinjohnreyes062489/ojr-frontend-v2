@@ -48,7 +48,7 @@ export function NavAside() {
   console.log(pathname.replace(/\/\d+$/, ""));
 
   return (
-    <Card className="fixed h-[calc(100vh-2rem)] w-full max-w-[20rem] p-4 mt-2 shadow-xl bg-white/85 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 shadow-blue-gray-900/5">
+    <Card className="fixed h-[calc(100vh-2rem)] w-full max-w-[20rem] p-4 mt-2 shadow-xl bg-white/90 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 shadow-blue-gray-900/5">
       <div className="mb-2 p-4">
         <Typography variant="h5" className="text-blue-gray-900">
           Admin

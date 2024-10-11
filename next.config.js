@@ -10,8 +10,8 @@ const nextConfig = {
     ];
   },
   env: {
-    BASE_URL: "http://localhost",
-    // BASE_URL: "http://imd.helpdesk",
+    // BASE_URL: "http://localhost",
+    BASE_URL: "http://imd.helpdesk",
   },
   reactStrictMode: false,
   output: "standalone",

@@ -21,7 +21,7 @@ const TicketHistory = ({ data }) => {
 
           return (
             <TimelineItem
-              className={`${!isLastItem ? "h-24" : "h-20"} rounded-none`}
+              className={`${!isLastItem ? "h-[5.5rem]" : "h-15"} rounded-none`}
               key={index}
             >
               {!isLastItem ? (

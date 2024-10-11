@@ -30,6 +30,7 @@ import formatData from "@/utils/formatData";
 import fileNameFormat from "@/utils/fileNameFormat";
 import TableMenu from "@/components/common/table-menu";
 import { exportToExcel } from "react-json-to-excel";
+import LoadingScreen from "@/components/loading/loading";
 
 const TABLE_HEAD = [
   "Request",
@@ -80,7 +81,7 @@ const AdminTickets = () => {
   return (
     <>
       <main className="flex min-h-screen flex-row gap-5 justify-center items-start -mt-6  px-3">
-        <Card className=" h-full w-full min-w-[50dvw] max-w-full  bg-white/80 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10  shadow-none p-3">
+        <Card className=" h-full w-full min-w-[50dvw] max-w-full  bg-white/90 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10  shadow-none p-3">
           <CardHeader
             floated={false}
             shadow={false}

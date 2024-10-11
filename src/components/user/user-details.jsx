@@ -192,7 +192,7 @@ const UserDetails = ({ id, role }) => {
           </Breadcrumbs>
 
           <ToastContainer />
-          <Card className="flex flex-col gap-2 justify-center w-[min(95vw,50rem)] p-5  h-full  bg-white/80 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 border shadow-md border-gray-100/20">
+          <Card className="flex flex-col gap-2 justify-center w-[min(95vw,50rem)] p-5  h-full  bg-white/90 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 border shadow-md border-gray-100/20">
             <Typography
               variant="lead"
               className="drop-shadow-sm text-blue-gray-900"

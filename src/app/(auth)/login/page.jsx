@@ -35,7 +35,7 @@ const Login = () => {
     position: "bottom-right",
     autoClose: 1500,
     hideProgressBar: false,
-    theme: "dark",
+    theme: "light",
     pauseOnHover: false,
     closeOnClick: true,
     transition: Flip,
@@ -94,7 +94,7 @@ const Login = () => {
       <main className="flex min-h-screen flex-col justify-center items-center p-24 bg-[url('/helpdesk1.png')] bg-cover">
         <ToastContainer />
         <Card
-          className="min-w-[27rem] h-full  bg-white/45 rounded-md bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-70 border shadow-md border-gray-100/20
+          className="min-w-[27rem] h-full  bg-white/90 rounded-md bg-clip-padding backdrop-filter backdrop-blur-lg bg-opacity-70 border shadow-md border-gray-100/20
 "
         >
           <CardBody className="flex flex-col gap-3">

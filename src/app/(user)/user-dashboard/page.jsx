@@ -24,6 +24,7 @@ import DataTable from "@/components/data-tables/datagrid";
 import useAuthStore from "@/store/authStore";
 import AuthService from "@/services/auth";
 import { useRouter } from "next/navigation";
+import LoadingScreen from "@/components/loading/loading";
 
 const UserDashboard = () => {
   const { removeToken } = useAuthStore();
@@ -48,8 +49,9 @@ const UserDashboard = () => {
 
   return (
     <>
+      {isLoading && <LoadingScreen />}
       <main className="flex min-h-screen flex-row gap-5 justify-center items-start ">
-        <Card className="w-72 bg-white/70 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md mt-[9rem]">
+        <Card className="w-72 bg-white/85 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md mt-[9rem]">
           <CardHeader floated={true} className="-top-10 bg-transparent">
             <img
               src={data?.photo_id ? data?.photo_id : "/default-profile.jpg"}
@@ -137,7 +139,7 @@ const UserDashboard = () => {
             </Tooltip>
           </CardFooter>
         </Card>
-        <Card className="mt-[5rem] flex flex-col gap-2 justify-center min-w-[68dvw] max-w-[75dvw] p-3  items-center h-full  bg-white/70  rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 shadow-md ">
+        <Card className="mt-[5rem] flex flex-col gap-2 justify-center min-w-[68dvw] max-w-[75dvw] p-3  items-center h-full  bg-white/85  rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 shadow-md ">
           <UserTicketsTable />
         </Card>
       </main>

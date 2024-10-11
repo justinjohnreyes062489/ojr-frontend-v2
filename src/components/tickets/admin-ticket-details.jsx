@@ -124,7 +124,7 @@ export const AdminTicketDetailsForm = ({
 
   return (
     <div>
-      <Breadcrumbs className="mb-1  drop-shadow-sm  bg-white/80  [&>li]:cursor-none  ">
+      <Breadcrumbs className="mb-1  drop-shadow-sm  bg-white/90  [&>li]:cursor-none  ">
         <Link
           href={admin ? "/admin/tickets" : "/user-dashboard"}
           className="flex  items-center hover:text-blue-700 w-fit"
@@ -145,7 +145,7 @@ export const AdminTicketDetailsForm = ({
         </Typography>
       </Breadcrumbs>
 
-      <Card className="p-5 min-w-[35dvw] max-w-[50dvw] flex flex-col gap-2 bg-white/80 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md ">
+      <Card className="p-5 min-w-[37dvw] max-w-[50dvw] flex flex-col gap-2 bg-white/80 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md ">
         <Typography
           variant="h2"
           className="text-blue-gray-900 drop-shadow-md mb-2"

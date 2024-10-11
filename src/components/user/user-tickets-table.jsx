@@ -70,7 +70,7 @@ export default function UserTicketsTable() {
         shadow={false}
         className="rounded-none bg-transparent "
       >
-        <div className="mb-5 flex items-center justify-between gap-8">
+        <div className="mb-2.5 flex items-center justify-between gap-8">
           <div>
             <Typography variant="h5" className="text-blue-gray-900 uppercase">
               Dashboard

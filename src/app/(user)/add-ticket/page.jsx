@@ -205,11 +205,20 @@ const AddTicket = () => {
     <>
       <main className="flex relative min-h-screen flex-col justify-center items-center">
         <div className="relative -mt-[10rem]">
-          <Breadcrumbs className="mb-1  drop-shadow-sm  bg-white/70  [&>li]:cursor-none  ">
-            <Link href={"/user-dashboard"} className=" text-white">
-              <Typography className="text-blue-gray-900 hover:text-blue-700">
-                Dashboard
-              </Typography>
+          <Breadcrumbs className="mb-1  drop-shadow-sm  bg-white/90  [&>li]:cursor-none  ">
+            <Link
+              href={"/user-dashboard"}
+              className="flex  items-center hover:text-blue-700 w-fit"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-4 w-4.5 mb-0.5 mr-1"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+              </svg>
+              <Typography className=" ">Dashboard</Typography>
             </Link>
             <Typography className="opacity-60  text-blue-gray-900  cursor-default">
               {" "}
@@ -218,7 +227,7 @@ const AddTicket = () => {
           </Breadcrumbs>
 
           <ToastContainer />
-          <Card className="flex flex-col gap-2 justify-center w-[min(95vw,50rem)] p-5  h-full  bg-white/70  rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 border shadow-md border-gray-100/20">
+          <Card className="flex flex-col gap-2 justify-center w-[min(95vw,57rem)] p-5  h-full  bg-white/85  rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 border shadow-md border-gray-100/20">
             <Typography
               variant="lead"
               className="font-semibold text-blue-gray-900 drop-shadow-sm uppercase"

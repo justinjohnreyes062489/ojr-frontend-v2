@@ -63,14 +63,14 @@ export const TicketDetailsForm = ({ id, admin = false }) => {
 
   return (
     <div className="mt-[2rem]">
-      <Breadcrumbs className="mb-1  drop-shadow-sm  bg-white/80 [&>li]:cursor-none  ">
+      <Breadcrumbs className="mb-1  drop-shadow-sm  bg-white/85 [&>li]:cursor-none  ">
         <Link
           href={admin ? "/admin/tickets" : "/user-dashboard"}
           className="flex  items-center justify-center hover:text-blue-700 w-fit"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            className="h-4 w-4 mr-1  mb-0.5"
+            className="h-4 w-4 mr-1 mb-0.5"
             viewBox="0 0 20 20"
             fill="currentColor"
           >
@@ -84,7 +84,7 @@ export const TicketDetailsForm = ({ id, admin = false }) => {
           Ticket #{id}
         </Typography>
       </Breadcrumbs>
-      <Card className="p-5 min-w-[30dvw] max-w-[50dvw] flex flex-col gap-1 bg-white/80 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md ">
+      <Card className="p-5 min-w-[30dvw] max-w-[50dvw] flex flex-col gap-1 bg-white/85 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md ">
         <Typography
           variant="h2"
           className="text-blue-gray-900 drop-shadow-md mb-2"

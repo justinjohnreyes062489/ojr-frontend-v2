@@ -137,7 +137,7 @@ const RequestSubTypes = ({ params }) => {
               {request_data?.name}
             </p>
           </Breadcrumbs>
-          <Card className=" h-full w-full  bg-white/80 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10  shadow-none p-3">
+          <Card className=" h-full w-full  bg-white/90 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10  shadow-none p-3">
             <CardHeader
               floated={false}
               shadow={false}

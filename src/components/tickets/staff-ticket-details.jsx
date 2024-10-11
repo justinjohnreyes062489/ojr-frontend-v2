@@ -76,16 +76,27 @@ export const StaffTicketDetailsForm = ({ id, admin = false }) => {
 
   return (
     <div className="mt-[2rem]">
-      <Breadcrumbs className="mb-1  drop-shadow-sm  bg-blue-100/75 [&>li]:cursor-none  ">
-        <Link href={"/staff-dashboard"} className="">
-          <Typography className=" hover:text-blue-700">Dashboard</Typography>
+      <Breadcrumbs className="mb-1  drop-shadow-sm  bg-blue-100/90 [&>li]:cursor-none  ">
+        <Link
+          href={"/staff-dashboard"}
+          className="flex  items-center hover:text-blue-700 w-fit"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-4 w-4 mb-0.5 mr-1"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+          >
+            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+          </svg>
+          <Typography className=" ">Dashboard</Typography>
         </Link>
         <Typography className="opacity-60  text-blue-gray-900  cursor-default">
           {" "}
           Ticket #{id}
         </Typography>
       </Breadcrumbs>
-      <Card className="p-5 min-w-[35dvw] max-w-[50dvw] flex flex-col gap-2 bg-blue-100/75 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md ">
+      <Card className="p-5 min-w-[35dvw] max-w-[50dvw] flex flex-col gap-2 bg-blue-100/90 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 drop-shadow-md ">
         <Typography
           variant="h2"
           className="text-blue-gray-900 drop-shadow-md mb-2"
